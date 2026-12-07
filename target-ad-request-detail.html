@@ -6,6 +6,7 @@
     <title>타겟 광고 신청 상세 - 관리자 시스템</title>
     <link rel="stylesheet" href="css/admin-common.css">
     <link rel="stylesheet" href="css/target-ad.css">
+    <link rel="stylesheet" href="css/target-ad-detail-ui.css">
     <style>
         .ta-nav { position: sticky; top: 64px; z-index: 50; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: var(--radius-md); margin: 16px 0 24px; box-shadow: var(--shadow-sm); }
         .ta-nav a { padding: 6px 12px; border-radius: 6px; font-size: 13px; color: var(--admin-text-secondary); text-decoration: none; }
@@ -43,10 +44,6 @@
             background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23777' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 10px 6px; }
         .ta-cmp td.v-wrap { white-space: normal; font-weight: 700; }
         .ta-cmp td.v-wrap .ta-input-sm { max-width: none; margin-top: 6px; }
-        .ta-test-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-        .ta-test-rule { border: 1px solid var(--admin-border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.55; background: #fff; }
-        .ta-test-rule b { display: block; font-size: 12px; margin-bottom: 2px; }
-        @media (max-width: 900px) { .ta-test-rules { grid-template-columns: 1fr; } }
         /* 6·7단계 반자동: Slack 스레드에서 자동으로 가져온 값 표시 + 직접 입력(대체 경로) */
         .ta-fetched { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; background: #d1fae5; color: #065f46; white-space: nowrap; }
         .ta-fetched.manual { background: #fef3c7; color: #92400e; }
@@ -61,6 +58,58 @@
     </style>
 </head>
 <body>
+    <!-- 아이콘 (인라인 SVG, 새 의존성 없음) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+        <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+        <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx=".5"/><rect x="10.5" y="6" width="3" height="12" rx=".5"/><rect x="16" y="13" width="3" height="5" rx=".5"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2.5.5 4 2.5 4 5.5"/></symbol>
+        <symbol id="i-semi" viewBox="0 0 24 24"><path d="M10 2L4 11h5l-1 6"/><circle cx="16.5" cy="13" r="2.8"/><path d="M11.5 22c0-2.8 2.2-4.3 5-4.3s5 1.5 5 4.3"/></symbol>
+        <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+        <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h12v2"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></symbol>
+        <symbol id="i-point" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 16V8h3a2 2 0 010 4h-3"/></symbol>
+        <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+        <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+        <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+        <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5"/><path d="M4 19h16"/></symbol>
+        <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/></symbol>
+        <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+        <symbol id="i-antenna" viewBox="0 0 24 24"><path d="M12 10v11M8 21h8"/><circle cx="12" cy="8" r="2"/><path d="M7.5 3.5a7 7 0 000 9M16.5 3.5a7 7 0 010 9"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+        <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></symbol>
+        <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14.5-4.5L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0014.5 4.5L21 15"/><path d="M21 20v-5h-5"/></symbol>
+        <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8c3 0 6-.5 6-1.5S14 4 12 8z"/></symbol>
+        <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M6 21h12M4 7h16"/><path d="M4 7l-2.5 6a3 3 0 005 0zM20 7l-2.5 6a3 3 0 005 0z"/></symbol>
+    </svg>
     <div class="admin-container">
         <script src="js/sidebar.js"></script>
         <script>
@@ -77,7 +126,7 @@
                     <a href="target-ad-request-list.html" class="btn btn-outline btn-sm">← 신청 목록</a>
                 </div>
 
-                <!-- 상단 요약 -->
+                <!-- 상단 요약 + 진행 스텝퍼 + 지금 할 일 -->
                 <div class="card" id="taHead">
                     <div class="ta-head">
                         <div>
@@ -88,13 +137,13 @@
                                 <span class="ta-count" title="확인함에서 처리를 기다리는 일">1</span><span class="ta-muted">확인할 일</span>
                                 <a href="target-ad-inbox.html" class="ta-q need" title="미답변 고객 질문 · 운영자가 직접 답">고객 질문 1 · 답변 필요</a>
                             </div>
-                            <div class="ta-head-meta">
-                                <span>(주)한빛분양마케팅</span>
-                                <span>고덕 한빛 리버뷰</span>
-                                <span>20,000건</span>
-                                <span>희망 발송 11/27(금) 11:00</span>
-                                <span>접수 2026-11-16 09:12</span>
-                                <span>이 고객의 진행 중 신청 1건 (이 신청)</span>
+                            <div class="tx-meta">
+                                <span><svg class="ic"><use href="#i-building"/></svg>(주)한빛분양마케팅</span>
+                                <span><svg class="ic"><use href="#i-pin"/></svg>고덕 한빛 리버뷰</span>
+                                <span><svg class="ic"><use href="#i-send"/></svg>20,000건</span>
+                                <span><svg class="ic"><use href="#i-calendar"/></svg>희망 발송 11/27(금) 11:00</span>
+                                <span><svg class="ic"><use href="#i-inbox"/></svg>접수 2026-11-16 09:12</span>
+                                <span><svg class="ic"><use href="#i-layers"/></svg>이 고객의 진행 중 신청 1건 (이 신청)</span>
                             </div>
                         </div>
                         <div class="ta-head-actions" id="headActions">
@@ -102,72 +151,149 @@
                             <button class="btn btn-outline btn-sm" onclick="openModal('rejectModal')">반려 처리</button>
                         </div>
                     </div>
+
+                    <div class="tx-stepper-wrap" id="taStepper">
+                        <div class="tx-stepper-head">
+                            <b><svg class="ic sm"><use href="#i-layers"/></svg>진행 단계</b>
+                            <div class="tx-legend">
+                                <span class="tx-who auto"><svg class="ic"><use href="#i-bolt"/></svg>자동</span>
+                                <span class="tx-who semi"><svg class="ic"><use href="#i-semi"/></svg>반자동 (가져오기 자동 · 보내기 전 사람 확인)</span>
+                                <span class="tx-who human"><svg class="ic"><use href="#i-user"/></svg>운영자</span>
+                                <span class="tx-who cj"><svg class="ic"><use href="#i-building"/></svg>CJ</span>
+                                <span class="tx-who cust"><svg class="ic"><use href="#i-users"/></svg>고객</span>
+                            </div>
+                        </div>
+                        <ol class="tx-stepper" id="stepList">
+                            <li class="tx-step done"><div class="tx-step-ic"><span class="tx-step-no">1</span><svg class="ic"><use href="#i-inbox"/></svg></div><span class="tx-step-name">접수 · CJ 전달</span><span class="tx-step-sub">11/16 09:13</span><span class="tx-who auto"><svg class="ic"><use href="#i-bolt"/></svg>자동</span></li>
+                            <li class="tx-step done"><div class="tx-step-ic"><span class="tx-step-no">2</span><svg class="ic"><use href="#i-msg"/></svg></div><span class="tx-step-name">회신 확인</span><span class="tx-step-sub">11/16 17:05 이지원</span><span class="tx-who human"><svg class="ic"><use href="#i-user"/></svg>AI 보조 · 운영자</span></li>
+                            <li class="tx-step cur"><div class="tx-step-ic"><span class="tx-step-no">3</span><svg class="ic"><use href="#i-shield"/></svg></div><span class="tx-step-name">견적 승인</span><span class="tx-step-sub">지금</span><span class="tx-who human"><svg class="ic"><use href="#i-user"/></svg>운영자</span></li>
+                            <li class="tx-step"><div class="tx-step-ic"><span class="tx-step-no">4</span><svg class="ic"><use href="#i-card"/></svg></div><span class="tx-step-name">결제</span><span class="tx-step-sub">→ Slack 결제 승인 전달</span><span class="tx-who cust"><svg class="ic"><use href="#i-users"/></svg>고객 · 전달 자동</span></li>
+                            <li class="tx-step"><div class="tx-step-ic"><span class="tx-step-no">5</span><svg class="ic"><use href="#i-pen"/></svg></div><span class="tx-step-name">문구 확정</span><span class="tx-step-sub">마감 D-7 · 11/20(금)</span><span class="tx-who semi"><svg class="ic"><use href="#i-semi"/></svg>반자동</span></li>
+                            <li class="tx-step"><div class="tx-step-ic"><span class="tx-step-no">6</span><svg class="ic"><use href="#i-eye"/></svg></div><span class="tx-step-name">테스트 확인</span><span class="tx-step-sub">보통 D-1~2</span><span class="tx-who semi"><svg class="ic"><use href="#i-semi"/></svg>반자동</span></li>
+                            <li class="tx-step"><div class="tx-step-ic"><span class="tx-step-no">7</span><svg class="ic"><use href="#i-send"/></svg></div><span class="tx-step-name">발송</span><span class="tx-step-sub">11/27(금) 11:00 희망</span><span class="tx-who cj"><svg class="ic"><use href="#i-building"/></svg>CJ</span></li>
+                            <li class="tx-step"><div class="tx-step-ic"><span class="tx-step-no">8</span><svg class="ic"><use href="#i-chart"/></svg></div><span class="tx-step-name">리포트</span><span class="tx-step-sub">발송 후 약 4일</span><span class="tx-who human"><svg class="ic"><use href="#i-user"/></svg>운영자 확인</span></li>
+                        </ol>
+                    </div>
+
+                    <div class="tx-now" id="taNow">
+                        <span class="ic-box"><svg class="ic"><use href="#i-shield"/></svg></span>
+                        <div>
+                            <span class="tx-now-label"><svg class="ic xs"><use href="#i-user"/></svg>지금 할 일 · 운영자</span>
+                            <div class="tx-now-title" id="nowTitle">견적 검수 · 승인: 대조를 맞춘 뒤 [견적 승인 · 고객 노출]</div>
+                            <ul class="tx-now-list" id="nowList"></ul>
+                        </div>
+                        <div class="tx-now-right">
+                            <span class="tx-now-due"><svg class="ic"><use href="#i-hourglass"/></svg>다음 기한: 고객 문구 확정 11/20(금) · 발송 7일 전</span>
+                            <div class="tx-now-btns">
+                                <a href="#secQuote" class="btn btn-primary btn-sm">대조표로 가기</a>
+                                <button class="btn btn-outline btn-sm" onclick="openRecheck()">CJ에 재확인</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 섹션 이동 -->
                 <nav class="ta-nav" id="taNav">
-                    <a href="#secInfo">신청 내용</a>
-                    <a href="#secQuote">견적 검수 · 승인</a>
-                    <a href="#secCopy">CJ 수정 문구</a>
-                    <a href="#secTest">테스트 발송본</a>
-                    <a href="#secCancel">취소 요청 처리</a>
-                    <a href="#secSlack">Slack 전달 기록</a>
-                    <a href="#secReport">결과 리포트</a>
-                    <a href="#secHistory">상태 이력</a>
+                    <a href="#secInfo"><svg class="ic"><use href="#i-file"/></svg>신청 내용</a>
+                    <a href="#secQuote"><svg class="ic"><use href="#i-shield"/></svg>견적 검수 · 승인</a>
+                    <a href="#secCopy"><svg class="ic"><use href="#i-pen"/></svg>CJ 수정 문구</a>
+                    <a href="#secTest"><svg class="ic"><use href="#i-eye"/></svg>테스트 발송본</a>
+                    <a href="#secCancel"><svg class="ic"><use href="#i-ban"/></svg>취소 요청 처리</a>
+                    <a href="#secSlack"><svg class="ic"><use href="#i-hash"/></svg>Slack 전달 기록</a>
+                    <a href="#secReport"><svg class="ic"><use href="#i-chart"/></svg>결과 리포트</a>
+                    <a href="#secHistory"><svg class="ic"><use href="#i-history"/></svg>상태 이력</a>
                 </nav>
 
                 <!-- 신청 내용 -->
                 <div class="card ta-section" id="secInfo">
                     <div class="card-header">
-                        <h3 class="card-title">신청 내용</h3>
+                        <h3 class="card-title tx-title"><span class="ic-box"><svg class="ic"><use href="#i-file"/></svg></span>신청 내용</h3>
                         <div class="card-description">고객이 신청 양식에서 [신청하기]를 누른 시점의 값. CJ 모수확인 요청 양식에 들어가는 항목만 받습니다 (11/16 회의). 읽기 전용입니다.</div>
                     </div>
-                    <div class="ta-grid-2">
-                        <div>
-                            <div class="ta-sub-title">매체 · 대상</div>
-                            <div class="table-container">
-                                <table class="ta-kv">
-                                    <tr><th>매체</th><td><span class="ta-media">직방/호갱노노</span> <span class="ta-muted">(한 신청에 하나)</span></td></tr>
-                                    <tr><th>현장명 / 캠페인명</th><td>고덕 한빛 리버뷰</td></tr>
-                                    <tr><th>타겟 연령</th><td>30~55세 · 부족 시 <b>25~60세</b>까지 확대 가능</td></tr>
-                                    <tr><th>지역</th><td>경기 평택시, 경기 오산시 · 부족 시 확대 순서 <b>1) 경기 안성시 2) 경기 화성시</b></td></tr>
-                                    <tr><th>먼저 넓힐 것</th><td>지역 <span class="ta-muted">· 연령 · 지역 둘 다 확대 가능일 때만 받음 (CJ 11/23 회신)</span></td></tr>
-                                    <tr><th>발송 건수</th><td>20,000건 <span class="ta-muted">· 매체 최소 20,000건 충족</span></td></tr>
-                                </table>
-                            </div>
 
-                            <div class="ta-sub-title" style="margin-top:20px;">일정</div>
-                            <div class="table-container">
-                                <table class="ta-kv">
-                                    <tr><th>발송가망일</th><td>1순위 11/27(금)<br>2순위 11/30(월)<br>3순위 12/1(화)</td></tr>
-                                    <tr><th>희망 발송 시각</th><td>1) 11:00 &nbsp;2) 11:30 <span class="ta-muted">· 마감되면 CJ가 근처 시각으로 부킹 후 안내</span></td></tr>
-                                </table>
-                            </div>
+                    <div class="tx-group-title"><svg class="ic sm"><use href="#i-target"/></svg>매체 · 대상</div>
+                    <div class="tx-info-grid">
+                        <div class="tx-info">
+                            <span class="ic-box sm"><svg class="ic"><use href="#i-home"/></svg></span>
+                            <div class="tx-info-body"><span class="tx-k">매체</span><span class="tx-v"><span class="ta-media">직방/호갱노노</span></span><span class="tx-sub">한 신청에 하나</span></div>
                         </div>
-                        <div>
-                            <div class="ta-sub-title">제목 · 문구</div>
-                            <div class="table-container">
-                                <table class="ta-kv">
-                                    <tr><th>제목</th><td>고덕 한빛 리버뷰 잔여세대 분양</td></tr>
-                                    <tr><th>문구</th><td style="white-space:pre-line;" id="origCopy">(광고) 고덕 한빛 리버뷰 잔여세대 분양
+                        <div class="tx-info">
+                            <span class="ic-box sm"><svg class="ic"><use href="#i-pin"/></svg></span>
+                            <div class="tx-info-body"><span class="tx-k">현장명 / 캠페인명</span><span class="tx-v">고덕 한빛 리버뷰</span></div>
+                        </div>
+                        <div class="tx-info">
+                            <span class="ic-box sm green"><svg class="ic"><use href="#i-send"/></svg></span>
+                            <div class="tx-info-body"><span class="tx-k">발송 건수</span><span class="tx-v">20,000건</span>
+                                <div class="tx-meter" title="매체 최소 20,000건 대비"><i style="width:100%"></i></div>
+                                <span class="tx-sub"><span class="ta-res ok"><svg class="ic"><use href="#i-tick"/></svg>매체 최소 20,000건 충족</span></span></div>
+                        </div>
+                        <div class="tx-info">
+                            <span class="ic-box sm"><svg class="ic"><use href="#i-users"/></svg></span>
+                            <div class="tx-info-body"><span class="tx-k">타겟 연령</span><span class="tx-v">30~55세 <span class="ta-muted" style="font-weight:400;">· 부족 시 <b>25~60세</b>까지 확대 가능</span></span>
+                                <div class="tx-range" aria-label="연령 범위: 신청 30~55세, 확대 가능 25~60세"><span class="track"></span><span class="wide" style="left:11.1%;width:77.8%"></span><span class="core" style="left:22.2%;width:55.6%"></span></div>
+                                <div class="tx-range-scale"><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>65</span></div>
+                                <div class="tx-range-legend"><span><i class="core"></i>신청 30~55</span><span><i class="wide"></i>확대 가능 25~60</span></div></div>
+                        </div>
+                        <div class="tx-info">
+                            <span class="ic-box sm"><svg class="ic"><use href="#i-pin"/></svg></span>
+                            <div class="tx-info-body"><span class="tx-k">지역</span>
+                                <div class="tx-chips"><span class="tx-chip b"><svg class="ic"><use href="#i-pin"/></svg>경기 평택시</span><span class="tx-chip b"><svg class="ic"><use href="#i-pin"/></svg>경기 오산시</span></div>
+                                <span class="tx-sub">부족 시 확대 순서</span>
+                                <div class="tx-chips" style="margin-top:4px;"><span class="tx-chip line"><span class="rank">1</span>경기 안성시</span><svg class="ic"><use href="#i-arrow"/></svg><span class="tx-chip line"><span class="rank">2</span>경기 화성시</span></div></div>
+                        </div>
+                        <div class="tx-info">
+                            <span class="ic-box sm amber"><svg class="ic"><use href="#i-layers"/></svg></span>
+                            <div class="tx-info-body"><span class="tx-k">먼저 넓힐 것</span>
+                                <div class="tx-chips"><span class="tx-chip a"><span class="rank" style="background:#b45309;">1</span>지역</span><svg class="ic"><use href="#i-arrow"/></svg><span class="tx-chip line"><span class="rank">2</span>연령</span></div>
+                                <span class="tx-sub">연령 · 지역 둘 다 확대 가능일 때만 받음 (CJ 11/23 회신)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="tx-group-title"><svg class="ic sm"><use href="#i-calendar"/></svg>일정</div>
+                    <div class="tx-info-grid">
+                        <div class="tx-info wide">
+                            <span class="ic-box sm"><svg class="ic"><use href="#i-calendar"/></svg></span>
+                            <div class="tx-info-body"><span class="tx-k">발송가망일</span>
+                                <div class="tx-chips"><span class="tx-chip b"><span class="rank">1</span>11/27(금)</span><span class="tx-chip line"><span class="rank">2</span>11/30(월)</span><span class="tx-chip line"><span class="rank">3</span>12/1(화)</span></div></div>
+                        </div>
+                        <div class="tx-info">
+                            <span class="ic-box sm"><svg class="ic"><use href="#i-clock"/></svg></span>
+                            <div class="tx-info-body"><span class="tx-k">희망 발송 시각</span>
+                                <div class="tx-chips"><span class="tx-chip b"><span class="rank">1</span>11:00</span><span class="tx-chip line"><span class="rank">2</span>11:30</span></div>
+                                <span class="tx-sub">마감되면 CJ가 근처 시각으로 부킹 후 안내</span></div>
+                        </div>
+                    </div>
+
+                    <div class="tx-group-title"><svg class="ic sm"><use href="#i-msg"/></svg>제목 · 문구</div>
+                    <div class="tx-info-grid">
+                        <div class="tx-info wide">
+                            <span class="ic-box sm"><svg class="ic"><use href="#i-msg"/></svg></span>
+                            <div class="tx-info-body"><span class="tx-k">제목</span><span class="tx-v">고덕 한빛 리버뷰 잔여세대 분양</span>
+                                <span class="tx-k" style="margin-top:10px;">문구</span>
+                                <div class="tx-copy" id="origCopy">(광고) 고덕 한빛 리버뷰 잔여세대 분양
 고덕국제신도시 생활권, 84㎡ 선착순 계약
 모델하우스: 평택역 도보 5분
-분양 문의 1600-0000</td></tr>
-                                    <tr><th>이미지</th><td>고덕리버뷰_전단.jpg · 1.2MB <button class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="showToast('파일을 내려받습니다. 작업 로그에 남습니다.', 'info')">받기</button></td></tr>
-                                    <tr><th>링크</th><td class="ta-muted">없음 (있을 때만 표시)</td></tr>
-                                </table>
+분양 문의 1600-0000</div></div>
+                        </div>
+                        <div style="display:grid;gap:10px;align-content:start;">
+                            <div class="tx-info">
+                                <span class="ic-box sm"><svg class="ic"><use href="#i-image"/></svg></span>
+                                <div class="tx-info-body"><span class="tx-k">이미지</span><span class="tx-v" style="font-size:13px;">고덕리버뷰_전단.jpg <span class="ta-muted">· 1.2MB</span></span>
+                                    <button class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="showToast('파일을 내려받습니다. 작업 로그에 남습니다.', 'info')">받기</button></div>
                             </div>
-
-                            <div class="ta-sub-title" style="margin-top:20px;">회원 정보 <span class="ta-muted" style="font-weight:400;">· 신청 항목 아님, 회원 가입 정보</span></div>
-                            <div class="table-container" id="memberInfo">
-                                <table class="ta-kv">
-                                    <tr><th>상호</th><td>(주)한빛분양마케팅 <a href="member-detail.html" style="margin-left:6px;font-size:12px;color:var(--admin-primary);text-decoration:none;">회원 상세</a></td></tr>
-                                    <tr><th>담당자</th><td>김민수</td></tr>
-                                    <tr><th>연락처</th><td id="contactCell"><span id="phoneValue" class="ta-mono">010-****-7730</span> <button class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="openModal('revealModal')">보기</button></td></tr>
-                                    <tr><th>이메일</th><td><span id="emailValue">mi***@example.com</span></td></tr>
-                                </table>
+                            <div class="tx-info">
+                                <span class="ic-box sm gray"><svg class="ic"><use href="#i-link"/></svg></span>
+                                <div class="tx-info-body"><span class="tx-k">링크</span><span class="ta-muted">없음 (있을 때만 표시)</span></div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="tx-group-title"><svg class="ic sm"><use href="#i-user"/></svg>회원 정보 <small>· 신청 항목 아님, 회원 가입 정보</small></div>
+                    <div class="table-container" id="memberInfo">
+                        <table class="ta-kv">
+                            <tr><th>상호</th><td>(주)한빛분양마케팅 <a href="member-detail.html" style="margin-left:6px;font-size:12px;color:var(--admin-primary);text-decoration:none;">회원 상세</a></td><th>담당자</th><td>김민수</td></tr>
+                            <tr><th>연락처</th><td id="contactCell"><span id="phoneValue" class="ta-mono">010-****-7730</span> <button class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="openModal('revealModal')">보기</button></td><th>이메일</th><td><span id="emailValue">mi***@example.com</span></td></tr>
+                        </table>
                     </div>
                 </div>
 
@@ -175,38 +301,108 @@
                 <div class="card ta-section" id="secQuote" style="margin-top:24px;">
                     <div class="card-header flex-between">
                         <div>
-                            <h3 class="card-title">견적 검수 · 승인</h3>
+                            <h3 class="card-title tx-title"><span class="ic-box violet"><svg class="ic"><use href="#i-shield"/></svg></span>견적 검수 · 승인</h3>
                             <div class="card-description">요청 건수 · CJ 회신 건수 · CJ 회신 금액 · 고객 결제 금액을 나란히 대조합니다. 승인 전에는 고객 마이페이지에 견적이 보이지 않습니다. CJ 금액 · 판매 단가는 부가세 별도, 고객 결제 금액은 부가세 포함 견적 금액 (= 포인트 · 마일리지 사용액 + PG 결제액).</div>
                         </div>
                         <span class="ta-status s-action">견적 승인 대기</span>
                     </div>
-                    <div class="table-container">
-                        <table class="ta-cmp">
-                            <thead><tr><th>항목</th><th>값</th><th>근거</th><th>대조</th></tr></thead>
-                            <tbody>
-                                <tr><td>요청 건수</td><td class="v">20,000건</td><td class="ta-muted">고객 신청 11/16 09:12</td><td><span class="ta-res na">기준</span></td></tr>
-                                <tr><td>CJ 회신 가능 모수 · 건수</td><td class="v"><input class="ta-input-sm ta-num" id="cjQty" value="20,000"></td><td class="ta-muted">Slack 회신 11/16 16:40 · <span class="ta-ai">AI 보조 · 확인 필요</span> 읽은 값</td><td id="resQty"></td></tr>
-                                <tr id="rowExpand"><td>확대 적용 · 최종 대상 조건</td><td class="v-wrap"><select class="ta-select-sm" id="expandApplied" aria-label="확대 적용 여부"><option value="NONE" selected>확대 없음 (신청 조건 그대로)</option><option value="AGE">연령 확대</option><option value="REGION">지역 확대</option><option value="BOTH">연령 · 지역 확대</option></select><input class="ta-input-sm" id="finalTarget" value="연령 30~55세 · 경기 평택시, 경기 오산시" aria-label="최종 대상 조건"></td><td class="ta-muted">Slack 회신 11/16 16:40 「직방 조건대로 2만 건 가능」 · 고객 견적의 「최종 대상 조건」에 그대로 보임. 신청 때 받은 범위 · 순서 밖이면 승인하지 않음</td><td><span class="ta-res ok">신청 범위 안</span></td></tr>
-                                <tr><td>요금표 기준 비용</td><td class="v" id="refAmount">3,000,000원</td><td class="ta-muted">발송단가 150원 × CJ 회신 건수 (이용신청서 요금표 · 직방/호갱노노) · 최소 금액 3,000,000원</td><td id="resMin"></td></tr>
-                                <tr id="rowCjAmount"><td>CJ 회신 금액</td><td class="v"><input class="ta-input-sm ta-num" id="cjAmount" value="2,000,000"></td><td class="ta-muted">Slack 회신 11/16 16:40 「비용 200만 원(VAT 별도)」 · <span class="ta-ai">AI 보조 · 확인 필요</span></td><td id="resAmount"></td></tr>
-                                <tr><td>판매 단가 (원/건)</td><td class="v"><input class="ta-input-sm ta-num" id="salePrice" placeholder="〔결정〕"></td><td class="ta-muted">「매체 규칙·판매 단가」 미등록 〔결정〕 · 여기 넣은 값은 이 신청에만 적용</td><td id="resPrice"></td></tr>
-                                <tr><td>고객 결제 금액 (합계)</td><td class="v" id="custAmount"><span class="ta-tbd">미정</span></td><td class="ta-muted">견적 금액 = 공급가(판매 단가 × CJ 회신 건수) + 부가세 10%. 발송 금액은 부가세 별도, 결제할 때 부가세를 더함 (기존 충전 로직 그대로, 11/24 주간회의 결정). 결제 후 포인트 · 마일리지 사용액 + PG 결제액(카드 · 가상계좌 · 전용계좌)이 이 금액과 같아야 함</td><td id="resCust"></td></tr>
-                            </tbody>
-                        </table>
+
+                    <div class="tx-cmp-group" id="quoteCmp">
+                        <div class="tx-cmp-pair">
+                            <div class="tx-cmp-pair-head"><span><svg class="ic sm"><use href="#i-send"/></svg>건수 대조</span><span id="resQty"></span></div>
+                            <div class="tx-vs">
+                                <div class="tx-box"><span class="tx-box-k"><svg class="ic sm"><use href="#i-users"/></svg>요청 건수 <span class="ta-res na">기준</span></span><span class="tx-box-v">20,000건</span><span class="tx-box-src">고객 신청 11/16 09:12</span></div>
+                                <div class="tx-vs-op">VS</div>
+                                <div class="tx-box"><span class="tx-box-k"><svg class="ic sm"><use href="#i-building"/></svg>CJ 회신 가능 모수 · 건수</span><span class="tx-box-v"><input class="ta-input-sm ta-num" id="cjQty" value="20,000" aria-label="CJ 회신 건수"></span><span class="tx-box-src">Slack 회신 11/16 16:40 · <span class="ta-ai">AI 보조 · 확인 필요</span> 읽은 값</span></div>
+                            </div>
+                        </div>
+                        <div class="tx-cmp-pair">
+                            <div class="tx-cmp-pair-head"><span><svg class="ic sm"><use href="#i-receipt"/></svg>금액 대조 <span class="ta-muted" style="font-weight:400;">· 부가세 별도</span></span><span id="resAmount"></span></div>
+                            <div class="tx-vs">
+                                <div class="tx-box"><span class="tx-box-k"><svg class="ic sm"><use href="#i-table"/></svg>요금표 기준 비용</span><span class="tx-box-v" id="refAmount">3,000,000원</span><span class="tx-box-src">발송단가 150원 × CJ 회신 건수 (이용신청서 요금표 · 직방/호갱노노) · 최소 금액 3,000,000원</span><div class="tx-res-line" id="resMin"></div></div>
+                                <div class="tx-vs-op">VS</div>
+                                <div class="tx-box" id="rowCjAmount"><span class="tx-box-k"><svg class="ic sm"><use href="#i-building"/></svg>CJ 회신 금액</span><span class="tx-box-v"><input class="ta-input-sm ta-num" id="cjAmount" value="2,000,000" aria-label="CJ 회신 금액"></span><span class="tx-box-src">Slack 회신 11/16 16:40 「비용 200만 원(VAT 별도)」 · <span class="ta-ai">AI 보조 · 확인 필요</span></span></div>
+                            </div>
+                        </div>
                     </div>
+
+                    <div class="tx-expand" id="rowExpand">
+                        <div>
+                            <div class="tx-cmp-pair-head" style="margin-bottom:8px;"><span><svg class="ic sm"><use href="#i-target"/></svg>확대 적용 · 최종 대상 조건</span><span class="ta-res ok"><svg class="ic"><use href="#i-tick"/></svg>신청 범위 안</span></div>
+                            <div class="tx-expand-inputs">
+                                <select class="ta-select-sm" id="expandApplied" aria-label="확대 적용 여부"><option value="NONE" selected>확대 없음 (신청 조건 그대로)</option><option value="AGE">연령 확대</option><option value="REGION">지역 확대</option><option value="BOTH">연령 · 지역 확대</option></select>
+                                <input class="ta-input-sm" id="finalTarget" value="연령 30~55세 · 경기 평택시, 경기 오산시" aria-label="최종 대상 조건">
+                            </div>
+                            <span class="tx-box-src">Slack 회신 11/16 16:40 「직방 조건대로 2만 건 가능」 · 고객 견적의 「최종 대상 조건」에 그대로 보임. 신청 때 받은 범위 · 순서 밖이면 승인하지 않음</span>
+                        </div>
+                        <div class="tx-scope" aria-label="신청 때 받은 확대 범위">
+                            <div class="tx-scope-row"><b>연령</b><div><div class="tx-range" style="margin:0;"><span class="track"></span><span class="wide" style="left:11.1%;width:77.8%"></span><span class="core" style="left:22.2%;width:55.6%"></span></div><div class="tx-range-legend" style="margin-top:0;"><span><i class="core"></i>30~55</span><span><i class="wide"></i>확대 가능 25~60</span></div></div></div>
+                            <div class="tx-scope-row"><b>지역</b><div class="tx-chips"><span class="tx-chip b">평택시</span><span class="tx-chip b">오산시</span><svg class="ic"><use href="#i-arrow"/></svg><span class="tx-chip line"><span class="rank">1</span>안성시</span><span class="tx-chip line"><span class="rank">2</span>화성시</span></div></div>
+                            <div class="tx-scope-row"><b>순서</b><div class="tx-chips"><span class="tx-chip a">지역 먼저</span><svg class="ic"><use href="#i-arrow"/></svg><span class="tx-chip line">그래도 부족하면 연령</span></div></div>
+                        </div>
+                    </div>
+
+                    <div class="tx-calc-cap"><svg class="ic sm"><use href="#i-wallet"/></svg>고객 결제 금액 계산 <small>· 발송 금액은 부가세 별도, 결제할 때 부가세를 더함 (기존 충전 로직 그대로, 11/24 주간회의 결정)</small></div>
+                    <div class="tx-calc" id="custCalc">
+                        <div class="tx-calc-box warn">
+                            <span class="t"><svg class="ic"><use href="#i-tag"/></svg>공급가 = 판매 단가 × CJ 회신 건수</span>
+                            <span class="n" style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;"><input class="ta-input-sm ta-num" id="salePrice" placeholder="〔결정〕" style="max-width:96px;" aria-label="판매 단가 (원/건)"><span style="font-size:13px;">원 × <span id="fxQty">20,000</span>건</span></span>
+                            <span class="s"><span id="fxSupply">공급가 미정</span> · 「매체 규칙·판매 단가」 미등록 〔결정〕 · 여기 넣은 값은 이 신청에만 적용</span>
+                            <div class="tx-res-line" style="justify-content:center;" id="resPrice"></div>
+                        </div>
+                        <div class="tx-calc-op">+</div>
+                        <div class="tx-calc-box"><span class="t"><svg class="ic"><use href="#i-percent"/></svg>부가세 10%</span><span class="n" id="fxVat"><span class="ta-tbd">미정</span></span><span class="s">결제할 때 더함</span></div>
+                        <div class="tx-calc-op">=</div>
+                        <div class="tx-calc-box total"><span class="t"><svg class="ic"><use href="#i-wallet"/></svg>고객 결제 금액 (합계 · 견적 금액)</span><span class="n" id="custAmount"><span class="ta-tbd">미정</span></span><span class="s">결제 후 포인트 · 마일리지 사용액 + PG 결제액(카드 · 가상계좌 · 전용계좌)이 이 금액과 같아야 함</span><div class="tx-res-line" style="justify-content:center;" id="resCust"></div></div>
+                    </div>
+
                     <div id="quoteWarnBox" style="margin-top:12px;"></div>
-                    <div class="ta-sub-title" style="margin-top:16px;">결제 정보 <span class="ta-muted" style="font-weight:400;">· 견적 승인 후 고객이 결제하면 채워짐 (PG 바로 결제가 기본)</span></div>
-                    <div class="table-container" id="payInfo">
-                        <table class="ta-kv">
-                            <tr><th>포인트 · 마일리지 사용액</th><td><b id="payPoint">0원</b> <span class="ta-muted">(미사용)</span> <span class="ta-res ok">확정</span><div class="ta-muted" style="margin-top:4px;">기존 포인트 제도 그대로, 결제할 때 포인트 · 마일리지를 쓸 수 있음 (11/24 주간회의 결정). 쓰면 마일리지 → 포인트 순으로, 결제(발송 승인) 시점에 차감</div></td></tr>
-                            <tr><th>PG 결제액 (카드 / 가상계좌 / 전용계좌)</th><td><b id="payPg"><span class="ta-tbd">미정</span></b> <span class="ta-muted">· 결제 전 · 이니시스에 이 금액만 고정</span></td></tr>
-                            <tr><th>합계 (= 견적 금액)</th><td><b id="payTotal"><span class="ta-tbd">미정</span></b></td></tr>
-                            <tr><th>결제 수단</th><td class="ta-muted">결제 전 (신용카드 / 가상계좌 / 전용계좌 / 포인트 · 마일리지만)</td></tr>
-                            <tr><th>승인번호 / 가상계좌·전용계좌번호</th><td class="ta-muted">결제 전 (카드: 승인번호 · 가상계좌: 은행 · 계좌번호 · 입금 기한 · 전용계좌: 회원 전용계좌번호)</td></tr>
-                            <tr><th>결제 시각</th><td class="ta-muted">결제 전 (카드 승인 · 가상계좌·전용계좌 입금 확인 · 포인트만이면 차감 완료 시각)</td></tr>
-                        </table>
+
+                    <div id="payInfo">
+                        <div class="tx-calc-cap"><svg class="ic sm"><use href="#i-card"/></svg>결제 정보 <small>· 견적 승인 후 고객이 결제하면 채워짐 (PG 바로 결제가 기본)</small></div>
+                        <div class="tx-calc">
+                            <div class="tx-calc-box point"><span class="t"><svg class="ic"><use href="#i-point"/></svg>포인트 · 마일리지 사용액</span><span class="n" id="payPoint">0원</span><span class="s">(미사용) <span class="ta-res ok"><svg class="ic"><use href="#i-tick"/></svg>확정</span><br>쓰면 마일리지 → 포인트 순, 결제(발송 승인) 시점에 차감</span></div>
+                            <div class="tx-calc-op">+</div>
+                            <div class="tx-calc-box pg"><span class="t"><svg class="ic"><use href="#i-card"/></svg>PG 결제액 (카드 / 가상계좌 / 전용계좌)</span><span class="n" id="payPg"><span class="ta-tbd">미정</span></span><span class="s">결제 전 · 이니시스에 이 금액만 고정</span></div>
+                            <div class="tx-calc-op">=</div>
+                            <div class="tx-calc-box"><span class="t"><svg class="ic"><use href="#i-receipt"/></svg>합계 (= 견적 금액)</span><span class="n" id="payTotal"><span class="ta-tbd">미정</span></span><span class="s">다르면 빨간 경고 (결제 통지 금액 검증)</span></div>
+                        </div>
+                        <div class="tx-mini-grid">
+                            <div class="tx-mini"><b><svg class="ic sm"><use href="#i-wallet"/></svg>결제 수단</b>결제 전 (신용카드 / 가상계좌 / 전용계좌 / 포인트 · 마일리지만)</div>
+                            <div class="tx-mini"><b><svg class="ic sm"><use href="#i-hash"/></svg>승인번호 / 가상계좌·전용계좌번호</b>결제 전 (카드: 승인번호 · 가상계좌: 은행 · 계좌번호 · 입금 기한 · 전용계좌: 회원 전용계좌번호)</div>
+                            <div class="tx-mini"><b><svg class="ic sm"><use href="#i-clock"/></svg>결제 시각</b>결제 전 (카드 승인 · 가상계좌·전용계좌 입금 확인 · 포인트만이면 차감 완료 시각)</div>
+                        </div>
+                        <div class="ta-muted" style="margin-top:6px;">포인트 · 마일리지: 기존 포인트 제도 그대로, 결제할 때 쓸 수 있음 (11/24 주간회의 결정).</div>
                     </div>
-                    <div class="ta-alert info" style="margin-top:8px;">결제가 끝나면 Slack으로 CJ에 결제 승인을 전달하고 CJ가 부킹합니다. 톡벨-CJ 정산은 후불 (11/24 결정): 건별로 CJ에 비용을 미리 입금하지 않고 매달 정산. CJ가 M월 사용분 정산내역서 · 세금계산서를 M+1월에 발행 → 관리자가 확인 → 비용 지급(지급 기한 〔CJ 확인 필요〕) · 대행수수료 세금계산서 발행 → CJ가 수수료 지급. 고객 결제 마감은 〔정할 것: 고객 결제 마감〕.</div>
+
+                    <div id="settleFlow" style="margin-top:14px;">
+                        <div class="tx-flow-box">
+                            <div class="tx-flow-cap"><svg class="ic sm"><use href="#i-send"/></svg>건별 흐름 <small>· 결제가 끝나면 Slack으로 CJ에 결제 승인을 전달하고 CJ가 부킹</small></div>
+                            <div class="tx-flow">
+                                <div class="tx-flow-node"><span class="ic-box sm"><svg class="ic"><use href="#i-card"/></svg></span>고객 결제<span class="tx-who cust"><svg class="ic"><use href="#i-users"/></svg>고객</span></div>
+                                <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                                <div class="tx-flow-node"><span class="ic-box sm"><svg class="ic"><use href="#i-hash"/></svg></span>Slack 결제 승인 전달<span class="tx-who auto"><svg class="ic"><use href="#i-bolt"/></svg>자동</span></div>
+                                <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                                <div class="tx-flow-node"><span class="ic-box sm amber"><svg class="ic"><use href="#i-calendar"/></svg></span>CJ 부킹<span class="tx-who cj"><svg class="ic"><use href="#i-building"/></svg>CJ</span></div>
+                                <div class="tx-flow-node" style="flex:1.4 1 0;background:var(--tx-gray-50);border-style:dashed;"><span class="ic-box sm gray"><svg class="ic"><use href="#i-ban"/></svg></span>건별로 CJ에 비용을 미리 입금하지 않음<small>고객 결제 마감은 〔정할 것: 고객 결제 마감〕</small></div>
+                            </div>
+                        </div>
+                        <div class="tx-flow-box">
+                            <div class="tx-flow-cap"><svg class="ic sm"><use href="#i-calendar"/></svg>톡벨-CJ 정산 · 후불, 매달 <small>(11/24 결정)</small></div>
+                            <div class="tx-flow">
+                                <div class="tx-flow-node"><span class="ic-box sm amber"><svg class="ic"><use href="#i-receipt"/></svg></span>정산내역서 · 세금계산서<small>CJ가 M월 사용분을 M+1월에 발행</small></div>
+                                <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                                <div class="tx-flow-node"><span class="ic-box sm"><svg class="ic"><use href="#i-user"/></svg></span>관리자 확인</div>
+                                <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                                <div class="tx-flow-node"><span class="ic-box sm"><svg class="ic"><use href="#i-bank"/></svg></span>비용 지급<small>지급 기한 〔CJ 확인 필요〕</small></div>
+                                <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                                <div class="tx-flow-node"><span class="ic-box sm"><svg class="ic"><use href="#i-file"/></svg></span>대행수수료 세금계산서 발행</div>
+                                <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                                <div class="tx-flow-node"><span class="ic-box sm green"><svg class="ic"><use href="#i-wallet"/></svg></span>CJ가 수수료 지급</div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="ta-actions" style="margin-top:12px;">
                         <button class="btn btn-outline" onclick="openRecheck()">CJ에 재확인</button>
                         <button class="btn btn-primary" id="btnApproveQuote" onclick="approveQuote()" disabled>견적 승인 · 고객 노출</button>
@@ -216,26 +412,50 @@
                 <!-- CJ 수정 문구 → 고객 확인 요청 -->
                 <div class="card ta-section" id="secCopy" style="margin-top:24px;">
                     <div class="card-header">
-                        <h3 class="card-title">CJ 수정 문구 확인 · 고객에게 보내기</h3>
+                        <h3 class="card-title tx-title"><span class="ic-box"><svg class="ic"><use href="#i-pen"/></svg></span>CJ 수정 문구 확인 · 고객에게 보내기 <span class="tx-who semi"><svg class="ic"><use href="#i-semi"/></svg>반자동</span></h3>
                         <div class="card-description">반려 코드는 없습니다. CJ가 이 신청의 Slack 스레드에 수정 문구를 올리면 시스템이 오른쪽 칸에 자동으로 채웁니다. 원래 문구와 맞는지 확인하고 [확인했어요, 고객에게 보내기]를 누르면 고객 확인을 받고, 고객이 확인하면 그 문구로 매체에 전달합니다 (CJ 11/16 회신 · 11/24 내부 결정(6·7단계 반자동)).</div>
                     </div>
                     <div class="ta-alert warn" style="margin-bottom:12px;"><span class="ta-example">예시</span> 결제 후 CJ가 스레드에 수정 문구를 올리면 자동으로 채워집니다. 지금 상태(견적 승인 대기)에서는 아직 오지 않았고, 아래는 자동으로 채워진 때의 화면 예시입니다.</div>
-                    <div class="ta-test-rules">
-                        <div class="ta-test-rule"><b>고객 문구 확정 마감</b>발송 7일 전 (이 신청: 11/27(금) 발송 → <b style="display:inline;">11/20(금)</b>까지). CJ 반영 한도는 발송 4~5일 전이라 그 앞으로 둠</div>
-                        <div class="ta-test-rule"><b>고칠 수 있는 것</b>오타만. 금액 · 문구 추가는 일부 매체 말고는 불가 (CJ 11/23 회신)</div>
-                        <div class="ta-test-rule"><b>확정 뒤</b>확정한 문구로 CJ가 테스트 발송본(캡처 · 원문)을 늦어도 발송 1~2일 전까지 보내 줌 (CJ 11/23 16:12 회신)</div>
+
+                    <div class="tx-calc-cap"><svg class="ic sm"><use href="#i-calendar"/></svg>문구 일정 <small>· 이 신청: 11/27(금) 발송 기준</small></div>
+                    <div class="tx-sched" id="copySched">
+                        <div class="tx-dseg violet on">D-7 · 11/20(금)<small>고객 문구 확정 마감</small></div>
+                        <div class="tx-dseg na">D-5~4<small>CJ 반영 한도 (그 앞으로 마감을 둠)</small></div>
+                        <div class="tx-dseg blue">D-2~1<small>테스트 발송본 (늦어도)</small></div>
+                        <div class="tx-dseg dark">D-day · 11/27(금)<small>발송</small></div>
                     </div>
+
+                    <div class="tx-rules">
+                        <div class="tx-rule"><span class="ic-box sm violet"><svg class="ic"><use href="#i-hourglass"/></svg></span><div><b>고객 문구 확정 마감</b>발송 7일 전 (이 신청: 11/27(금) 발송 → <b style="display:inline;">11/20(금)</b>까지). CJ 반영 한도는 발송 4~5일 전이라 그 앞으로 둠</div></div>
+                        <div class="tx-rule"><span class="ic-box sm amber"><svg class="ic"><use href="#i-pen"/></svg></span><div><b>고칠 수 있는 것</b>오타만. 금액 · 문구 추가는 일부 매체 말고는 불가 (CJ 11/23 회신)</div></div>
+                        <div class="tx-rule"><span class="ic-box sm"><svg class="ic"><use href="#i-eye"/></svg></span><div><b>확정 뒤</b>확정한 문구로 CJ가 테스트 발송본(캡처 · 원문)을 늦어도 발송 1~2일 전까지 보내 줌 (CJ 11/23 16:12 회신)</div></div>
+                    </div>
+
+                    <div class="tx-flow-box" id="copyFlow" style="margin-bottom:12px;">
+                        <div class="tx-flow">
+                            <div class="tx-flow-node"><span class="ic-box sm amber"><svg class="ic"><use href="#i-hash"/></svg></span>CJ가 스레드에 수정 문구<span class="tx-who cj"><svg class="ic"><use href="#i-building"/></svg>CJ</span></div>
+                            <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                            <div class="tx-flow-node"><span class="ic-box sm"><svg class="ic"><use href="#i-bolt"/></svg></span>오른쪽 칸 · 메모 자동 채움<span class="tx-who auto"><svg class="ic"><use href="#i-bolt"/></svg>자동</span></div>
+                            <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                            <div class="tx-flow-node hl"><span class="ic-box sm violet"><svg class="ic"><use href="#i-user"/></svg></span>원래 문구와 맞는지 확인 · 보내기<span class="tx-who human"><svg class="ic"><use href="#i-user"/></svg>운영자</span></div>
+                            <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                            <div class="tx-flow-node"><span class="ic-box sm green"><svg class="ic"><use href="#i-mail"/></svg></span>고객 [확인] · [수정 요청]<small>TA_COPY_CONFIRM 메일 · 문자 + 마이페이지</small></div>
+                            <div class="tx-flow-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+                            <div class="tx-flow-node"><span class="ic-box sm"><svg class="ic"><use href="#i-hash"/></svg></span>고객 응답을 스레드로 CJ에<span class="tx-who auto"><svg class="ic"><use href="#i-bolt"/></svg>자동</span></div>
+                        </div>
+                    </div>
+
                     <div class="ta-side">
                         <div class="ta-pane">
-                            <div class="ta-pane-head"><span>원래 문구 (고객 신청)</span><span>11/16 09:12</span></div>
+                            <div class="ta-pane-head"><span class="tx-pane-label"><svg class="ic"><use href="#i-users"/></svg>원래 문구 (고객 신청)</span><span>11/16 09:12</span></div>
                             <div class="ta-pane-body ta-copy-diff">(광고) 고덕 한빛 리버뷰 잔여세대 분양
 고덕국제신도시 생활권, 84㎡ <del>선착순 계약</del>
 모델하우스: 평택역 도보 5분
 분양 문의 1600-0000</div>
                         </div>
                         <div class="ta-pane">
-                            <div class="ta-pane-head"><span>CJ 수정 문구</span><span class="ta-fetched" id="cjCopyBadge">Slack에서 자동으로 가져옴 · 11/19 14:02</span></div>
-                            <div class="ta-pane-body" style="padding:8px;">
+                            <div class="ta-pane-head"><span class="tx-pane-label"><svg class="ic"><use href="#i-building"/></svg>CJ 수정 문구</span><span class="ta-fetched" id="cjCopyBadge"><svg class="ic"><use href="#i-bolt"/></svg>Slack에서 자동으로 가져옴 · 11/19 14:02</span></div>
+                            <div class="ta-pane-body tx-pane-input" style="padding:8px;">
                                 <textarea class="form-control ta-auto-text" id="cjCopy" rows="7" readonly style="font-size:13px;line-height:1.7;">(광고)[한빛분양마케팅] 고덕 한빛 리버뷰 잔여세대 분양
 고덕국제신도시 생활권, 84㎡ 계약 진행 중
 모델하우스: 평택역 도보 5분
@@ -244,12 +464,13 @@
                             </div>
                         </div>
                     </div>
+                    <div class="tx-diff-legend"><span><del>빨강</del> 원래 문구에서 바뀐 부분</span><span>오른쪽: 스레드에서 자동으로 가져온 칸은 읽기 전용</span></div>
                     <div class="form-group" style="margin-top:12px;">
                         <label class="form-label">CJ 메모 <span class="ta-muted" style="font-weight:400;">· 같은 스레드 글에서 함께 가져옴 · 고객 안내에 함께 보여 줌</span></label>
                         <input class="form-control" id="cjCopyMemo" value="매체 가이드에 맞춰 표현과 전송자 명칭 · 무료 수신거부 문구를 고쳤습니다.">
                     </div>
-                    <div class="flex-between" style="flex-wrap:wrap;gap:12px;">
-                        <span class="ta-muted">가져오기는 자동, 보내기 전 확인은 사람이 합니다. 원래 문구와 맞는지 보고 누르세요. 고객 안내는 템플릿 문구(TA_COPY_CONFIRM)로 메일 · 문자 + 마이페이지, 고객 응답은 스레드로 CJ에 자동 전달됩니다.</span>
+                    <div class="tx-confirm">
+                        <span class="tx-confirm-txt"><svg class="ic"><use href="#i-info"/></svg><span>가져오기는 자동, 보내기 전 확인은 사람이 합니다. 원래 문구와 맞는지 보고 누르세요. 고객 안내는 템플릿 문구(TA_COPY_CONFIRM)로 메일 · 문자 + 마이페이지, 고객 응답은 스레드로 CJ에 자동 전달됩니다.</span></span>
                         <button class="btn btn-primary" onclick="requestCopyConfirm()">확인했어요, 고객에게 보내기</button>
                     </div>
                     <div class="ta-fallback"><button type="button" class="ta-linkbtn" id="cjCopyManualLink" onclick="manualCopy()">직접 붙여 넣기</button><span class="ta-muted">· 자동으로 못 가져왔을 때 (CJ가 스레드 밖에 답함, 형식이 다름 등)</span></div>
@@ -258,78 +479,98 @@
                 <!-- 테스트 발송본 등록 → 고객 확인 요청 -->
                 <div class="card ta-section" id="secTest" style="margin-top:24px;">
                     <div class="card-header">
-                        <h3 class="card-title">테스트 발송본 확인 · 고객에게 보내기</h3>
+                        <h3 class="card-title tx-title"><span class="ic-box"><svg class="ic"><use href="#i-eye"/></svg></span>테스트 발송본 확인 · 고객에게 보내기 <span class="tx-who semi"><svg class="ic"><use href="#i-semi"/></svg>반자동</span></h3>
                         <div class="card-description">CJ가 이 신청의 Slack 스레드에 문구 캡처 이미지와 원문을 올리면 시스템이 아래 칸에 자동으로 채웁니다 (CJ 11/23 회신 · 11/24 내부 결정(6·7단계 반자동)). 확인하고 [확인했어요, 고객에게 보내기]를 누르면 고객 마이페이지 「테스트 발송 확인」에 그대로 보입니다. 테스트 수신번호는 받지 않습니다.</div>
                     </div>
-                    <div class="ta-alert warn" style="margin-bottom:8px;"><span class="ta-example">예시</span> 결제 후 문구가 확정되면(발송 준비) 씁니다. 지금 상태(견적 승인 대기)에서는 아직 쓸 수 없고, 아래는 그때의 화면 예시입니다.</div>
-                    <div class="ta-test-rules">
-                        <div class="ta-test-rule"><b>이 단계의 뜻</b>확정한 문구가 그대로 나갔는지 보는 최종 확인. 문구 확정 · D-7 마감은 위 「CJ 수정 문구」에서</div>
-                        <div class="ta-test-rule"><b>언제 오나</b>문구 확정 후, 보통 발송 1~2일 전까지 CJ가 보내 줌 (CJ 11/23 16:12 회신)</div>
-                        <div class="ta-test-rule"><b>〔CJ 확인 필요〕</b>테스트 발송본(D-1~2)에서 오류를 찾으면 그때도 고칠 수 있는지, 다시 테스트하는지, 발송일 변경 · 비용은 답 없음</div>
+                    <div class="ta-alert warn" style="margin-bottom:12px;"><span class="ta-example">예시</span> 결제 후 문구가 확정되면(발송 준비) 씁니다. 지금 상태(견적 승인 대기)에서는 아직 쓸 수 없고, 아래는 그때의 화면 예시입니다.</div>
+                    <div class="tx-rules">
+                        <div class="tx-rule"><span class="ic-box sm"><svg class="ic"><use href="#i-check"/></svg></span><div><b>이 단계의 뜻</b>확정한 문구가 그대로 나갔는지 보는 최종 확인. 문구 확정 · D-7 마감은 위 「CJ 수정 문구」에서</div></div>
+                        <div class="tx-rule"><span class="ic-box sm"><svg class="ic"><use href="#i-calendar"/></svg></span><div><b>언제 오나</b>문구 확정 후, 보통 발송 1~2일 전까지 CJ가 보내 줌 (CJ 11/23 16:12 회신)</div></div>
+                        <div class="tx-rule cjq"><span class="ic-box sm amber"><svg class="ic"><use href="#i-alert"/></svg></span><div><b>〔CJ 확인 필요〕</b>테스트 발송본(D-1~2)에서 오류를 찾으면 그때도 고칠 수 있는지, 다시 테스트하는지, 발송일 변경 · 비용은 답 없음</div></div>
                     </div>
-                    <div class="ta-fetch-row"><span class="ta-fetched" id="testBadge">Slack에서 자동으로 가져옴 · 11/25 10:30</span><span class="ta-muted">스레드 글 하나에서 캡처 1장 · 원문 · 메모를 가져왔습니다</span></div>
+                    <div class="ta-fetch-row"><span class="ta-fetched" id="testBadge"><svg class="ic"><use href="#i-bolt"/></svg>Slack에서 자동으로 가져옴 · 11/25 10:30</span><span class="ta-muted">스레드 글 하나에서 캡처 1장 · 원문 · 메모를 가져왔습니다</span></div>
                     <div class="ta-drop" id="testDrop" hidden>
                         CJ 테스트 발송 캡처 이미지를 끌어 놓거나 <button class="btn btn-outline btn-sm" onclick="addTestShot()">이미지 선택</button><br>
                         <span class="ta-muted">자동으로 못 가져왔을 때만 씁니다 · 여러 장 올릴 수 있습니다 · PNG · JPG</span>
                     </div>
-                    <div class="ta-shots" id="testShots">
-                        <div class="ta-shot"><div class="ta-shot-img">직방/호갱노노<br>테스트 발송 캡처<br>(스레드에서 자동으로 가져옴)</div><div class="ta-shot-meta"><span class="ta-muted">캡처 1</span><button type="button" title="빼기" onclick="this.closest('.ta-shot').remove()">&times;</button></div></div>
-                    </div>
-                    <div class="form-group" style="margin-top:12px;">
-                        <label class="form-label">CJ 원문<span class="ta-req">*</span> <span class="ta-muted" style="font-weight:400;">· 스레드에서 자동으로 가져옴 · 고객 화면에 캡처와 함께 그대로 보여 줌</span></label>
-                        <textarea class="form-control ta-auto-text" id="testRaw" rows="6" readonly style="font-size:13px;line-height:1.7;">(광고)[한빛분양마케팅] 고덕 한빛 리버뷰 잔여세대 분양
+                    <div class="ta-grid-2" style="grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;">
+                        <div class="ta-shots" id="testShots" style="margin-top:8px;">
+                            <div class="ta-shot"><div class="ta-shot-img"><span><svg class="ic" style="width:26px;height:26px;color:#94a3b8;"><use href="#i-image"/></svg><br>직방/호갱노노<br>테스트 발송 캡처<br>(스레드에서 자동으로 가져옴)</span></div><div class="ta-shot-meta"><span class="ta-muted">캡처 1</span><button type="button" title="빼기" onclick="this.closest('.ta-shot').remove()">&times;</button></div></div>
+                        </div>
+                        <div>
+                            <div class="form-group" style="margin-top:8px;">
+                                <label class="form-label">CJ 원문<span class="ta-req">*</span> <span class="ta-muted" style="font-weight:400;">· 스레드에서 자동으로 가져옴 · 고객 화면에 캡처와 함께 그대로 보여 줌</span></label>
+                                <textarea class="form-control ta-auto-text" id="testRaw" rows="6" readonly style="font-size:13px;line-height:1.7;">(광고)[한빛분양마케팅] 고덕 한빛 리버뷰 잔여세대 분양
 고덕국제신도시 생활권, 84㎡ 계약 진행 중
 모델하우스: 평택역 도보 5분
 분양 문의 1600-0000
 무료수신거부 080-000-0000</textarea>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label">CJ 메모 <span class="ta-muted" style="font-weight:400;">· 같은 스레드 글에서 함께 가져옴 · 고객 안내에 함께 보여 줌 (선택)</span></label>
+                                <input class="form-control" id="testMemo" value="11/25 테스트 발송본입니다. 문의 번호 · 링크를 확인해 주세요.">
+                            </div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">CJ 메모 <span class="ta-muted" style="font-weight:400;">· 같은 스레드 글에서 함께 가져옴 · 고객 안내에 함께 보여 줌 (선택)</span></label>
-                        <input class="form-control" id="testMemo" value="11/25 테스트 발송본입니다. 문의 번호 · 링크를 확인해 주세요.">
-                    </div>
-                    <div class="flex-between" style="flex-wrap:wrap;gap:12px;">
-                        <span class="ta-muted">가져오기는 자동, 보내기 전 확인은 사람이 합니다. 캡처와 원문이 확정 문구와 맞는지 보고 누르세요. 고객 안내는 템플릿 문구(TA_TEST_CONFIRM)로 메일 · 문자 + 마이페이지.</span>
+                    <div class="tx-confirm">
+                        <span class="tx-confirm-txt"><svg class="ic"><use href="#i-info"/></svg><span>가져오기는 자동, 보내기 전 확인은 사람이 합니다. 캡처와 원문이 확정 문구와 맞는지 보고 누르세요. 고객 안내는 템플릿 문구(TA_TEST_CONFIRM)로 메일 · 문자 + 마이페이지.</span></span>
                         <button class="btn btn-primary" onclick="requestTestConfirm()">확인했어요, 고객에게 보내기</button>
                     </div>
                     <div class="ta-fallback"><button type="button" class="ta-linkbtn" id="testManualLink" onclick="manualTest()">직접 올리기</button><span class="ta-muted">· 자동으로 못 가져왔을 때 (CJ가 스레드 밖에 답함, 형식이 다름 등) 캡처를 올리고 원문을 붙여 넣습니다</span></div>
-                    <div class="ta-muted" style="margin-top:8px;">고객이 [이상 없음, 발송 진행]을 누르면 이 신청 Slack 스레드로 CJ에 「테스트 확인 완료, 발송 진행」이 자동으로 전달되고, [수정 요청]을 누르면 고객 의견이 같은 스레드로 CJ에 자동 전달됩니다. 이때 고칠 수 있는지는 CJ에 확인해 고객에게 알려 줍니다 〔CJ 확인 필요〕.</div>
+                    <div class="tx-branch" id="testBranch">
+                        <div class="ok"><svg class="ic"><use href="#i-check"/></svg><span>고객 [이상 없음, 발송 진행] → 이 신청 Slack 스레드로 CJ에 「테스트 확인 완료, 발송 진행」 자동 전달</span></div>
+                        <div class="fix"><svg class="ic"><use href="#i-pen"/></svg><span>고객 [수정 요청] → 고객 의견이 같은 스레드로 CJ에 자동 전달. 이때 고칠 수 있는지는 CJ에 확인해 고객에게 알려 줍니다 〔CJ 확인 필요〕</span></div>
+                    </div>
                 </div>
 
                 <!-- 취소 요청 처리 -->
                 <div class="card ta-section" id="secCancel" style="margin-top:24px;">
                     <div class="card-header">
-                        <h3 class="card-title">취소 요청 처리</h3>
+                        <h3 class="card-title tx-title"><span class="ic-box red"><svg class="ic"><use href="#i-ban"/></svg></span>취소 요청 처리 <span class="tx-who human"><svg class="ic"><use href="#i-user"/></svg>운영자 수기</span></h3>
                         <div class="card-description">결제 후 고객 사정 취소는 원칙상 받지 않습니다. 예외 요청은 매체 위약금 가이드로 관리자가 수기 처리합니다 (위약금 공제 후 환불).</div>
                     </div>
                     <div class="ta-alert warn" style="margin-bottom:12px;"><span class="ta-example">예시</span> 결제 후 고객이 마이페이지에서 [취소 요청]을 누르면 열립니다. 아래는 이 신청이 결제됐다고 가정한 예시 값입니다.</div>
-                    <div class="ta-grid-2">
+                    <div class="tx-cancel-grid">
                         <div>
                             <div class="table-container">
                                 <table class="ta-kv">
                                     <tr><th>고객 요청 사유</th><td>일정 변경 · 모델하우스 오픈이 12월로 밀렸습니다. <span class="ta-muted">(11/25 10:30 요청)</span></td></tr>
                                     <tr><th>확정 발송일 · 시각</th><td>11/27(금) 11:00 <span class="ta-muted">(CJ 부킹 결과 확정 시각)</span></td></tr>
-                                    <tr><th>취소 처리 기준일</th><td><input type="date" class="ta-input-sm" id="cancelDate" value="2026-11-25" style="max-width:170px;"> <span id="cancelDn" class="ta-res wa"></span></td></tr>
-                                    <tr><th>매체 위약금 기준</th><td><b>직방/호갱노노</b> (가이드에 따로 없어 「그 밖의 매체」 적용)<br>발송일 3일 전(D-3)까지 취소할 수 있습니다. 그 이후 취소하면 광고비의 20%가 위약금으로 부과됩니다.</td></tr>
+                                    <tr><th>취소 처리 기준일</th><td><div class="tx-cancel-dn"><input type="date" class="ta-input-sm" id="cancelDate" value="2026-11-25" style="max-width:170px;"> <span id="cancelDn" class="ta-res wa"></span></div></td></tr>
                                 </table>
                             </div>
+                            <div class="tx-calc-cap"><svg class="ic sm"><use href="#i-scale"/></svg>매체 위약금 기준 · <b>직방/호갱노노</b> <small>(가이드에 따로 없어 「그 밖의 매체」 적용)</small></div>
+                            <div class="tx-dbar" id="cancelBar">
+                                <div class="tx-dbar-track" style="grid-template-columns:3fr 3fr;">
+                                    <div class="tx-dseg free" id="segFree">D-3까지<small>취소 가능 · 위약금 0%</small></div>
+                                    <div class="tx-dseg p2" id="segPen">D-3 이후 (D-2 ~ 발송일)<small>위약금 20%</small></div>
+                                </div>
+                                <div class="tx-dbar-axis"><span>결제</span><span>D-3</span><span>발송일 11/27</span></div>
+                            </div>
+                            <div class="ta-muted" style="margin-top:6px;line-height:1.6;">고객 화면 문구: 발송일 3일 전(D-3)까지 취소할 수 있습니다. 그 이후 취소하면 광고비의 20%가 위약금으로 부과됩니다.</div>
                         </div>
-                        <div>
-                            <div class="table-container">
-                                <table class="ta-cmp" id="penaltyTable">
-                                    <thead><tr><th>계산</th><th class="ta-num">금액</th></tr></thead>
-                                    <tbody>
-                                        <tr><td>적용 위약금 비율</td><td class="ta-num v" id="penRate">-</td></tr>
-                                        <tr><td>CJ 비용 (요금표 150원 × 20,000건)</td><td class="ta-num v">3,000,000원</td></tr>
-                                        <tr><td>CJ에 낼 예상 위약금</td><td class="ta-num v" id="penCj">-</td></tr>
-                                        <tr><td>고객 결제 금액 (견적 금액 · 부가세 포함)</td><td class="ta-num v" id="penPaid"><span class="ta-tbd">〔결정〕</span></td></tr>
-                                        <tr><td>고객 예상 위약금</td><td class="ta-num v" id="penCust">-</td></tr>
-                                        <tr><td>예상 환불 금액 (결제 − 위약금)</td><td class="ta-num v" id="penRefund">-</td></tr>
-                                        <tr><td>└ 포인트 사용분 (기존 포인트 환불 프로세스)</td><td class="ta-num v">0원 <span class="ta-muted" style="font-weight:400;">(미사용)</span></td></tr>
-                                        <tr><td>└ PG 결제분 (결제 수단으로)</td><td class="ta-num v" id="penRefundPg">-</td></tr>
-                                    </tbody>
-                                </table>
+                        <div id="penaltyTable">
+                            <div class="tx-calc-cap" style="margin-top:0;"><svg class="ic sm"><use href="#i-building"/></svg>CJ에 낼 예상 위약금</div>
+                            <div class="tx-calc">
+                                <div class="tx-calc-box"><span class="t">CJ 비용</span><span class="n">3,000,000원</span><span class="s">요금표 150원 × 20,000건</span></div>
+                                <div class="tx-calc-op">×</div>
+                                <div class="tx-calc-box warn"><span class="t"><svg class="ic"><use href="#i-percent"/></svg>적용 위약금 비율</span><span class="n" id="penRate" style="font-size:14px;">-</span></div>
+                                <div class="tx-calc-op">=</div>
+                                <div class="tx-calc-box red"><span class="t">CJ에 낼 예상 위약금</span><span class="n" id="penCj">-</span></div>
                             </div>
-                            <div class="ta-muted" style="margin-top:6px;">PG 결제분은 결제 수단으로 (카드 승인 취소 / 가상계좌·전용계좌는 계좌 환불), 포인트 사용분은 기존 포인트 환불 프로세스로 〔결정〕. 위약금을 어느 쪽에서 먼저 뺄지, 포인트 환불 10% 차감 적용 여부는 아직 정하지 않았습니다 〔결정〕 (포인트 사용 자체는 11/24 주간회의에서 확정).</div>
+                            <div class="tx-calc-cap"><svg class="ic sm"><use href="#i-users"/></svg>고객 위약금 · 환불</div>
+                            <div class="tx-calc">
+                                <div class="tx-calc-box"><span class="t">고객 결제 금액</span><span class="n" id="penPaid"><span class="ta-tbd">〔결정〕</span></span><span class="s">견적 금액 · 부가세 포함</span></div>
+                                <div class="tx-calc-op">−</div>
+                                <div class="tx-calc-box red"><span class="t">고객 예상 위약금</span><span class="n" id="penCust">-</span><span class="s">결제 금액 × 같은 비율</span></div>
+                                <div class="tx-calc-op">=</div>
+                                <div class="tx-calc-box green"><span class="t"><svg class="ic"><use href="#i-refresh"/></svg>예상 환불 금액</span><span class="n" id="penRefund">-</span></div>
+                            </div>
+                            <div class="tx-mini-grid" style="grid-template-columns:1fr 1fr;">
+                                <div class="tx-mini"><b><svg class="ic sm"><use href="#i-point"/></svg>└ 포인트 사용분</b><span style="color:#334155;font-weight:700;">0원</span> (미사용) · 기존 포인트 환불 프로세스</div>
+                                <div class="tx-mini"><b><svg class="ic sm"><use href="#i-card"/></svg>└ PG 결제분 (결제 수단으로)</b><span id="penRefundPg" style="color:#334155;font-weight:700;">-</span></div>
+                            </div>
+                            <div class="ta-muted" style="margin-top:6px;line-height:1.6;">PG 결제분은 결제 수단으로 (카드 승인 취소 / 가상계좌·전용계좌는 계좌 환불), 포인트 사용분은 기존 포인트 환불 프로세스로 〔결정〕. 위약금을 어느 쪽에서 먼저 뺄지, 포인트 환불 10% 차감 적용 여부는 아직 정하지 않았습니다 〔결정〕 (포인트 사용 자체는 11/24 주간회의에서 확정).</div>
                         </div>
                     </div>
                     <div class="form-group" style="margin-top:12px;">
@@ -347,7 +588,7 @@
                 <div class="card ta-section" id="secSlack" style="margin-top:24px;">
                     <div class="card-header flex-between">
                         <div>
-                            <h3 class="card-title">Slack 전달 기록</h3>
+                            <h3 class="card-title tx-title"><span class="ic-box"><svg class="ic"><use href="#i-hash"/></svg></span>Slack 전달 기록</h3>
                             <div class="card-description">CJ와 주고받은 Slack 기록과 고객 알림. 모수 확인을 요청할 때 시스템(Slack 봇)이 신청 건마다 스레드를 열고, CJ는 그 건의 답을 그 스레드에 씁니다. 스레드 하나 = 신청 하나, 머리에 [톡벨 접수번호]. 최신이 아래.</div>
                         </div>
                         <div class="ta-actions">
@@ -355,15 +596,15 @@
                             <button class="btn btn-outline btn-sm" onclick="showToast('Slack으로 신청 전달을 다시 보냈습니다. 기록에 남았습니다.', 'success')">신청 다시 전달</button>
                         </div>
                     </div>
-                    <div class="ta-thread" id="slackThread"><span class="ta-muted">이 신청 스레드</span><span class="ta-thread-name">TA-20261116-001 · 고덕 한빛 리버뷰</span><span class="ta-muted">크루비와 같이 쓰는 채널 · 11/16 09:13 시작</span><span class="ta-cjq">〔CJ 확인 필요: 봇 연동 · 스레드 운영〕</span></div>
-                    <div class="ta-timeline" id="timelineList">
+                    <div class="ta-thread tx-thread" id="slackThread"><span class="ic-box sm"><svg class="ic"><use href="#i-hash"/></svg></span><span class="ta-muted">이 신청 스레드</span><span class="ta-thread-name">TA-20261116-001 · 고덕 한빛 리버뷰</span><span class="ta-muted">크루비와 같이 쓰는 채널 · 11/16 09:13 시작</span><span class="ta-cjq">〔CJ 확인 필요: 봇 연동 · 스레드 운영〕</span></div>
+                    <div class="ta-timeline tx-tl" id="timelineList">
                         <div class="ta-tl-item a-system">
-                            <span class="ta-tl-dot"></span>
+                            <span class="ta-tl-dot"><svg class="ic"><use href="#i-mail"/></svg></span>
                             <div class="ta-tl-head"><span class="ta-actor system">시스템</span><span class="ta-channel">메일 · 문자 → 고객</span><span>11/16 09:12</span><span class="ta-appr auto">자동</span></div>
                             <div class="ta-tl-body">접수 완료 안내 (템플릿 TA_RECEIVED)</div>
                         </div>
                         <div class="ta-tl-item a-system">
-                            <span class="ta-tl-dot"></span>
+                            <span class="ta-tl-dot"><svg class="ic"><use href="#i-send"/></svg></span>
                             <div class="ta-tl-head"><span class="ta-actor system">시스템</span><span class="ta-channel">Slack → CJ</span><span>11/16 09:13</span><span class="badge badge-info">① 신청 전달 · 스레드 시작</span><span class="ta-appr auto">자동 (배치)</span></div>
 <pre class="ta-pre" id="forwardText">[톡벨 TA-20261116-001] 모수 확인 요청
 - 매체사: 직방/호갱노노
@@ -379,7 +620,7 @@
 - 이미지: 고덕리버뷰_전단.jpg (첨부)</pre>
                         </div>
                         <div class="ta-tl-item a-cj">
-                            <span class="ta-tl-dot"></span>
+                            <span class="ta-tl-dot"><svg class="ic"><use href="#i-building"/></svg></span>
                             <div class="ta-tl-head"><span class="ta-actor cj">CJ</span><span class="ta-channel">Slack 회신</span><span>11/16 16:40</span><span class="badge badge-warning">CJ 회신</span></div>
                             <div class="ta-tl-body">[톡벨 TA-20261116-001] 직방 조건대로 2만 건 가능합니다. 비용 200만 원(VAT 별도)이고 11/27 발송 가능합니다.</div>
                             <div class="ta-answer-box" style="border-color:#c4b5fd;background:#f5f3ff;">
@@ -391,49 +632,52 @@
                                 <div class="ta-muted" style="margin-top:6px;">11/16 17:05 이지원 확인 · 건수는 그대로 확정, 금액은 요금표 기준(3,000,000원)과 달라 견적 승인 대기에서 재확인 필요. AI가 읽은 값은 사람이 확인하기 전에는 견적에 쓰지 않습니다.</div>
                             </div>
                         </div>
-                        <div class="ta-tl-item a-system">
-                            <span class="ta-tl-dot"></span>
+                        <div class="ta-tl-item a-system plan">
+                            <span class="ta-tl-dot"><svg class="ic"><use href="#i-card"/></svg></span>
                             <div class="ta-tl-head"><span class="ta-actor system">시스템</span><span class="ta-channel">Slack → CJ</span><span>결제 완료 시</span><span class="badge badge-secondary">② 결제 승인 전달 · 예정</span></div>
                             <div class="ta-tl-body ta-muted">고객 결제가 끝나면(카드 승인 · 가상계좌·전용계좌 입금 확인, 포인트만으로 결제하면 차감 완료) 추가 검수 없이 자동 전달: 「[톡벨 TA-20261116-001] 결제 승인 · 직방/호갱노노 20,000건 · 11/27 11:00 발송 진행 바랍니다」</div>
                         </div>
-                        <div class="ta-tl-item a-cj">
-                            <span class="ta-tl-dot"></span>
+                        <div class="ta-tl-item a-cj plan">
+                            <span class="ta-tl-dot"><svg class="ic"><use href="#i-pen"/></svg></span>
                             <div class="ta-tl-head"><span class="ta-actor cj">CJ</span><span class="ta-channel">스레드 답</span><span>CJ가 수정 문구를 올리면</span><span class="badge badge-secondary">수정 문구 도착 · 예정</span><span class="ta-appr auto">자동으로 가져옴</span></div>
-                            <div class="ta-tl-body ta-muted">시스템이 「CJ 수정 문구」 칸에 자동으로 채우고 확인함에 「크루비 답 도착 — 확인 후 고객에게 보내기」를 올립니다. 운영자가 확인하고 고객에게 보내면, 고객 응답([확인] · [수정 요청])은 이 스레드로 자동 전달됩니다.</div>
+                            <div class="ta-tl-body ta-muted">시스템이 「CJ 수정 문구」 칸에 자동으로 채우고 확인함에 「크루비 답 도착 - 확인 후 고객에게 보내기」를 올립니다. 운영자가 확인하고 고객에게 보내면, 고객 응답([확인] · [수정 요청])은 이 스레드로 자동 전달됩니다.</div>
                         </div>
-                        <div class="ta-tl-item a-cj">
-                            <span class="ta-tl-dot"></span>
+                        <div class="ta-tl-item a-cj plan">
+                            <span class="ta-tl-dot"><svg class="ic"><use href="#i-image"/></svg></span>
                             <div class="ta-tl-head"><span class="ta-actor cj">CJ</span><span class="ta-channel">스레드 답</span><span>CJ가 테스트 발송본을 올리면</span><span class="badge badge-secondary">테스트 발송본 도착 · 예정</span><span class="ta-appr auto">자동으로 가져옴</span></div>
                             <div class="ta-tl-body ta-muted">캡처 이미지와 원문을 「테스트 발송본」 칸에 자동으로 채우고 확인함에 올립니다. 운영자가 확인하고 고객에게 보냅니다. 스레드 밖에 답했거나 형식이 달라 못 가져오면 확인함에 「자동으로 못 가져옴 · 직접 붙여 넣기」로 올립니다.</div>
                         </div>
-                        <div class="ta-tl-item a-system">
-                            <span class="ta-tl-dot"></span>
+                        <div class="ta-tl-item a-system plan">
+                            <span class="ta-tl-dot"><svg class="ic"><use href="#i-check"/></svg></span>
                             <div class="ta-tl-head"><span class="ta-actor system">시스템</span><span class="ta-channel">Slack → CJ</span><span>고객 테스트 확인 시</span><span class="badge badge-secondary">③ 테스트 확인 전달 · 예정</span></div>
                             <div class="ta-tl-body ta-muted">고객이 [이상 없음, 발송 진행]을 누르면 자동 전달: 「[톡벨 TA-20261116-001] 테스트 확인 완료, 발송 진행」. [수정 요청]이면 고객 의견을 그대로 전달합니다.</div>
                         </div>
                     </div>
-                    <div class="ta-muted" style="margin-top:8px;">색 점: <span class="ta-actor cj">CJ</span> <span class="ta-actor operator">운영자</span> <span class="ta-actor system">시스템</span></div>
+                    <div class="tx-legend-row"><span>색 점:</span><span><i style="background:#f59e0b;"><svg class="ic"><use href="#i-building"/></svg></i>CJ</span><span><i style="background:#1e40af;"><svg class="ic"><use href="#i-user"/></svg></i>운영자</span><span><i style="background:#94a3b8;"><svg class="ic"><use href="#i-gear"/></svg></i>시스템</span><span><i class="dash"></i>점선 = 예정 (아직 일어나지 않음)</span></div>
                 </div>
 
                 <div class="ta-grid-2" style="margin-top:24px;">
                     <!-- 결과 리포트 -->
                     <div class="card ta-section" id="secReport">
                         <div class="card-header">
-                            <h3 class="card-title">결과 리포트 업로드</h3>
+                            <h3 class="card-title tx-title"><span class="ic-box"><svg class="ic"><use href="#i-chart"/></svg></span>결과 리포트 업로드</h3>
                             <div class="card-description">CJ 리포트 엑셀을 올리면 읽어서 정돈된 표로 고객 마이페이지에 보여 줍니다. 발송 후 약 4일 안에 받습니다.</div>
                         </div>
-                        <div class="ta-drop">
-                            엑셀 · 이미지를 끌어 놓거나 <button class="btn btn-outline btn-sm" disabled>파일 선택</button><br>
+                        <div class="ta-drop tx-drop">
+                            <span class="ic-box gray"><svg class="ic"><use href="#i-upload"/></svg></span>
+                            <span>엑셀 · 이미지를 끌어 놓거나 <button class="btn btn-outline btn-sm" disabled>파일 선택</button></span>
                             <span class="ta-muted">발송 완료 이후에 올릴 수 있습니다. 지금 상태: 견적 승인 대기</span>
                         </div>
                         <div class="ta-sub-title" style="margin-top:16px;">읽은 결과 미리보기 <span class="ta-muted">(예시: 업로드 후 이렇게 보입니다)</span></div>
-                        <div class="table-container">
-                            <table class="ta-kv">
-                                <tr><th>현장명</th><td>고덕 한빛 리버뷰 <span class="badge badge-success">일치</span></td></tr>
-                                <tr><th>매체</th><td>직방/호갱노노 <span class="badge badge-success">일치</span></td></tr>
-                                <tr><th>발송 일시</th><td>2026-11-27 11:00 <span class="badge badge-success">일치</span></td></tr>
-                                <tr><th>발송 / 성공 / 클릭</th><td>20,000 / <b style="color:#dc2626;">19,820</b> / -</td></tr>
-                            </table>
+                        <div class="tx-report-checks">
+                            <div class="tx-report-check"><span class="tx-box-k"><svg class="ic sm"><use href="#i-check"/></svg>현장명 · 일치</span><span class="v">고덕 한빛 리버뷰</span></div>
+                            <div class="tx-report-check"><span class="tx-box-k"><svg class="ic sm"><use href="#i-check"/></svg>매체 · 일치</span><span class="v">직방/호갱노노</span></div>
+                            <div class="tx-report-check"><span class="tx-box-k"><svg class="ic sm"><use href="#i-check"/></svg>발송 일시 · 일치</span><span class="v">2026-11-27 11:00</span></div>
+                        </div>
+                        <div class="tx-bars" aria-label="발송 / 성공 / 클릭">
+                            <div class="tx-bar-row"><span>발송</span><div class="tx-bar"><i style="width:100%"></i></div><span class="n">20,000</span></div>
+                            <div class="tx-bar-row"><span>성공</span><div class="tx-bar"><i class="red" style="width:99.1%"></i></div><span class="n" style="color:#dc2626;">19,820</span></div>
+                            <div class="tx-bar-row"><span>클릭</span><div class="tx-bar"><i class="none" style="width:100%"></i></div><span class="n ta-muted">- 미제공</span></div>
                         </div>
                         <div class="ta-alert danger" style="margin-top:12px;">성공 건수(19,820)가 확정 건수(20,000)보다 적습니다. 운영자 확인 전에는 고객에게 리포트가 보이지 않습니다.</div>
                         <div class="ta-alert warn">클릭 수 칸이 「-」이면 고객 화면에 「이 매체는 클릭 수를 제공하지 않습니다」로 표시합니다. 표 모양은 실제 CJ 엑셀로 시험한 뒤 확정합니다.</div>
@@ -468,15 +712,15 @@
                     <!-- 상태 이력 -->
                     <div class="card ta-section" id="secHistory">
                         <div class="card-header">
-                            <h3 class="card-title">상태 이력</h3>
+                            <h3 class="card-title tx-title"><span class="ic-box gray"><svg class="ic"><use href="#i-history"/></svg></span>상태 이력</h3>
                         </div>
                         <div class="table-container">
                             <table>
                                 <thead><tr><th>일시</th><th>변경</th><th>바꾼 쪽</th><th>사유</th></tr></thead>
                                 <tbody>
-                                    <tr><td class="ta-muted">11/16 17:05</td><td>CJ 전달 → <b>견적 승인 대기</b></td><td>운영자 이지원</td><td>CJ 회신 읽은 값 확인</td></tr>
-                                    <tr><td class="ta-muted">11/16 09:13</td><td>접수 → <b>CJ 전달</b></td><td>시스템</td><td>Slack 신청 전달 (배치)</td></tr>
-                                    <tr><td class="ta-muted">11/16 09:12</td><td>— → <b>접수</b></td><td>고객</td><td>신청 양식 [신청하기]</td></tr>
+                                    <tr><td class="ta-muted">11/16 17:05</td><td>CJ 전달 → <b>견적 승인 대기</b></td><td><span class="tx-hist-who"><svg class="ic"><use href="#i-user"/></svg>운영자 이지원</span></td><td>CJ 회신 읽은 값 확인</td></tr>
+                                    <tr><td class="ta-muted">11/16 09:13</td><td>접수 → <b>CJ 전달</b></td><td><span class="tx-hist-who"><svg class="ic"><use href="#i-gear"/></svg>시스템</span></td><td>Slack 신청 전달 (배치)</td></tr>
+                                    <tr><td class="ta-muted">11/16 09:12</td><td>- → <b>접수</b></td><td><span class="tx-hist-who"><svg class="ic"><use href="#i-users"/></svg>고객</span></td><td>신청 양식 [신청하기]</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -589,7 +833,9 @@
         const SEND_DATE = '2026-11-27';
         function num(v) { return Number(String(v).replace(/[^0-9.]/g, '')) || 0; }
         function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
-        function res(cls, t) { return `<span class="ta-res ${cls}">${t}</span>`; }
+        const RES_IC = { ok: 'i-tick', ng: 'i-x', wa: 'i-alert', na: 'i-info' };
+        const svg = id => `<svg class="ic"><use href="#${id}"/></svg>`;
+        function res(cls, t) { return `<span class="ta-res ${cls}">${svg(RES_IC[cls] || 'i-info')}${t}</span>`; }
 
         // 견적 대조: 요청 건수 · CJ 회신 건수 · 요금표 기준 · CJ 회신 금액 · 고객 결제 금액
         function recalcQuote() {
@@ -599,6 +845,7 @@
             const ref = qty * MEDIA_UNIT;
             const warns = [];
             document.getElementById('refAmount').textContent = won(ref);
+            document.getElementById('fxQty').textContent = qty.toLocaleString('ko-KR');
 
             if (qty === REQ_QTY) document.getElementById('resQty').innerHTML = res('ok', '요청과 같음');
             else { document.getElementById('resQty').innerHTML = res('ng', `요청과 ${(qty - REQ_QTY).toLocaleString('ko-KR')}건 차이`); warns.push(`CJ 회신 건수(${qty.toLocaleString('ko-KR')})가 요청 건수(20,000)와 다릅니다. 고객에게 바뀐 건수로 안내할지 확인하세요.`); }
@@ -614,7 +861,9 @@
             if (price) {
                 const supply = price * qty;
                 const total = supply * 1.1, point = 0;
-                cust.innerHTML = `${won(total)} <span class="ta-muted" style="font-weight:400;">(공급가 ${won(supply)} + 부가세 ${won(supply * 0.1)})</span>`;
+                cust.textContent = won(total);
+                document.getElementById('fxSupply').textContent = `공급가 ${won(supply)}`;
+                document.getElementById('fxVat').textContent = won(supply * 0.1);
                 document.getElementById('payPoint').textContent = won(point);
                 document.getElementById('payPg').textContent = won(total - point);
                 document.getElementById('payTotal').textContent = won(total);
@@ -622,6 +871,8 @@
                 document.getElementById('resCust').innerHTML = res('ok', `포인트 0원 + PG ${won(total)} = 견적 금액`);
             } else {
                 cust.innerHTML = '<span class="ta-tbd">미정</span>';
+                document.getElementById('fxSupply').textContent = '공급가 미정';
+                document.getElementById('fxVat').innerHTML = '<span class="ta-tbd">미정</span>';
                 ['payPg', 'payTotal'].forEach(id => document.getElementById(id).innerHTML = '<span class="ta-tbd">미정</span>');
                 document.getElementById('resPrice').innerHTML = res('wa', '〔결정〕 미등록');
                 document.getElementById('resCust').innerHTML = res('wa', '판매 단가 필요');
@@ -631,6 +882,10 @@
                 ? warns.map(w => `<div class="ta-alert danger">${w}</div>`).join('')
                 : '<div class="ta-alert ok">대조 통과: 요청 건수 · CJ 회신 건수 · 금액이 맞고 고객 결제 금액이 계산됐습니다.</div>';
             document.getElementById('btnApproveQuote').disabled = warns.length > 0;
+            // 지금 할 일: 대조에서 남은 것 (경고와 같은 내용)
+            document.getElementById('nowList').innerHTML = warns.length
+                ? warns.map(w => `<li class="ng">${svg('i-x')}<span>${w}</span></li>`).join('')
+                : `<li class="ok">${svg('i-check')}<span>대조 통과. [견적 승인 · 고객 노출]을 누르면 고객 마이페이지에 견적이 보입니다.</span></li>`;
             recalcCancel();
         }
         ['cjQty', 'cjAmount', 'salePrice'].forEach(id => document.getElementById(id).addEventListener('input', recalcQuote));
@@ -638,6 +893,9 @@
         function approveQuote() {
             document.getElementById('headStatus').textContent = '결제 대기';
             document.getElementById('headStatus').className = 'ta-status s-customer';
+            const steps = document.querySelectorAll('#stepList .tx-step');
+            steps[2].className = 'tx-step done'; steps[2].querySelector('.tx-step-sub').textContent = '승인 완료';
+            steps[3].className = 'tx-step cur';
             showToast('견적을 승인했습니다. 고객 마이페이지에 견적이 보이고, 메일 · 문자로 안내했습니다 (템플릿 TA_QUOTED).', 'success');
         }
         function openRecheck() {
@@ -661,12 +919,12 @@
         function manualCopy() {
             const t = document.getElementById('cjCopy');
             t.readOnly = false; t.value = ''; t.focus();
-            const b = document.getElementById('cjCopyBadge'); b.textContent = '직접 붙여 넣는 중'; b.classList.add('manual');
+            const b = document.getElementById('cjCopyBadge'); b.innerHTML = svg('i-user') + '직접 붙여 넣는 중'; b.classList.add('manual');
         }
         function manualTest() {
             document.getElementById('testDrop').hidden = false;
             const t = document.getElementById('testRaw'); t.readOnly = false;
-            const b = document.getElementById('testBadge'); b.textContent = '직접 올리는 중'; b.classList.add('manual');
+            const b = document.getElementById('testBadge'); b.innerHTML = svg('i-user') + '직접 올리는 중'; b.classList.add('manual');
             t.focus();
         }
 
@@ -723,6 +981,9 @@
             const rate = dn >= 3 ? 0 : 0.2;
             document.getElementById('cancelDn').textContent = dn >= 0 ? `D-${dn}` : '발송일 지남';
             document.getElementById('penRate').textContent = dn >= 3 ? '0% (D-3까지 취소 가능)' : '20% (D-3 이후)';
+            // D-day 막대: 처리 기준일이 들어간 구간 강조
+            document.getElementById('segFree').classList.toggle('on', dn >= 3);
+            document.getElementById('segPen').classList.toggle('on', dn < 3);
             document.getElementById('penCj').textContent = won(MEDIA_UNIT * REQ_QTY * rate);
             const price = num(document.getElementById('salePrice').value);
             if (price) {
@@ -803,6 +1064,8 @@
                     '• 미답변 고객 질문이 있으면 빨간 배지 → 확인함으로 이동. 없으면 숨김',
                     '• 상호 · 현장명 · 발송 건수 · 희망 발송일(1순위)과 희망 발송 시각 1순위 · 접수 일시',
                     '• 이 고객의 진행 중 신청 수 (규칙: 고객당 한 건)',
+                    '【화면 (12/7)】',
+                    '• 상호 · 현장명 · 건수 · 희망 발송 · 접수 · 진행 중 신청을 아이콘과 함께 한 줄로. 근거: 고객 화면과 같은 방식의 가독성 개선(12/7)',
                     '【API】',
                     '• GET /admin/target-ad/requests/:id (상세 + Slack 기록 + 상태 이력)'
                 ]
@@ -822,8 +1085,45 @@
                 ]
             },
             {
+                selector: '#taStepper',
+                title: '3. 진행 스텝퍼',
+                position: { top: '-10px', left: '-10px' },
+                description: '스텝퍼 + 범례 (Stepper + Legend)',
+                function: '이 신청이 8단계 중 어디에 있는지, 각 단계를 누가(자동 · 반자동 · 운영자 · CJ · 고객) 하는지 한눈에 표시',
+                behavior: [
+                    '【단계】',
+                    '• 1 접수 · CJ 전달(자동, 배치) → 2 회신 확인(AI 보조 · 운영자) → 3 견적 승인(운영자) → 4 결제(고객, Slack 결제 승인 전달은 자동) → 5 문구 확정(반자동) → 6 테스트 확인(반자동) → 7 발송(CJ) → 8 리포트(운영자 확인 후 등록)',
+                    '• 반자동 = 6·7단계 (11/24 내부 결정): Slack 스레드에서 가져오기는 자동, 고객에게 보내기 전 확인은 사람',
+                    '【표시】',
+                    '• 끝난 단계 초록 + 시각 · 처리자, 지금 단계 보라 테두리 + 「지금」, 남은 단계 회색 + 기한 힌트(문구 확정 마감 D-7, 테스트 보통 D-1~2, 리포트 발송 후 약 4일)',
+                    '• 상태 배지(11개 상태)를 8단계로 묶어 보여 줌. 반려 · 취소는 상단 상태 배지로 표시',
+                    '• [견적 승인 · 고객 노출]을 누르면 3단계 완료, 4단계(결제)가 지금 단계로 바뀜',
+                    '【근거】',
+                    '• 고객 화면과 같은 방식의 가독성 개선(12/7). 단계 · 담당 구분은 이 화면의 기존 섹션 설명(11/16 회의 · CJ 11/16 · 11/23 회신 · 11/24 결정) 그대로'
+                ]
+            },
+            {
+                selector: '#taNow',
+                title: '4. 지금 할 일',
+                position: { top: '-10px', left: '-10px' },
+                description: '할 일 카드 (Action Card)',
+                function: '지금 상태에서 운영자가 할 일 · 막힌 이유 · 다음 기한 · 바로가기 버튼',
+                behavior: [
+                    '【표시】',
+                    '• 제목: 지금 상태의 할 일 (견적 승인 대기 → 「견적 검수 · 승인」)',
+                    '• 목록: 견적 대조에서 남은 경고를 그대로 보여 줌 (CJ 회신 금액 ≠ 요금표 기준, 판매 단가 〔결정〕 등). 대조를 고치면 바로 바뀌고, 모두 맞으면 「대조 통과」',
+                    '• 다음 기한: 고객 문구 확정 마감(발송 7일 전, 이 신청 11/20(금))',
+                    '【버튼】',
+                    '• [대조표로 가기]: 「8. 견적 검수 · 승인」으로 이동 · [CJ에 재확인]: 재확인 모달(19번)',
+                    '【상태별】',
+                    '• 다른 상태에서는 그 상태의 할 일로 바뀜 (예: 문구 확인 중 → 고객 응답 대기, 발송 완료 → 리포트 등록). 확인함의 할 일과 같은 내용',
+                    '【근거】',
+                    '• 고객 화면과 같은 방식의 가독성 개선(12/7)'
+                ]
+            },
+            {
                 selector: '#taNav',
-                title: '3. 섹션 이동',
+                title: '5. 섹션 이동',
                 position: { top: '-10px', left: '-10px' },
                 description: '앵커 메뉴 (Anchor Nav)',
                 function: '긴 상세 화면에서 섹션으로 바로 이동',
@@ -831,20 +1131,20 @@
                     '【동작】',
                     '• 머리글 아래에 붙어 따라옴(sticky), 누르면 해당 섹션으로 스크롤',
                     '【구성】',
-                    '• 신청 내용 · 견적 검수 · 승인 · CJ 수정 문구 · 테스트 발송본 · 취소 요청 처리 · Slack 전달 기록 · 결과 리포트 · 상태 이력'
+                    '• 신청 내용 · 견적 검수 · 승인 · CJ 수정 문구 · 테스트 발송본 · 취소 요청 처리 · Slack 전달 기록 · 결과 리포트 · 상태 이력 (항목마다 아이콘)'
                 ]
             },
             // ===== 신청 내용 =====
             {
                 selector: '#secInfo',
-                title: '4. 신청 내용',
+                title: '6. 신청 내용',
                 position: { top: '-10px', left: '-10px' },
-                description: '정보 표 (Key-Value Table)',
+                description: '아이콘 정보 그리드 + 범위 막대 + 칩 (Icon Info Grid + Range Bar + Chips)',
                 function: '신청 양식 값 (target_ad_request). CJ 모수확인 요청 양식에 들어가는 항목만',
                 behavior: [
                     '【항목 (11/16 회의 확정)】',
                     '• 매체(1개) · 현장명 또는 캠페인명',
-                    '• 타겟 연령 + 부족 시 확대 범위(예: 30~55 → 25~60), 지역 + 부족 시 확대 우선순위(순서 목록), 둘 다 확대 가능이면 먼저 넓힐 것 — CJ 11/23 회신 "연령/지역이 너무 한정적인 경우 우선 순위 등으로 전달주시면 확인해 전달드리겠습니다", 예시 "지역: 수원 권선구>장안구>팔달구>화성시 효행구>만세구 (우선순위)", "연령: 3065, (부족시 2569)", "** 지역/연령도 우선 적용 확인 필요"',
+                    '• 타겟 연령 + 부족 시 확대 범위(예: 30~55 → 25~60), 지역 + 부족 시 확대 우선순위(순서 목록), 둘 다 확대 가능이면 먼저 넓힐 것 - CJ 11/23 회신 "연령/지역이 너무 한정적인 경우 우선 순위 등으로 전달주시면 확인해 전달드리겠습니다", 예시 "지역: 수원 권선구>장안구>팔달구>화성시 효행구>만세구 (우선순위)", "연령: 3065, (부족시 2569)", "** 지역/연령도 우선 적용 확인 필요"',
                     '• 발송 건수 (매체 최소 건수 충족 여부 함께 표시)',
                     '• 발송가망일 1~3순위 + 희망 발송 시각 1·2순위 (30분 단위 08:00~20:30. 야간 21시~08시 광고 전송 금지 · 이용약관 제12조)',
                     '• CJ 회신(11/17): 30분 간격 우선순위로 전달, 마감 시 근처 시간대 부킹 후 안내. CJ는 보통 목/금 11시대를 선호',
@@ -853,13 +1153,18 @@
                     '• 성별, 테스트 수신번호(CJ 11/23 회신: 캡처본+원문으로 전달하므로 필요 없음), 연락처, 광고 목적, 사업자 유형, 업종별 질문, 예산, 챗봇 메모',
                     '【회원 정보】',
                     '• 신청 항목이 아닌 회원 가입 정보(상호 · 담당자 · 연락처 · 이메일)를 따로 보여 줌. [회원 상세]로 이동',
+                    '【화면 (12/7)】',
+                    '• 매체 · 대상 / 일정 / 제목 · 문구 / 회원 정보로 묶은 아이콘 카드',
+                    '• 연령: 범위 막대(진한 = 신청 범위, 점선 = 부족 시 확대 가능 범위), 지역 · 확대 순서 · 먼저 넓힐 것 · 발송가망일 · 희망 시각: 순위 번호 칩',
+                    '• 발송 건수: 매체 최소 건수 대비 막대 + 충족 배지',
+                    '• 근거: 고객 화면과 같은 방식의 가독성 개선(12/7)',
                     '【수정】',
                     '• 읽기 전용. 문구가 바뀌면 「CJ 수정 문구」로만 바뀜'
                 ]
             },
             {
                 selector: '#contactCell',
-                title: '5. 연락처 마스킹 · 보기',
+                title: '7. 연락처 마스킹 · 보기',
                 position: { top: '-12px', left: '-12px' },
                 description: '마스킹 텍스트 + 버튼 (Masked Text + Button)',
                 function: '회원 연락처 · 이메일은 마스킹해서 보여 주고, 권한이 있을 때만 원문 열람',
@@ -874,9 +1179,9 @@
             // ===== 견적 =====
             {
                 selector: '#secQuote',
-                title: '6. 견적 검수 · 승인',
+                title: '8. 견적 검수 · 승인',
                 position: { top: '-10px', left: '-10px' },
-                description: '대조 표 + 버튼 (Compare Table + Buttons)',
+                description: '비교 카드 + 범위 칩 + 계산식 카드 + 버튼 (Compare Cards + Scope Chips + Formula + Buttons)',
                 function: '요청 건수 · CJ 회신 건수 · CJ 회신 금액 · 판매 단가 · 고객 결제 금액을 대조하고 승인해야 고객 마이페이지에 견적이 보임',
                 behavior: [
                     '【대조 항목】',
@@ -897,32 +1202,63 @@
                     '• [CJ에 재확인]: 회신 값과 기준 값을 넣은 Slack 재확인 문구 모달',
                     '• [견적 승인 · 고객 노출]: POST /admin/target-ad/requests/:id/quote/approve {cjQty, cjAmount, unitPrice, expandApplied, finalTarget} → 결제 대기, 템플릿 TA_QUOTED 메일 · 문자 + 마이페이지',
                     '• 승인자 · 승인 시각 · 대조 값을 남김',
-                    '【결제 이후 (참고)】',
+                    '【화면 (12/7)】',
+                    '• 건수 대조(요청 건수 VS CJ 회신 건수)와 금액 대조(요금표 기준 비용 VS CJ 회신 금액)를 나란히 놓은 비교 카드. 결과는 아이콘 + 글자 배지(✓ 같음 / × 차이 / ! 확인 필요), 차이 나는 카드는 빨간 배경',
+                    '• 확대 적용 카드: 왼쪽 셀렉트 · 최종 조건 글, 오른쪽에 신청 때 받은 범위(연령 막대 · 지역 순위 칩 · 먼저 넓힐 것)를 함께 보여 줘 범위 안인지 바로 비교',
+                    '• 고객 결제 금액은 계산식 카드: 공급가(판매 단가 입력 × CJ 회신 건수) + 부가세 10% = 고객 결제 금액(견적 금액)',
+                    '• 근거: 고객 화면과 같은 방식의 가독성 개선(12/7)',
+                    '• 결제 정보 · CJ 정산 흐름은 「9. 결제 정보」 · 「10. 건별 흐름 · CJ 정산」으로 나눠 설명'
+                ]
+            },
+            {
+                selector: '#payInfo',
+                title: '9. 결제 정보',
+                position: { top: '-10px', left: '-10px' },
+                description: '계산식 카드 + 작은 정보 칸 (Formula + Mini Info)',
+                function: '고객 결제 후 포인트 · 마일리지 사용액 + PG 결제액 = 합계(견적 금액)를 계산식으로 보여 주고 결제 수단 · 승인번호 · 결제 시각 표시',
+                behavior: [
+                    '【결제 (참고)】',
                     '• 고객 결제 기본: PG 바로 결제. 이니시스 모듈에 PG 결제액만 고정, 신용카드·가상계좌·전용계좌 중 하나로 (지금 톡벨 결제수단 그대로)',
                     '• 포인트 · 마일리지 사용 확정: 기존 포인트 제도 그대로 결제할 때 사용 (11/24 주간회의 결정). 쓰면 마일리지 → 포인트 순, 결제(발송 승인) 시점 차감, 나머지를 PG로',
                     '• 결제 완료 = 카드 승인 또는 가상계좌·전용계좌 입금 확인(기존 payment/noti/vbank 통지), 포인트만으로 결제하면 차감 완료 → 추가 검수 없이 Slack 결제 승인 전달 → 발송 준비',
-                    '• 결제 정보 칸: 포인트 · 마일리지 사용액(미사용이면 0원, 「확정」 배지) · PG 결제액 · 합계(= 견적 금액) · 결제 수단 · 승인번호 또는 가상계좌·전용계좌번호 · 결제 시각',
+                    '【표시】',
+                    '• 계산식: 포인트 · 마일리지 사용액(미사용이면 0원, 「확정」 배지) + PG 결제액 = 합계(= 견적 금액)',
+                    '• 작은 칸: 결제 수단 · 승인번호 또는 가상계좌·전용계좌번호 · 결제 시각 (결제 전에는 무엇이 들어오는지 안내)',
                     '• 대조: 포인트 사용액 + PG 결제액 ≠ 견적 금액이면 빨간 경고 (결제 통지 금액 검증)',
-                    '【CJ 정산 (후불, 11/24 결정)】',
-                    '• 건별로 CJ에 비용을 미리 입금하는 단계 없음. 결제 → Slack 결제 승인 전달 → CJ 부킹 흐름은 그대로',
-                    '• 매달: CJ가 M월 사용분 정산내역서 · 세금계산서를 M+1월 발행 → 관리자 확인 → 비용 지급(지급 기한 〔CJ 확인 필요〕) · 대행수수료 세금계산서 발행 → CJ 수수료 지급',
+                    '【근거】',
+                    '• 고객 화면과 같은 방식의 가독성 개선(12/7)'
+                ]
+            },
+            {
+                selector: '#settleFlow',
+                title: '10. 건별 흐름 · CJ 정산 (후불)',
+                position: { top: '-10px', left: '-10px' },
+                description: '아이콘 흐름도 2줄 (Flow Diagram)',
+                function: '결제 → Slack 결제 승인 전달 → CJ 부킹(건별)과 톡벨-CJ 매달 후불 정산 순서를 흐름도로 표시',
+                behavior: [
+                    '【건별 (11/24 결정)】',
+                    '• 고객 결제(고객) → Slack 결제 승인 전달(자동) → CJ 부킹(CJ). 건별로 CJ에 비용을 미리 입금하는 단계 없음',
+                    '• 고객 결제 마감은 CJ 입금 기한에 묶이지 않음 → 〔정할 것: 고객 결제 마감〕',
+                    '【매달 정산 (후불, 11/24 결정)】',
+                    '• CJ가 M월 사용분 정산내역서 · 세금계산서를 M+1월 발행 → 관리자 확인 → 비용 지급(지급 기한 〔CJ 확인 필요〕) → 대행수수료 세금계산서 발행 → CJ 수수료 지급',
                     '• 시작 전 1회: 이용신청서(후불 양식 〔CJ 확인 필요〕) 기입 · 날인 후 스캔본 전달 + 보증보험 증권 제출(기준은 CJ와 협의)',
                     '• 정산 화면은 따로 없음 (이 설명으로 대신함)',
-                    '• 고객 결제 마감은 CJ 입금 기한에 묶이지 않음 → 〔정할 것: 고객 결제 마감〕'
+                    '【근거】',
+                    '• 내용은 11/24 결정 그대로, 글 안내를 흐름도로 바꾼 것: 고객 화면과 같은 방식의 가독성 개선(12/7)'
                 ]
             },
             {
                 selector: '#secCopy',
-                title: '7. CJ 수정 문구 확인 → 고객에게 보내기 (반자동)',
+                title: '11. CJ 수정 문구 확인 → 고객에게 보내기 (반자동)',
                 position: { top: '-10px', left: '-10px' },
-                description: '2단 비교 + 자동 채움 + 버튼 + 대체 링크 (Side by Side + Auto-filled Textarea + Button + Link)',
+                description: '일정 막대 + 규칙 카드 + 흐름도 + 2단 비교 + 자동 채움 + 버튼 + 대체 링크 (D-day Bar + Rule Cards + Flow + Side by Side + Auto-filled Textarea + Button + Link)',
                 function: 'CJ가 신청 스레드에 올린 수정 문구를 시스템이 자동으로 채우고, 운영자가 확인한 뒤 고객 확인을 요청',
                 behavior: [
                     '【배경 (CJ 11/16 회신)】',
                     '• 반려 코드 없음. CJ가 수정 문구 전달 → 광고주 컨펌 → 수정 없으면 그 문구로 매체 전달',
                     '【반자동 흐름 (11/24 내부 결정(6·7단계 반자동))】',
                     '• 가져오기는 자동, 보내기 전 확인은 사람 (11/16 회의 원칙: CJ 회신 확인 · 고객 커뮤니케이션은 사람이)',
-                    '• CJ가 이 신청 Slack 스레드(「10. Slack 전달 기록」)에 수정 문구를 올림 → 시스템이 오른쪽 칸 · CJ 메모에 자동으로 채움, 표시 「Slack에서 자동으로 가져옴 · 시각」 → 확인함에 「크루비 답 도착 — 확인 후 고객에게 보내기」',
+                    '• CJ가 이 신청 Slack 스레드(「14. Slack 전달 기록」)에 수정 문구를 올림 → 시스템이 오른쪽 칸 · CJ 메모에 자동으로 채움, 표시 「Slack에서 자동으로 가져옴 · 시각」 → 확인함에 「크루비 답 도착 - 확인 후 고객에게 보내기」',
                     '• 운영자는 원래 문구와 맞는지 확인하고 [확인했어요, 고객에게 보내기] 한 번. 자동으로 채운 칸은 읽기 전용',
                     '• 대체 경로 [직접 붙여 넣기]: 자동으로 못 가져왔을 때(CJ가 스레드 밖에 답함, 형식이 다름 등) 칸을 비우고 운영자가 붙여 넣음. 표시 「직접 붙여 넣는 중」',
                     '• 운영이 안정되면 확인 없이 완전 자동으로 바꿀 수 있음 (지금은 하지 않음)',
@@ -934,31 +1270,36 @@
                     '• 고객 [확인] → 스레드로 CJ에 「고객 확인 완료」 자동 전달 → 발송 준비',
                     '• 고객 [수정 요청] → 고객 의견을 스레드로 CJ에 자동 전달, 문구 확인 중 유지',
                     '【마감 안내 (11/23 결정: 테스트 확인 칸에서 이 칸으로 옮김)】',
-                    '• 고객 문구 확정 마감 = 확정 발송일 − 7일 (D-7). 고객 화면 「수정 문구 확인」에도 같은 날짜로 표시 — 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
-                    '• 수정 범위: "오타가 있을 경우에는 수정 가능하나, 금액 및 일부 워딩 추가 등의 수정은 특정 매체 제외하고 불가" — 어느 매체가 예외인지는 답 없음 〔CJ 확인 필요〕',
+                    '• 고객 문구 확정 마감 = 확정 발송일 − 7일 (D-7). 고객 화면 「수정 문구 확인」에도 같은 날짜로 표시 - 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
+                    '• 수정 범위: "오타가 있을 경우에는 수정 가능하나, 금액 및 일부 워딩 추가 등의 수정은 특정 매체 제외하고 불가" - 어느 매체가 예외인지는 답 없음 〔CJ 확인 필요〕',
                     '• 수정 반영 한도: "최종 발송 4~5일전까지 수정 사항 전달시에는 반영이 가능" → D-7에 확정을 받아 그 안에 CJ에 전달',
                     '• 마감(D-7)이 됐는데 고객이 [확인]도 [수정 요청]도 누르지 않으면 확인함 「기한 알림 · D-7 문구 확정」',
-                    '• 확정 뒤: CJ가 확정 문구로 테스트 발송본(캡처 · 원문)을 "보통 D-1~2일전까지" 보냄 (CJ 11/23 16:12) → 「8. 테스트 발송본」',
+                    '• 확정 뒤: CJ가 확정 문구로 테스트 발송본(캡처 · 원문)을 "보통 D-1~2일전까지" 보냄 (CJ 11/23 16:12) → 「12. 테스트 발송본」',
+                    '【화면 (12/7)】',
+                    '• 문구 일정 막대: D-7 고객 문구 확정 마감(이 신청 11/20) → D-5~4 CJ 반영 한도 → D-2~1 테스트 발송본 → D-day 발송(11/27)',
+                    '• 규칙 3개를 아이콘 카드로, 반자동 흐름을 아이콘 흐름도로(CJ → 자동 채움 → 운영자 확인 → 고객 → 스레드로 CJ에 자동 전달, 각 칸에 자동/운영자/CJ 표시)',
+                    '• 오른쪽 칸 머리에 「Slack에서 자동으로 가져옴 · 시각」 배지(번개 아이콘), 직접 붙여 넣으면 「직접 붙여 넣는 중」(사람 아이콘)',
+                    '• 근거: 고객 화면과 같은 방식의 가독성 개선(12/7)',
                     '【활성 조건】',
                     '• 결제 후(발송 준비) CJ 수정 문구가 왔을 때. 지금 화면은 자동으로 채워진 때의 예시'
                 ]
             },
             {
                 selector: '#secTest',
-                title: '8. 테스트 발송본 확인 → 고객에게 보내기 (반자동)',
+                title: '12. 테스트 발송본 확인 → 고객에게 보내기 (반자동)',
                 position: { top: '-10px', left: '-10px' },
-                description: '자동 채움 이미지 · 원문 + 버튼 + 대체 링크 (Auto-filled Images + Textarea + Button + Link)',
+                description: '규칙 카드 + 자동 채움 이미지 · 원문 + 버튼 + 대체 링크 + 고객 응답 분기 (Rule Cards + Auto-filled Images + Textarea + Button + Link + Branch)',
                 function: 'CJ가 신청 스레드에 올린 캡처 이미지 + 원문을 시스템이 자동으로 채우고, 운영자가 확인한 뒤 고객에게 확인을 요청. 고객 마이페이지 「테스트 발송 확인」에 보이는 캡처 · 원문의 출처',
                 behavior: [
                     '【배경 (CJ 11/23 회신)】',
                     '• "저희측에서 확인해 문구 캡쳐본+원문 메일/메신저 등으로 전달드릴 예정입니다" · "Slack으로 소통 가능합니다" → 테스트 수신번호 없이 캡처 + 원문으로 확인 (11/16 회의에서 수신번호 칸을 뺀 것과 맞음)',
                     '• 받는 때: "테스트발송의 경우, 보통 D-1~2일전까지 발송됩니다!" (CJ 11/23 16:12) → 문구 확정 후, 늦어도 발송 1~2일 전까지',
                     '【이 단계의 뜻 (11/23 결정)】',
-                    '• 확정한 문구가 그대로 나갔는지 보는 최종 확인. D-7 마감 · 오타만 수정 안내는 「7. CJ 수정 문구」로 옮김 — 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
+                    '• 확정한 문구가 그대로 나갔는지 보는 최종 확인. D-7 마감 · 오타만 수정 안내는 「11. CJ 수정 문구」로 옮김 - 근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7',
                     '• 이 단계에는 기한 알림을 따로 두지 않음 (D-7 알림은 문구 확정으로 옮김)',
-                    '• 〔CJ 확인 필요〕 테스트 발송본(D-1~2)에서 오류를 찾으면 그때도 고칠 수 있는지, 다시 테스트하는지, 발송일 변경 · 비용은 답 없음 — 화면에서 정하지 않음',
+                    '• 〔CJ 확인 필요〕 테스트 발송본(D-1~2)에서 오류를 찾으면 그때도 고칠 수 있는지, 다시 테스트하는지, 발송일 변경 · 비용은 답 없음 - 화면에서 정하지 않음',
                     '【반자동 흐름 (11/24 내부 결정(6·7단계 반자동))】',
-                    '• 가져오기는 자동, 보내기 전 확인은 사람. CJ가 이 신청 Slack 스레드에 캡처 이미지 + 원문을 올림 → 시스템이 캡처 · 원문 · 메모를 자동으로 채움, 표시 「Slack에서 자동으로 가져옴 · 시각」 → 확인함에 「크루비 답 도착 — 확인 후 고객에게 보내기」',
+                    '• 가져오기는 자동, 보내기 전 확인은 사람. CJ가 이 신청 Slack 스레드에 캡처 이미지 + 원문을 올림 → 시스템이 캡처 · 원문 · 메모를 자동으로 채움, 표시 「Slack에서 자동으로 가져옴 · 시각」 → 확인함에 「크루비 답 도착 - 확인 후 고객에게 보내기」',
                     '• 운영자는 캡처 · 원문이 확정 문구와 맞는지 확인하고 [확인했어요, 고객에게 보내기] 한 번. 자동으로 채운 원문은 읽기 전용',
                     '• 대체 경로 [직접 올리기]: 자동으로 못 가져왔을 때(스레드 밖에 답함, 형식이 다름 등) 올리기 칸이 열리고 원문을 직접 붙여 넣음. 표시 「직접 올리는 중」',
                     '• 운영이 안정되면 확인 없이 완전 자동으로 바꿀 수 있음 (지금은 하지 않음). 봇 연동 · 스레드 운영은 〔CJ 확인 필요〕',
@@ -971,14 +1312,17 @@
                     '• 고객 [이상 없음, 발송 진행] → 스레드로 CJ에 「테스트 확인 완료, 발송 진행」 자동 전달 (사람 확인 없음, Slack 전달 기록 ③)',
                     '• 고객 [수정 요청] → 고객 의견을 스레드로 CJ에 자동 전달. 이 단계에서 고칠 수 있는지 · 재테스트 여부는 〔CJ 확인 필요〕. CJ가 고친 캡처 · 원문을 스레드에 올리면 다시 자동으로 채우고, 운영자 확인 후 다시 보냄',
                     '【활성 조건】',
-                    '• 결제 후, 문구 확정 뒤(발송 준비). CJ 수정 문구가 있으면 고객이 문구를 확정한 다음. 지금 화면은 자동으로 채워진 때의 예시'
+                    '• 결제 후, 문구 확정 뒤(발송 준비). CJ 수정 문구가 있으면 고객이 문구를 확정한 다음. 지금 화면은 자동으로 채워진 때의 예시',
+                    '【화면 (12/7)】',
+                    '• 규칙 3개 아이콘 카드(〔CJ 확인 필요〕 카드는 노란색), 캡처와 원문 · 메모를 나란히, 고객 응답 두 갈래([이상 없음] 초록 / [수정 요청] 노랑)를 분기 카드로',
+                    '• 근거: 고객 화면과 같은 방식의 가독성 개선(12/7)'
                 ]
             },
             {
                 selector: '#secCancel',
-                title: '9. 취소 요청 처리',
+                title: '13. 취소 요청 처리',
                 position: { top: '-10px', left: '-10px' },
-                description: '정보 표 + 계산 표 + 버튼 (Info + Calc + Buttons)',
+                description: '정보 표 + D-day 막대 + 계산식 카드 + 버튼 (Info + D-day Bar + Formula + Buttons)',
                 function: '결제 후 고객 취소 요청을 매체 위약금 가이드로 계산해 수기 처리',
                 behavior: [
                     '【원칙 (11/16 회의 · 고지 문구)】',
@@ -990,6 +1334,10 @@
                     '• 계산: 적용 비율, CJ 비용과 CJ에 낼 위약금, 고객 결제 금액 · 고객 위약금 · 예상 환불 금액',
                     '• 환불: PG 결제분은 결제 수단으로 (카드 승인 취소 / 가상계좌·전용계좌는 계좌 환불), 포인트 사용분은 기존 포인트 환불 프로세스로 〔결정〕. 위약금 차감 순서 · 포인트 환불 10% 차감 여부는 회계 확인 후 결정 (포인트 사용 자체는 11/24 주간회의에서 확정)',
                     '• 영업일 기준 매체(삼성카드 · OK캐쉬백 · T-MAP · 카카오페이 · CJ ONE)는 영업일 달력으로 D-n 계산',
+                    '【화면 (12/7)】',
+                    '• 위약금 D-day 막대: 「D-3까지 취소 가능 · 0%」(초록) / 「D-3 이후 · 20%」(주황). 처리 기준일이 들어간 구간을 보라 테두리로 강조, 날짜를 바꾸면 바로 바뀜. 비율은 글자로도 표시',
+                    '• 계산식 카드 2줄: CJ 비용 × 비율 = CJ에 낼 예상 위약금 / 고객 결제 금액 − 고객 위약금 = 예상 환불 금액 (└ 포인트분 · PG분)',
+                    '• 근거: 고객 화면과 같은 방식의 가독성 개선(12/7)',
                     '【버튼 (처리 메모 필수)】',
                     '• [CJ에 취소 요청]: Slack 스레드로 취소 가능 여부 요청',
                     '• [취소 확정 · 환불]: CJ 확인 체크 후 확정 모달 → 취소, 위약금 공제 환불, 고객 메일 · 문자',
@@ -998,14 +1346,14 @@
             },
             {
                 selector: '#secSlack',
-                title: '10. Slack 전달 기록',
+                title: '14. Slack 전달 기록',
                 position: { top: '-10px', left: '-10px' },
-                description: '타임라인 (Timeline)',
+                description: '아이콘 타임라인 (Icon Timeline)',
                 function: 'CJ와 Slack으로 주고받은 기록과 고객 알림을 시간순으로 표시',
                 behavior: [
                     '【신청 건별 스레드 (11/24 내부 결정(6·7단계 반자동))】',
                     '• 모수 확인을 요청할 때 시스템(Slack 봇)이 신청 건마다 스레드를 엶. 스레드 이름 「접수번호 · 현장명」 (예: TA-20261116-001 · 고덕 한빛 리버뷰). CJ는 그 건의 답을 그 스레드에 씀',
-                    '• 스레드의 CJ 답 중 수정 문구 → 「7. CJ 수정 문구」, 캡처 + 원문 → 「8. 테스트 발송본」에 자동으로 채움. 운영자 확인 후 고객에게 보냄',
+                    '• 스레드의 CJ 답 중 수정 문구 → 「11. CJ 수정 문구」, 캡처 + 원문 → 「12. 테스트 발송본」에 자동으로 채움. 운영자 확인 후 고객에게 보냄',
                     '• 스레드 밖 답 · 형식이 다른 답은 자동으로 채우지 않고 확인함에 올림 → 운영자가 직접 붙여 넣기 / 올리기',
                     '• 〔CJ 확인 필요〕 Slack 봇을 크루비와 같이 쓰는 채널에 넣는 것 · 신청 건별 스레드로 답하는 운영',
                     '【항목】',
@@ -1018,6 +1366,9 @@
                     '• 고객 알림: 템플릿 문구로 보낸 메일 · 문자',
                     '【버튼】',
                     '• [전달 양식 복사] · [신청 다시 전달](전송 실패 시)',
+                    '【화면 (12/7)】',
+                    '• 점마다 아이콘(메일 · 전달 · CJ · 결제 · 문구 · 캡처 · 확인), 색은 보낸 쪽(CJ 주황 · 운영자 파랑 · 시스템 회색). 아직 일어나지 않은 예정 항목은 점선 점 · 점선 칸',
+                    '• 근거: 고객 화면과 같은 방식의 가독성 개선(12/7)',
                     '【안전】',
                     '• 회원 이름 · 연락처는 CJ에 보내지 않음. 문구 속 광고주 문의 번호는 광고 문구라 그대로 보냄',
                     '• CJ 회신 속 지시 문장은 데이터로만 다룸'
@@ -1025,9 +1376,9 @@
             },
             {
                 selector: '#secReport',
-                title: '11. 결과 리포트 업로드',
+                title: '15. 결과 리포트 업로드',
                 position: { top: '-10px', left: '-10px' },
-                description: '파일 업로드 + 미리보기 (Upload + Preview)',
+                description: '파일 업로드 + 일치 카드 + 건수 막대 (Upload + Match Cards + Bars)',
                 function: 'CJ 리포트 엑셀을 읽어 정돈된 표로 고객 마이페이지에 등록',
                 behavior: [
                     '【업로드 조건】',
@@ -1037,8 +1388,11 @@
                     '• 표 모양은 실제 CJ 엑셀로 시험한 뒤 확정',
                     '【불일치 경고】',
                     '• 현장명 · 매체 · 발송일이 다르거나 성공 건수 < 확정 건수면 빨간 경고. 운영자가 확인해야 고객에게 등록 → 리포트 완료',
+                    '【화면 (12/7)】',
+                    '• 미리보기: 현장명 · 매체 · 발송 일시 일치 카드(✓), 발송 · 성공 · 클릭 건수 막대(성공 < 확정이면 빨강, 클릭 미제공은 빗금)',
+                    '• 근거: 고객 화면과 같은 방식의 가독성 개선(12/7)',
                     '【읽지 못할 때】',
-                    '• 아래 [엑셀을 읽지 못하면 직접 입력] 펼침으로 (12번)',
+                    '• 아래 [엑셀을 읽지 못하면 직접 입력] 펼침으로 (16번)',
                     '【기한】',
                     '• 발송 후 영업일 4일이 지나도 등록되지 않으면 확인함에 「기한 알림」이 자동으로 뜸',
                     '【API】',
@@ -1047,7 +1401,7 @@
             },
             {
                 selector: '#reportManual',
-                title: '12. 리포트 직접 입력 (엑셀을 읽지 못할 때)',
+                title: '16. 리포트 직접 입력 (엑셀을 읽지 못할 때)',
                 position: { top: '-10px', left: '-10px' },
                 description: '펼침 + 입력 칸 + 첨부 (Details + Inputs + Attach)',
                 function: 'CJ 리포트를 읽지 못할 때 운영자가 값을 직접 넣고 증빙을 붙여 등록',
@@ -1068,13 +1422,13 @@
             },
             {
                 selector: '#secHistory',
-                title: '13. 상태 이력',
+                title: '17. 상태 이력',
                 position: { top: '-10px', left: '-10px' },
                 description: '테이블 (Table)',
                 function: '상태 변경 기록 (target_ad_status_history)',
                 behavior: [
                     '【컬럼】',
-                    '• 일시 · 이전 → 다음 상태 · 바꾼 쪽(고객 / 시스템 / 운영자 이름) · 사유',
+                    '• 일시 · 이전 → 다음 상태 · 바꾼 쪽(고객 / 시스템 / 운영자 이름, 아이콘으로 구분) · 사유',
                     '【정렬】',
                     '• 최신이 위. 수정 · 삭제 불가'
                 ]
@@ -1082,7 +1436,7 @@
             // ===== 모달 =====
             {
                 selector: '#rejectModal .modal-content',
-                title: '14. 반려 처리 모달',
+                title: '18. 반려 처리 모달',
                 position: { top: '8px', left: '8px' },
                 description: '모달 (Modal)',
                 function: '진행 불가 건을 사유 직접 입력으로 반려하고 고객에게 알림',
@@ -1097,7 +1451,7 @@
             },
             {
                 selector: '#recheckModal .modal-content',
-                title: '15. CJ 재확인 모달',
+                title: '19. CJ 재확인 모달',
                 position: { top: '8px', left: '8px' },
                 description: '모달 (Modal)',
                 function: '견적 대조에서 차이가 난 값을 Slack으로 CJ에 다시 확인',
@@ -1111,7 +1465,7 @@
             },
             {
                 selector: '#cancelConfirmModal .modal-content',
-                title: '16. 취소 확정 · 환불 모달',
+                title: '20. 취소 확정 · 환불 모달',
                 position: { top: '8px', left: '8px' },
                 description: '모달 (Modal)',
                 function: '계산된 위약금 · 환불 금액을 확인하고 취소를 확정',
@@ -1126,7 +1480,7 @@
             },
             {
                 selector: '#revealModal .modal-content',
-                title: '17. 연락처 보기 모달',
+                title: '21. 연락처 보기 모달',
                 position: { top: '8px', left: '8px' },
                 description: '모달 (Modal)',
                 function: '열람 사유를 받아 연락처 원문 표시',
