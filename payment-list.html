@@ -59,9 +59,10 @@
                     <div class="pay-kpi violet">
                         <div class="pay-kpi-top">
                             <span class="pay-ib violet"><svg class="ic"><use href="#i-won"/></svg></span>
-                            <div class="pay-kpi-name">결제 금액<small>성공 건 합계</small></div>
+                            <div class="pay-kpi-name">결제 금액<small>환불·취소 뺀 합계</small></div>
                         </div>
                         <div class="pay-kpi-n" id="kpi-amount">₩0</div>
+                        <div class="pay-kpi-sub" id="kpi-amount-sub"></div>
                     </div>
                     <div class="pay-kpi green">
                         <div class="pay-kpi-top">
@@ -112,6 +113,7 @@
                             <select class="form-control" id="filter-status">
                                 <option value="">전체</option>
                                 <option value="success">성공</option>
+                                <option value="partial">부분 환불</option>
                                 <option value="failed">실패</option>
                                 <option value="cancelled">취소</option>
                             </select>
@@ -144,17 +146,6 @@
                                 </tr>
                             </thead>
                             <tbody id="pay-tbody">
-                                <tr class="pay-row" data-id="1" data-pay-id="PAY-20241119-001" data-date="2024-11-19" data-time="10:30:00"
-                                    data-member="홍길동" data-amount="100000" data-method="card" data-status="success">
-                                    <td><span class="pay-when"><b>2024-11-19</b><small>10:30:00</small></span></td>
-                                    <td><span class="pay-member"><span class="pay-avatar">홍</span>홍길동</span></td>
-                                    <td class="num"><span class="pay-amt">₩100,000</span></td>
-                                    <td><span class="pay-method"><span class="pay-ib violet"><svg class="ic"><use href="#i-card"/></svg></span>신용카드</span></td>
-                                    <td><span class="pay-st success"><svg class="ic"><use href="#i-check"/></svg>성공</span></td>
-                                    <td>
-                                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); viewDetail(1)">상세보기<svg class="ic"><use href="#i-chev"/></svg></button>
-                                    </td>
-                                </tr>
                                 <tr class="pay-empty" id="pay-empty" style="display: none;">
                                     <td colspan="6">
                                         <span class="pay-ib"><svg class="ic"><use href="#i-search"/></svg></span>
@@ -192,13 +183,10 @@
                     <ol class="pay-stepper" id="m-stepper"></ol>
                 </div>
 
-                <div class="pay-info-grid">
-                    <div class="pay-info"><span class="pay-ib sm"><svg class="ic"><use href="#i-tag"/></svg></span><div class="pay-info-body"><span class="pay-k">결제 ID</span><span class="pay-v mono" id="m-id2">PAY-20241119-001</span></div></div>
-                    <div class="pay-info"><span class="pay-ib sm"><svg class="ic"><use href="#i-clock"/></svg></span><div class="pay-info-body"><span class="pay-k">결제일시</span><span class="pay-v" id="m-datetime">2024-11-19 10:30:00</span></div></div>
-                    <div class="pay-info"><span class="pay-ib sm"><svg class="ic"><use href="#i-user"/></svg></span><div class="pay-info-body"><span class="pay-k">회원명</span><span class="pay-v" id="m-member">홍길동</span></div></div>
-                    <div class="pay-info"><span class="pay-ib sm"><svg class="ic"><use href="#i-won"/></svg></span><div class="pay-info-body"><span class="pay-k">금액</span><span class="pay-v" id="m-amount2">₩100,000</span></div></div>
-                    <div class="pay-info"><span class="pay-ib sm"><svg class="ic"><use href="#i-card"/></svg></span><div class="pay-info-body"><span class="pay-k">결제수단</span><span class="pay-v" id="m-method">신용카드</span></div></div>
-                    <div class="pay-info"><span class="pay-ib sm"><svg class="ic"><use href="#i-check-c"/></svg></span><div class="pay-info-body"><span class="pay-k">상태</span><span class="pay-v" id="m-status2"><span class="pay-st success"><svg class="ic"><use href="#i-check"/></svg>성공</span></span></div></div>
+                <div class="pay-info-grid" id="m-info"></div>
+                <div class="pay-modal-hist">
+                    <div class="pay-stepper-cap"><svg class="ic sm"><use href="#i-undo"/></svg>환불·취소 · <span id="m-calc-cap"></span></div>
+                    <div class="pay-calc" id="m-calc"></div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -210,6 +198,24 @@
 
     <script src="js/admin-common.js"></script>
     <script>
+        /* ===== 결제 목업 데이터 · 그리기 함수 (payment-list.html · payment-detail.html 에 같은 내용) ===== */
+        const PAYMENTS = [
+            { id: 'PAY-20241119-001', date: '2024-11-19', time: '10:30:00', member: '홍길동', email: 'hong@example.com', amount: 100000, method: 'card', status: 'success', history: [] },
+            { id: 'PAY-20241119-002', date: '2024-11-19', time: '09:12:41', member: '(주)예시상사', email: 'billing@example.co.kr', amount: 500000, method: 'virtual', status: 'success', history: [] },
+            { id: 'PAY-20241118-003', date: '2024-11-18', time: '16:45:10', member: '테스트상점', email: 'shop@example.com', amount: 30000, method: 'card', status: 'failed', history: [] },
+            { id: 'PAY-20241118-002', date: '2024-11-18', time: '14:20:05', member: '(주)샘플물산', email: 'admin@sample.co.kr', amount: 1000000, method: 'bank', status: 'success', history: [] },
+            { id: 'PAY-20241118-001', date: '2024-11-18', time: '11:03:27', member: '이몽룡', email: 'lee@example.com', amount: 50000, method: 'card', status: 'partial',
+              history: [{ at: '2024-11-20 15:10:00', type: '부분 환불', amount: 20000, reason: '미사용 충전금 일부 환불 요청' }] },
+            { id: 'PAY-20241117-002', date: '2024-11-17', time: '19:40:52', member: '성춘향', email: 'sung@example.com', amount: 10000, method: 'card', status: 'cancelled',
+              history: [{ at: '2024-11-17 19:52:30', type: '결제 취소', amount: 10000, reason: '중복 결제' }] },
+            { id: 'PAY-20241117-001', date: '2024-11-17', time: '10:05:18', member: '(주)예시상사', email: 'billing@example.co.kr', amount: 300000, method: 'bank', status: 'success', history: [] },
+            { id: 'PAY-20241116-001', date: '2024-11-16', time: '13:27:44', member: '예시마트', email: 'mart@example.com', amount: 200000, method: 'virtual', status: 'success', history: [] },
+            { id: 'PAY-20241115-002', date: '2024-11-15', time: '17:58:09', member: '홍길동', email: 'hong@example.com', amount: 50000, method: 'card', status: 'success', history: [] },
+            { id: 'PAY-20241115-001', date: '2024-11-15', time: '09:41:36', member: '테스트상점', email: 'shop@example.com', amount: 100000, method: 'virtual', status: 'cancelled',
+              history: [{ at: '2024-11-16 10:20:00', type: '전체 환불', amount: 100000, reason: '서비스 이용 취소 요청' }] },
+            { id: 'PAY-20241114-001', date: '2024-11-14', time: '15:16:02', member: '(주)샘플물산', email: 'admin@sample.co.kr', amount: 30000, method: 'card', status: 'failed', history: [] },
+            { id: 'PAY-20241113-001', date: '2024-11-13', time: '11:22:57', member: '이몽룡', email: 'lee@example.com', amount: 20000, method: 'bank', status: 'success', history: [] }
+        ];
         const METHODS = {
             card: { name: '신용카드', icon: 'i-card', tone: 'violet', cls: 'c-card' },
             bank: { name: '계좌이체', icon: 'i-bank', tone: 'blue', cls: 'c-bank' },
@@ -217,13 +223,78 @@
         };
         const STATUSES = {
             success: { name: '성공', icon: 'i-check', cls: 'c-success' },
+            partial: { name: '부분 환불', icon: 'i-undo', cls: 'c-partial' },
             failed: { name: '실패', icon: 'i-x', cls: 'c-failed' },
             cancelled: { name: '취소', icon: 'i-ban', cls: 'c-cancelled' }
         };
         const ic = (id, cls = '') => `<svg class="ic ${cls}"><use href="#${id}"/></svg>`;
         const won = n => '₩' + Number(n).toLocaleString('ko-KR');
         const stBadge = s => `<span class="pay-st ${s}">${ic(STATUSES[s].icon)}${STATUSES[s].name}</span>`;
+        const findPayment = id => PAYMENTS.find(p => p.id === id);
+        /* 환불·취소 합계 / 남은 결제 금액 (실패는 승인되지 않아 0) */
+        const refundSum = p => p.history.reduce((s, h) => s + h.amount, 0);
+        const netAmount = p => p.status === 'failed' ? 0 : p.amount - refundSum(p);
+
+        function stepperHTML(p) {
+            const m = METHODS[p.method], failed = p.status === 'failed', last = p.history[p.history.length - 1];
+            const step3 = last
+                ? `<li class="pay-step done"><div class="pay-step-ic">${ic('i-undo')}<span class="pay-step-no">3</span></div><span class="pay-step-name">${last.type}</span><span class="pay-step-sub">${last.at} · ${won(last.amount)}</span></li>`
+                : `<li class="pay-step none"><div class="pay-step-ic">${ic('i-undo')}<span class="pay-step-no">3</span></div><span class="pay-step-name">환불·취소</span><span class="pay-step-sub">${failed ? '해당 없음' : '이력 없음'}</span></li>`;
+            return `
+                <li class="pay-step done"><div class="pay-step-ic">${ic(m.icon)}<span class="pay-step-no">1</span></div><span class="pay-step-name">결제</span><span class="pay-step-sub">${m.name} · ${won(p.amount)}</span></li>
+                <li class="pay-step ${failed ? 'fail' : 'done'} ${last ? '' : 'end'}"><div class="pay-step-ic">${ic(failed ? 'i-x' : 'i-check')}<span class="pay-step-no">2</span></div><span class="pay-step-name">결제 ${failed ? '실패' : '성공'}</span><span class="pay-step-sub">${p.date} ${p.time}</span></li>
+                ${step3}`;
+        }
+
+        function calcHTML(p) {
+            const m = METHODS[p.method];
+            if (p.status === 'failed') {
+                return `
+                <div class="pay-calc-box"><span class="t">${ic(m.icon)}결제 요청 금액</span><span class="n">${won(p.amount)}</span><span class="s">${m.name}</span></div>
+                <div class="pay-calc-op">−</div>
+                <div class="pay-calc-box"><span class="t">${ic('i-x')}승인 안 됨</span><span class="n">${won(p.amount)}</span><span class="s">결제 실패</span></div>
+                <div class="pay-calc-op">=</div>
+                <div class="pay-calc-box total muted"><span class="t">${ic('i-check-c')}남은 결제 금액</span><span class="n">${won(0)}</span><span class="s">결제 실패</span></div>`;
+            }
+            return `
+                <div class="pay-calc-box"><span class="t">${ic(m.icon)}결제 금액</span><span class="n">${won(p.amount)}</span><span class="s">${m.name}</span></div>
+                <div class="pay-calc-op">−</div>
+                <div class="pay-calc-box"><span class="t">${ic('i-undo')}환불·취소</span><span class="n">${won(refundSum(p))}</span><span class="s">이력 ${p.history.length}건</span></div>
+                <div class="pay-calc-op">=</div>
+                <div class="pay-calc-box total"><span class="t">${ic('i-check-c')}남은 결제 금액</span><span class="n">${won(netAmount(p))}</span><span class="s">${STATUSES[p.status].name}</span></div>`;
+        }
+
+        function infoHTML(p) {
+            const item = (icon, k, v, cls = '') => `<div class="pay-info"><span class="pay-ib sm">${ic(icon)}</span><div class="pay-info-body"><span class="pay-k">${k}</span><span class="pay-v ${cls}">${v}</span></div></div>`;
+            return item('i-tag', '결제 ID', p.id, 'mono') + item('i-clock', '결제일시', `${p.date} ${p.time}`)
+                + item('i-user', '회원명', `${p.member}<small class="pay-email">${p.email}</small>`) + item('i-won', '금액', won(p.amount))
+                + item(METHODS[p.method].icon, '결제수단', METHODS[p.method].name) + item('i-check-c', '상태', stBadge(p.status));
+        }
+
+        function historyRowsHTML(p, empty) {
+            if (!p.history.length) return `<tr class="pay-empty"><td colspan="4"><span class="pay-ib green">${ic('i-check-c')}</span>${empty}</td></tr>`;
+            return p.history.map(h => `<tr>
+                <td><span class="pay-when"><b>${h.at.slice(0, 10)}</b><small>${h.at.slice(11)}</small></span></td>
+                <td><span class="pay-chip ${h.type === '부분 환불' ? 'amber' : 'red'}">${ic('i-undo')}${h.type}</span></td>
+                <td class="num"><span class="pay-amt neg">−${won(h.amount)}</span></td>
+                <td>${h.reason}</td></tr>`).join('');
+        }
+
         const rows = () => Array.from(document.querySelectorAll('#pay-tbody tr.pay-row'));
+
+        function renderRows() {
+            document.getElementById('pay-tbody').insertAdjacentHTML('afterbegin', PAYMENTS.map((p, i) => {
+                const m = METHODS[p.method], refund = refundSum(p);
+                return `<tr class="pay-row st-${p.status}" data-id="${i + 1}" data-pay-id="${p.id}" data-date="${p.date}" data-member="${p.member}" data-email="${p.email}" data-amount="${p.amount}" data-net="${netAmount(p)}" data-refund="${refund}" data-method="${p.method}" data-status="${p.status}">
+                    <td><span class="pay-when"><b>${p.date}</b><small>${p.time}</small></span></td>
+                    <td><span class="pay-member"><span class="pay-avatar">${p.member.replace('(주)', '').charAt(0)}</span><span>${p.member}<small class="pay-email">${p.email}</small></span></span></td>
+                    <td class="num"><span class="pay-amt">${won(p.amount)}</span>${refund ? `<small class="pay-amt-sub">환불·취소 −${won(refund)}</small>` : ''}</td>
+                    <td><span class="pay-method"><span class="pay-ib ${m.tone}">${ic(m.icon)}</span>${m.name}</span></td>
+                    <td>${stBadge(p.status)}</td>
+                    <td><button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); viewDetail(${i + 1})">상세보기${ic('i-chev')}</button></td>
+                </tr>`;
+            }).join(''));
+        }
 
         function matches(tr) {
             const q = document.getElementById('search-member').value.trim().toLowerCase();
@@ -255,15 +326,17 @@
         function applyFilters() {
             const shown = rows().filter(tr => { const ok = matches(tr); tr.style.display = ok ? '' : 'none'; return ok; });
             document.getElementById('pay-empty').style.display = shown.length ? 'none' : '';
-            const mc = { card: 0, bank: 0, virtual: 0 }, sc = { success: 0, failed: 0, cancelled: 0 };
-            let amount = 0;
+            const mc = {}, sc = {};
+            Object.keys(METHODS).forEach(k => { mc[k] = 0; }); Object.keys(STATUSES).forEach(k => { sc[k] = 0; });
+            let net = 0, refund = 0;
             shown.forEach(tr => {
                 mc[tr.dataset.method]++; sc[tr.dataset.status]++;
-                if (tr.dataset.status === 'success') amount += Number(tr.dataset.amount);
+                net += Number(tr.dataset.net); refund += Number(tr.dataset.refund);
             });
             document.getElementById('kpi-count').textContent = shown.length;
             document.getElementById('list-count').textContent = shown.length;
-            document.getElementById('kpi-amount').textContent = won(amount);
+            document.getElementById('kpi-amount').textContent = won(net);
+            document.getElementById('kpi-amount-sub').innerHTML = `<span class="pay-chip line">${ic('i-undo')}환불·취소 ${won(refund)}</span>`;
             renderStack('bar-status', 'leg-status', STATUSES, sc, shown.length, 'filter-status');
             renderStack('bar-method', 'leg-method', METHODS, mc, shown.length, 'filter-method');
             return shown.length;
@@ -284,33 +357,28 @@
             ['search-member', 'date-from', 'date-to', 'filter-method', 'filter-status'].forEach(id => { document.getElementById(id).value = ''; });
             applyFilters();
         }
-
+        
         function viewDetail(id) {
             // 모달에 결제 정보 로드
-            const tr = document.querySelector(`#pay-tbody tr.pay-row[data-id="${id}"]`);
-            if (tr) {
-                const d = tr.dataset, m = METHODS[d.method];
+            const p = PAYMENTS[Number(id) - 1];
+            if (p) {
+                const m = METHODS[p.method];
                 const set = (elId, html) => { document.getElementById(elId).innerHTML = html; };
-                set('m-pay-id', d.payId); set('m-id2', d.payId);
-                set('m-amount', won(d.amount)); set('m-amount2', won(d.amount));
-                set('m-datetime', `${d.date} ${d.time}`); set('m-member', d.member);
-                set('m-method', m.name); set('m-status', stBadge(d.status)); set('m-status2', stBadge(d.status));
+                set('m-pay-id', p.id); set('m-amount', won(p.amount)); set('m-status', stBadge(p.status));
                 const mi = document.getElementById('m-method-ic');
                 mi.className = `pay-ib ${m.tone}`; mi.innerHTML = ic(m.icon);
-                const ok = d.status === 'success';
-                set('m-stepper', `
-                    <li class="pay-step done"><div class="pay-step-ic">${ic(m.icon)}<span class="pay-step-no">1</span></div><span class="pay-step-name">결제</span><span class="pay-step-sub">${m.name} · ${won(d.amount)}</span></li>
-                    <li class="pay-step ${ok ? 'done end' : ''}"><div class="pay-step-ic">${ic(STATUSES[d.status].icon)}<span class="pay-step-no">2</span></div><span class="pay-step-name">결제 ${STATUSES[d.status].name}</span><span class="pay-step-sub">${d.date} ${d.time}</span></li>
-                    <li class="pay-step none"><div class="pay-step-ic">${ic('i-undo')}<span class="pay-step-no">3</span></div><span class="pay-step-name">환불·취소</span><span class="pay-step-sub">이력 없음</span></li>`);
-                document.getElementById('m-detail-link').href = 'payment-detail.html?id=' + encodeURIComponent(d.payId);
+                set('m-stepper', stepperHTML(p)); set('m-info', infoHTML(p)); set('m-calc', calcHTML(p));
+                set('m-calc-cap', p.history.length ? p.history.map(h => `${h.type} ${h.at}`).join(', ') : (p.status === 'failed' ? '결제 실패' : '이력 없음'));
+                document.getElementById('m-detail-link').href = 'payment-detail.html?id=' + encodeURIComponent(p.id);
             }
             openModal('payment-detail-modal');
         }
-
+        
         function exportExcel() {
             showToast('엑셀 다운로드 기능은 준비 중입니다.', 'info');
         }
 
+        renderRows();
         rows().forEach(tr => tr.addEventListener('click', () => viewDetail(tr.dataset.id)));
         document.getElementById('search-member').addEventListener('keydown', e => { if (e.key === 'Enter') searchPayments(); });
         applyFilters();

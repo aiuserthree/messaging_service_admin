@@ -184,3 +184,24 @@
     .pay-hero { grid-template-columns: auto minmax(0, 1fr); }
     .pay-hero-right { grid-column: 1 / -1; align-items: flex-start; }
 }
+
+/* ---------- 목업 결제 여러 건 (12/7 추가) ---------- */
+.c-partial { background: #f59e0b; }
+.pay-st.partial { background: #fef3c7; color: #92400e; }
+.pay-chip.amber { background: var(--pay-amber-50); color: var(--pay-amber); }
+.pay-chip.red { background: var(--pay-red-50); color: var(--pay-red); }
+.pay-kpi-sub { display: flex; flex-wrap: wrap; gap: 4px; }
+.pay-member > span:last-child { display: flex; flex-direction: column; line-height: 1.35; }
+.pay-email { display: block; font-size: 11.5px; font-weight: 500; color: var(--admin-text-muted); }
+.pay-amt-sub { display: block; font-size: 11.5px; color: var(--pay-red); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pay-amt.neg { color: var(--pay-red); }
+.pay-table tr.st-failed .pay-amt, .pay-table tr.st-cancelled .pay-amt { color: var(--admin-text-muted); text-decoration: line-through; text-decoration-color: #cbd5e1; }
+.pay-step.fail .pay-step-ic { background: #ef4444; border-color: #ef4444; color: #fff; }
+.pay-step.fail .pay-step-no { background: var(--pay-red); }
+.pay-step.fail .pay-step-name { color: var(--pay-red); }
+.pay-step.end:not(:last-child)::after, .pay-step.fail:not(:last-child)::after { background: var(--pay-gray-200); }
+.pay-calc-box.total.muted { background: var(--pay-gray-100); border-color: var(--pay-gray-200); color: var(--admin-text-primary); }
+.pay-calc-box.total.muted .t, .pay-calc-box.total.muted .s { color: var(--admin-text-secondary); }
+.pay-modal-hist .pay-stepper-cap { margin-bottom: 8px; flex-wrap: wrap; }
+.pay-modal-hist .pay-stepper-cap span { font-weight: 500; color: var(--admin-text-secondary); }
+.pay-modal .modal-content { max-height: 92vh; overflow-y: auto; }
