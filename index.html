@@ -5,143 +5,145 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>대시보드 - 관리자 시스템</title>
     <link rel="stylesheet" href="css/admin-common.css">
+    <link rel="stylesheet" href="css/dashboard-ui.css">
 </head>
 <body>
+    <!-- 아이콘 (인라인 SVG) -->
+    <svg class="db-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-won" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 8l2 8 3-6 3 6 2-8M6 12h12"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+        <symbol id="i-check-c" viewBox="0 0 24 24"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4L12 14l-3-3"/></symbol>
+        <symbol id="i-x-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></symbol>
+        <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></symbol>
+        <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+        <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+        <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+        <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></symbol>
+        <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    </svg>
     <div class="admin-container">
         <script src="js/sidebar.js"></script>
         <script>
             document.write(getSidebarHTML('index'));
         </script>
-        
+
         <main class="admin-main">
             <script>
                 document.write(getHeaderHTML('대시보드'));
             </script>
-            
+
             <!-- 컨텐츠 -->
             <div class="admin-content">
                 <!-- 기간 선택 -->
-                <div class="card" style="margin-bottom: 24px;">
-                    <div class="search-filter-bar">
-                        <div class="filter-item">
-                            <label class="form-label">기간 선택</label>
-                            <select class="form-control" id="period-select">
-                                <option value="today">금일</option>
-                                <option value="week">주간</option>
-                                <option value="month">월간</option>
-                            </select>
-                        </div>
-                        <button class="btn btn-primary" onclick="loadKPI()">조회</button>
-                    </div>
+                <div class="db-period">
+                    <span class="db-period-label"><span class="db-ib sm blue"><svg class="ic"><use href="#i-cal"/></svg></span><label for="period-select">기간 선택</label></span>
+                    <select class="form-control db-select" id="period-select">
+                        <option value="today">금일</option>
+                        <option value="week">주간</option>
+                        <option value="month">월간</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="loadKPI()">조회</button>
                     <div id="period-range-display" class="dashboard-period-range" aria-live="polite"></div>
                 </div>
 
-                <!-- KPI 카드 -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-card-header">
-                            <div class="stat-card-title">매출 금액</div>
-                            <div class="stat-card-icon icon-money">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="stat-card-value" id="kpi-revenue">₩0</div>
-                        <div class="stat-card-change" id="kpi-revenue-change">
-                            <span>-</span>
-                        </div>
+                <!-- KPI 숫자 카드 -->
+                <div class="db-kpis">
+                    <div class="db-kpi teal">
+                        <div class="db-kpi-top"><span class="db-ib teal"><svg class="ic"><use href="#i-won"/></svg></span><div class="db-kpi-name">매출 금액</div></div>
+                        <div class="db-kpi-n" id="kpi-revenue">₩0</div>
+                        <div class="db-kpi-sub" id="kpi-revenue-change"><span>-</span></div>
                     </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-card-header">
-                            <div class="stat-card-title">실 발송 금액</div>
-                            <div class="stat-card-icon icon-send">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="stat-card-value" id="kpi-send-amount">₩0</div>
-                        <div class="stat-card-change" id="kpi-send-amount-change">
-                            <span>-</span>
-                        </div>
+                    <div class="db-kpi blue">
+                        <div class="db-kpi-top"><span class="db-ib blue"><svg class="ic"><use href="#i-send"/></svg></span><div class="db-kpi-name">실 발송 금액</div></div>
+                        <div class="db-kpi-n" id="kpi-send-amount">₩0</div>
+                        <div class="db-kpi-sub" id="kpi-send-amount-change"><span>-</span></div>
                     </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-card-header">
-                            <div class="stat-card-title">총 발송 건수</div>
-                            <div class="stat-card-icon icon-send">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="stat-card-value" id="kpi-send-count">0</div>
-                        <div class="stat-card-change" id="kpi-send-count-change">
-                            <span>-</span>
-                        </div>
+                    <div class="db-kpi violet">
+                        <div class="db-kpi-top"><span class="db-ib violet"><svg class="ic"><use href="#i-mail"/></svg></span><div class="db-kpi-name">총 발송 건수</div></div>
+                        <div class="db-kpi-n" id="kpi-send-count">0</div>
+                        <div class="db-kpi-sub" id="kpi-send-count-change"><span>-</span></div>
                     </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-card-header">
-                            <div class="stat-card-title">성공 건수</div>
-                            <div class="stat-card-icon icon-success">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="stat-card-value" id="kpi-success-count">0</div>
-                        <div class="stat-card-change" id="kpi-success-rate">
-                            <span>성공률: 0%</span>
-                        </div>
+                    <div class="db-kpi green">
+                        <div class="db-kpi-top"><span class="db-ib green"><svg class="ic"><use href="#i-check-c"/></svg></span><div class="db-kpi-name">성공 건수</div></div>
+                        <div class="db-kpi-n" id="kpi-success-count">0</div>
+                        <div class="db-kpi-sub" id="kpi-success-rate"><span>성공률: 0%</span></div>
                     </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-card-header">
-                            <div class="stat-card-title">실패 건수</div>
-                            <div class="stat-card-icon icon-fail">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="stat-card-value" id="kpi-fail-count">0</div>
-                        <div class="stat-card-change negative" id="kpi-fail-rate">
-                            <span>실패율: 0%</span>
-                        </div>
-                    </div>
-                    
-                    <div class="stat-card">
-                        <div class="stat-card-header">
-                            <div class="stat-card-title">채널별 발송 건수</div>
-                            <div class="stat-card-icon icon-chart">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="stat-card-value" id="kpi-channel-info">-</div>
-                        <div class="stat-card-change" id="kpi-channel-detail">
-                            <span>SMS: 0, 알림톡: 0, 브랜드 메시지: 0</span>
-                        </div>
+                    <div class="db-kpi red">
+                        <div class="db-kpi-top"><span class="db-ib red"><svg class="ic"><use href="#i-x-c"/></svg></span><div class="db-kpi-name">실패 건수</div></div>
+                        <div class="db-kpi-n" id="kpi-fail-count">0</div>
+                        <div class="db-kpi-sub" id="kpi-fail-rate"><span>실패율: 0%</span></div>
                     </div>
                 </div>
-                
-                <!-- 승인 대기 목록 영역 -->
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px;">
-                    <!-- 회원가입 승인 필요 목록 -->
-                    <div class="card">
-                        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h3 class="card-title">회원가입 승인 대기</h3>
-                                <div class="card-description">승인이 필요한 회원 가입 요청</div>
-                            </div>
-                            <a href="member-approval.html" class="btn btn-outline btn-sm">전체보기</a>
+
+                <!-- 발송 구성 + 타겟 광고 요약 -->
+                <div class="db-row2">
+                    <section class="db-panel">
+                        <div class="db-panel-head">
+                            <h3><span class="db-ib sm blue"><svg class="ic"><use href="#i-pie"/></svg></span>발송 결과 · 채널별 발송 건수</h3>
+                            <span class="db-sub" id="mix-period">금일</span>
                         </div>
+                        <div class="db-mix">
+                            <div class="db-mix-col">
+                                <div class="db-mix-title"><svg class="ic sm"><use href="#i-check-c"/></svg>성공 · 실패</div>
+                                <div class="db-donut-wrap" id="result-donut"></div>
+                            </div>
+                            <div class="db-mix-col">
+                                <div class="db-mix-title"><svg class="ic sm"><use href="#i-bars"/></svg>채널별 발송 건수<span class="db-chip line" id="kpi-channel-info">-</span></div>
+                                <div id="kpi-channel-detail"><span>SMS: 0, 알림톡: 0, 브랜드 메시지: 0</span></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 타겟 광고 요약 (신청 관리 화면 '오늘 요약' 줄과 같은 목업 숫자) -->
+                    <section class="db-panel" id="ta-summary">
+                        <div class="db-panel-head">
+                            <h3><span class="db-ib sm violet"><svg class="ic"><use href="#i-target"/></svg></span>타겟 광고</h3>
+                            <span class="db-ta-base"><svg class="ic xs"><use href="#i-cal"/></svg>기준 11/17(화) 10:00</span>
+                        </div>
+                        <div class="db-ta-grid">
+                            <div class="db-ta-tile"><span class="db-ib xs blue"><svg class="ic"><use href="#i-flow"/></svg></span><span class="t"><b class="n">10</b><span class="l">진행 중</span></span></div>
+                            <div class="db-ta-tile violet"><span class="db-ib xs violet"><svg class="ic"><use href="#i-user"/></svg></span><span class="t"><b class="n">8</b><span class="l">관리자 차례</span></span></div>
+                            <div class="db-ta-tile violet"><span class="db-ib xs violet"><svg class="ic"><use href="#i-inbox"/></svg></span><span class="t"><b class="n">10</b><span class="l">확인할 일</span></span></div>
+                            <div class="db-ta-tile red"><span class="db-ib xs red"><svg class="ic"><use href="#i-clock"/></svg></span><span class="t"><b class="n">2</b><span class="l">기한 지남</span></span></div>
+                            <div class="db-ta-tile"><span class="db-ib xs blue"><svg class="ic"><use href="#i-help"/></svg></span><span class="t"><b class="n">2</b><span class="l">미답변 질문</span></span></div>
+                            <div class="db-ta-tile"><span class="db-ib xs orange"><svg class="ic"><use href="#i-cal"/></svg></span><span class="t"><b class="n">2</b><span class="l">7일 안 발송 예정</span></span></div>
+                        </div>
+                        <div class="db-ta-links">
+                            <a href="target-ad-request-list.html"><svg class="ic sm"><use href="#i-list"/></svg>신청 관리</a>
+                            <a href="target-ad-inbox.html" class="inbox"><svg class="ic sm"><use href="#i-inbox"/></svg>확인함</a>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 승인 대기 목록 영역 -->
+                <div class="db-lists">
+                    <!-- 회원가입 승인 필요 목록 -->
+                    <section class="db-list">
+                        <div class="db-list-head">
+                            <span class="db-ib blue"><svg class="ic"><use href="#i-user-plus"/></svg></span>
+                            <div class="ttl">
+                                <h3>회원가입 승인 대기</h3>
+                                <p>승인이 필요한 회원 가입 요청</p>
+                            </div>
+                            <span class="db-count"><span id="member-approval-count-head">0</span><small>건</small></span>
+                            <a href="member-approval.html" class="btn btn-outline btn-sm">전체보기<svg class="ic xs"><use href="#i-chev"/></svg></a>
+                        </div>
+                        <div class="db-dist" id="member-approval-dist"></div>
                         <div class="table-container">
-                            <table>
+                            <table class="db-table">
                                 <thead>
                                     <tr>
                                         <th>신청일</th>
@@ -160,22 +162,26 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div style="padding: 16px; text-align: center; background-color: #f8fafc; border-top: 1px solid #e2e8f0;">
-                            <span style="font-size: 14px; color: #64748b;">총 <strong id="member-approval-count" style="color: #3b82f6;">0</strong>건의 승인 대기</span>
+                        <div class="db-list-foot">
+                            <svg class="ic sm"><use href="#i-clock"/></svg><span>총 <strong id="member-approval-count">0</strong>건의 승인 대기</span>
+                            <span class="more" id="member-approval-more"></span>
                         </div>
-                    </div>
-                    
+                    </section>
+
                     <!-- 발신번호 승인 필요 목록 -->
-                    <div class="card">
-                        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h3 class="card-title">발신번호 승인 대기</h3>
-                                <div class="card-description">승인이 필요한 발신번호 인증 요청</div>
+                    <section class="db-list">
+                        <div class="db-list-head">
+                            <span class="db-ib teal"><svg class="ic"><use href="#i-phone"/></svg></span>
+                            <div class="ttl">
+                                <h3>발신번호 승인 대기</h3>
+                                <p>승인이 필요한 발신번호 인증 요청</p>
                             </div>
-                            <a href="caller-number-pending.html" class="btn btn-outline btn-sm">전체보기</a>
+                            <span class="db-count"><span id="caller-approval-count-head">0</span><small>건</small></span>
+                            <a href="caller-number-pending.html" class="btn btn-outline btn-sm">전체보기<svg class="ic xs"><use href="#i-chev"/></svg></a>
                         </div>
+                        <div class="db-dist" id="caller-approval-dist"></div>
                         <div class="table-container">
-                            <table>
+                            <table class="db-table">
                                 <thead>
                                     <tr>
                                         <th>신청일</th>
@@ -194,18 +200,24 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div style="padding: 16px; text-align: center; background-color: #f8fafc; border-top: 1px solid #e2e8f0;">
-                            <span style="font-size: 14px; color: #64748b;">총 <strong id="caller-approval-count" style="color: #3b82f6;">0</strong>건의 승인 대기</span>
+                        <div class="db-list-foot">
+                            <svg class="ic sm"><use href="#i-clock"/></svg><span>총 <strong id="caller-approval-count">0</strong>건의 승인 대기</span>
+                            <span class="more" id="caller-approval-more"></span>
                         </div>
-                    </div>
+                    </section>
                 </div>
             </div>
         </main>
     </div>
-    
+
     <script src="js/admin-common.js"></script>
     <script>
         var WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+        var PERIOD_LABEL = { today: '금일', week: '주간', month: '월간' };
+
+        function svgIcon(id, cls) {
+            return '<svg class="ic' + (cls ? ' ' + cls : '') + '"><use href="#' + id + '"/></svg>';
+        }
 
         function formatKoreanDate(d) {
             return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
@@ -242,30 +254,28 @@
             if (!el) return;
             var period = document.getElementById('period-select').value;
             var ref = new Date();
+            var value = '';
 
             if (period === 'today') {
-                el.innerHTML = '<span class="dashboard-period-label">금일</span> ' +
-                    '<span class="dashboard-period-value">' + formatKoreanDate(ref) + '</span>';
+                value = formatKoreanDate(ref);
             } else if (period === 'week') {
                 var w = getWeekRangeMonSun(ref);
-                el.innerHTML = '<span class="dashboard-period-label">주간</span> ' +
-                    '<span class="dashboard-period-value">' +
-                    formatKoreanDateWithWeekday(w.start) + ' ~ ' + formatKoreanDateWithWeekday(w.end) +
-                    '</span>';
+                value = formatKoreanDateWithWeekday(w.start) + ' ~ ' + formatKoreanDateWithWeekday(w.end);
             } else if (period === 'month') {
                 var mo = getMonthRange(ref);
-                el.innerHTML = '<span class="dashboard-period-label">월간</span> ' +
-                    '<span class="dashboard-period-value">' +
-                    formatKoreanDate(mo.start) + ' ~ ' + formatKoreanDate(mo.end) +
-                    '</span>';
+                value = formatKoreanDate(mo.start) + ' ~ ' + formatKoreanDate(mo.end);
             }
+            el.innerHTML = svgIcon('i-cal', 'sm') +
+                '<span class="dashboard-period-label">' + PERIOD_LABEL[period] + '</span> ' +
+                '<span class="dashboard-period-value">' + value + '</span>';
         }
 
         // KPI 데이터 로드
         function loadKPI() {
             updatePeriodRangeDisplay();
             const period = document.getElementById('period-select').value;
-            
+            const periodLabel = PERIOD_LABEL[period];
+
             // 실제로는 API 호출
             // 여기서는 예시 데이터
             const mockData = {
@@ -280,24 +290,78 @@
                     brandtalk: 10000
                 }
             };
-            
+
             // KPI 업데이트
             document.getElementById('kpi-revenue').textContent = '₩' + formatNumber(mockData.revenue);
             document.getElementById('kpi-send-amount').textContent = '₩' + formatNumber(mockData.sendAmount);
             document.getElementById('kpi-send-count').textContent = formatNumber(mockData.sendCount);
             document.getElementById('kpi-success-count').textContent = formatNumber(mockData.successCount);
             document.getElementById('kpi-fail-count').textContent = formatNumber(mockData.failCount);
-            
+
             const successRate = ((mockData.successCount / mockData.sendCount) * 100).toFixed(2);
             const failRate = ((mockData.failCount / mockData.sendCount) * 100).toFixed(2);
-            
-            document.getElementById('kpi-success-rate').innerHTML = `<span>성공률: ${successRate}%</span>`;
-            document.getElementById('kpi-fail-rate').innerHTML = `<span>실패율: ${failRate}%</span>`;
-            
-            document.getElementById('kpi-channel-detail').innerHTML = 
-                `<span>SMS: ${formatNumber(mockData.channels.sms)}, 알림톡: ${formatNumber(mockData.channels.alimtalk)}, 브랜드 메시지: ${formatNumber(mockData.channels.brandtalk)}</span>`;
+            const sendShare = ((mockData.sendAmount / mockData.revenue) * 100).toFixed(1);
+
+            // 카드 아래 줄: 기간 칩 · 미니 막대 (전 기간 대비 값은 아직 데이터에 없음)
+            document.getElementById('kpi-revenue-change').innerHTML =
+                `<span><span class="db-chip line">${svgIcon('i-cal')}${periodLabel} 기준</span></span>`;
+            document.getElementById('kpi-send-amount-change').innerHTML =
+                `<div class="db-meter"><i style="width:${sendShare}%;background:#3b82f6"></i></div>` +
+                `<div class="db-meter-cap"><span>매출 금액 대비</span><b>${sendShare}%</b></div>`;
+            document.getElementById('kpi-send-count-change').innerHTML =
+                `<div class="db-meter"><i style="width:${successRate}%;background:#10b981"></i><i style="width:${failRate}%;background:#ef4444"></i></div>` +
+                `<div class="db-meter-cap"><span>성공 · 실패</span><b>${formatNumber(mockData.successCount)} · ${formatNumber(mockData.failCount)}</b></div>`;
+            document.getElementById('kpi-success-rate').innerHTML =
+                `<div class="db-meter"><i style="width:${successRate}%;background:#10b981"></i></div>` +
+                `<div class="db-meter-cap"><span>성공률</span><b>${successRate}%</b></div>`;
+            document.getElementById('kpi-fail-rate').innerHTML =
+                `<div class="db-meter"><i style="width:${failRate}%;background:#ef4444"></i></div>` +
+                `<div class="db-meter-cap"><span>실패율</span><b style="color:#dc2626">${failRate}%</b></div>`;
+
+            // 성공 · 실패 도넛
+            const R = 48, C = 2 * Math.PI * R;
+            const okLen = C * mockData.successCount / mockData.sendCount;
+            document.getElementById('result-donut').innerHTML = `
+                <div class="db-donut" role="img" aria-label="성공률 ${successRate}%, 실패율 ${failRate}%">
+                    <svg viewBox="0 0 112 112">
+                        <circle cx="56" cy="56" r="${R}" fill="none" stroke="#ef4444" stroke-width="12"/>
+                        <circle cx="56" cy="56" r="${R}" fill="none" stroke="#10b981" stroke-width="12" stroke-dasharray="${okLen} ${C}"/>
+                    </svg>
+                    <div class="db-donut-c"><b>${successRate}%</b><span>성공률</span></div>
+                </div>
+                <ul class="db-legend">
+                    <li><span class="k"><i style="background:#10b981"></i>성공</span><span class="v">${formatNumber(mockData.successCount)}</span></li>
+                    <li><span class="k"><i style="background:#ef4444"></i>실패</span><span class="v">${formatNumber(mockData.failCount)}</span></li>
+                    <li><span class="k"><i style="background:#cbd5e1"></i>총 발송</span><span class="v">${formatNumber(mockData.sendCount)}</span></li>
+                </ul>`;
+
+            // 채널별 발송 건수 가로 막대
+            const channels = [
+                { name: 'SMS', icon: 'i-sms', color: '#3b82f6', ib: 'blue', n: mockData.channels.sms },
+                { name: '알림톡', icon: 'i-bell', color: '#f59e0b', ib: 'amber', n: mockData.channels.alimtalk },
+                { name: '브랜드 메시지', icon: 'i-star', color: '#8b5cf6', ib: 'violet', n: mockData.channels.brandtalk }
+            ];
+            const max = Math.max.apply(null, channels.map(c => c.n));
+            document.getElementById('kpi-channel-info').textContent = channels.length + '개 채널';
+            document.getElementById('kpi-channel-detail').innerHTML = '<ul class="db-bars">' + channels.map(c => `
+                <li class="db-bar-row">
+                    <span class="db-bar-name"><span class="db-ib xs ${c.ib}">${svgIcon(c.icon)}</span>${c.name}</span>
+                    <span class="db-bar-track"><i style="width:${(c.n / max * 100).toFixed(1)}%;background:${c.color}"></i></span>
+                    <span class="db-bar-n">${formatNumber(c.n)}</span>
+                </li>`).join('') + '</ul>';
+            document.getElementById('mix-period').textContent = periodLabel + ' 기준';
         }
-        
+
+        /** 목록 위 분포 막대 */
+        function renderDist(elId, groups, total) {
+            document.getElementById(elId).innerHTML =
+                '<div class="db-meter" style="height:8px">' +
+                groups.map(g => `<i style="width:${(g.n / total * 100).toFixed(1)}%;background:${g.color}"></i>`).join('') +
+                '</div><div class="db-dist-cap">' +
+                groups.map(g => `<span><i style="background:${g.color}"></i>${g.name} <b>${g.n}</b></span>`).join('') +
+                '</div>';
+        }
+
         // 회원가입 승인 대기 목록 로드
         function loadMemberApprovalList() {
             const mockData = [
@@ -337,23 +401,32 @@
                     email: 'corp@company.com'
                 }
             ];
-            
+
             const tbody = document.getElementById('member-approval-list');
             tbody.innerHTML = mockData.slice(0, 5).map(item => `
                 <tr>
-                    <td>${item.applyDate}</td>
-                    <td>${item.name}</td>
-                    <td><span class="badge ${item.type === 'company' ? 'badge-info' : 'badge-secondary'}">${item.type === 'company' ? '기업' : '개인'}</span></td>
-                    <td>${item.email}</td>
+                    <td class="date">${item.applyDate}</td>
+                    <td class="name">${item.name}</td>
+                    <td><span class="db-type ${item.type}">${svgIcon(item.type === 'company' ? 'i-building' : 'i-user')}${item.type === 'company' ? '기업' : '개인'}</span></td>
+                    <td class="mail" title="${item.email}">${item.email}</td>
                     <td>
-                        <button class="btn btn-primary btn-sm" onclick="location.href='member-approval.html'">검토</button>
+                        <button class="btn btn-primary btn-sm db-review" onclick="location.href='member-approval.html'">검토${svgIcon('i-arrow', 'xs')}</button>
                     </td>
                 </tr>
             `).join('');
-            
+
+            const company = mockData.filter(m => m.type === 'company').length;
+            renderDist('member-approval-dist', [
+                { name: '기업', n: company, color: '#3b82f6' },
+                { name: '개인', n: mockData.length - company, color: '#14b8a6' }
+            ], mockData.length);
+
             document.getElementById('member-approval-count').textContent = mockData.length;
+            document.getElementById('member-approval-count-head').textContent = mockData.length;
+            document.getElementById('member-approval-more').textContent =
+                mockData.length > 5 ? '최근 5건 표시' : '';
         }
-        
+
         // 발신번호 승인 대기 목록 로드
         function loadCallerApprovalList() {
             const mockData = [
@@ -400,23 +473,32 @@
                     carrier: 'LGU+'
                 }
             ];
-            
+
+            const CARRIER_COLOR = { 'SKT': '#ef4444', 'KT': '#3b82f6', 'LGU+': '#d946ef' };
+
             const tbody = document.getElementById('caller-approval-list');
             tbody.innerHTML = mockData.slice(0, 5).map(item => `
                 <tr>
-                    <td>${item.applyDate}</td>
-                    <td>${item.name}</td>
-                    <td>${item.callerNumber}</td>
-                    <td>${item.carrier}</td>
+                    <td class="date">${item.applyDate}</td>
+                    <td class="name">${item.name}</td>
+                    <td class="num">${item.callerNumber}</td>
+                    <td><span class="db-carrier"><i style="background:${CARRIER_COLOR[item.carrier] || '#94a3b8'}"></i>${item.carrier}</span></td>
                     <td>
-                        <button class="btn btn-primary btn-sm" onclick="location.href='caller-number-pending.html'">검토</button>
+                        <button class="btn btn-primary btn-sm db-review" onclick="location.href='caller-number-pending.html'">검토${svgIcon('i-arrow', 'xs')}</button>
                     </td>
                 </tr>
             `).join('');
-            
+
+            renderDist('caller-approval-dist', ['SKT', 'KT', 'LGU+'].map(c => ({
+                name: c, color: CARRIER_COLOR[c], n: mockData.filter(m => m.carrier === c).length
+            })).filter(g => g.n > 0), mockData.length);
+
             document.getElementById('caller-approval-count').textContent = mockData.length;
+            document.getElementById('caller-approval-count-head').textContent = mockData.length;
+            document.getElementById('caller-approval-more').textContent =
+                mockData.length > 5 ? '최근 5건 표시 · 나머지는 전체보기' : '';
         }
-        
+
         // 페이지 로드 시 초기 데이터 로드
         document.addEventListener('DOMContentLoaded', function() {
             var periodSelect = document.getElementById('period-select');
@@ -428,23 +510,5 @@
             loadCallerApprovalList();
         });
     </script>
-    <style>
-        .dashboard-period-range {
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid #e2e8f0;
-            font-size: 14px;
-            line-height: 1.5;
-            color: #334155;
-        }
-        .dashboard-period-label {
-            font-weight: 600;
-            color: #0f172a;
-            margin-right: 6px;
-        }
-        .dashboard-period-value {
-            color: #1e293b;
-        }
-    </style>
 </body>
 </html>
