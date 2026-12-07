@@ -400,7 +400,8 @@
             }
         });
 
-        // 메시지 타입별 발송 현황 도넛 차트
+        // 메시지 타입별 발송 현황 도넛 차트 (툴팁 건수 기준: 일별 = 이번 달 발송, 월별 = 연간 발송)
+        let typeBaseTotal = 345678;
         const messageTypeCtx = document.getElementById('messageTypeChart').getContext('2d');
         const messageTypeChart = new Chart(messageTypeCtx, {
             type: 'doughnut',
@@ -424,7 +425,7 @@
                             label: function(context) {
                                 const label = context.label || '';
                                 const value = context.parsed || 0;
-                                const count = Math.round((value / 100) * 345678);
+                                const count = Math.round((value / 100) * typeBaseTotal);
                                 return label + ': ' + value + '% (' + count.toLocaleString() + '건)';
                             }
                         }
@@ -537,8 +538,17 @@
 
         // 상단 숫자 카드 [범위, 이름, 값]
         const dailyKpis = [['오늘', '발송 건수', '12,345'], ['이번 달', '발송 건수', '345,678'], ['오늘', '성공률', '98.5'], ['오늘', '실패 건수', '185']];
-        // 둘째 카드: 일별의 '이번 달'과 짝 - 연간 발송 건수 ÷ 12 = 월 평균
-        const monthlyKpis = [['연간', '발송 건수', '5,785,678'], ['월 평균', '발송 건수', Math.round(5785678 / 12).toLocaleString()], ['연간', '성공률', '97.8'], ['연간', '실패 건수', '127,456']];
+        // 월별 카드는 월별 표(monthlyData)에서 계산: 연간 발송 = 12달 합, 연간 실패 = 월별 실패 합,
+        // 연간 성공률 = (발송 - 실패) / 발송, 월 평균 = 연간 발송 / 12 (일별의 '이번 달'과 짝)
+        const sum = arr => arr.reduce((a, b) => a + b, 0);
+        const yearTotal = sum(monthlyData.total);
+        const yearFail = sum(monthlyData.fail);
+        const monthlyKpis = [
+            ['연간', '발송 건수', yearTotal.toLocaleString()],
+            ['월 평균', '발송 건수', Math.round(yearTotal / 12).toLocaleString()],
+            ['연간', '성공률', ((yearTotal - yearFail) / yearTotal * 100).toFixed(1)],
+            ['연간', '실패 건수', yearFail.toLocaleString()]
+        ];
         function updateKpis(list) {
             list.forEach(([scope, name, val], i) => {
                 document.getElementById('kpiScope' + i).textContent = scope;
@@ -573,6 +583,7 @@
             dailySendChart.data.datasets[2].data = monthlyData.fail;
             dailySendChart.update();
             
+            typeBaseTotal = yearTotal;
             messageTypeChart.data.datasets[0].data = monthlyTypeData.data;
             messageTypeChart.update();
             renderTypeBars(monthlyTypeData.data);
@@ -592,6 +603,7 @@
             dailySendChart.data.datasets[2].data = dailyData.fail;
             dailySendChart.update();
             
+            typeBaseTotal = 345678;
             messageTypeChart.data.datasets[0].data = dailyTypeData.data;
             messageTypeChart.update();
             renderTypeBars(dailyTypeData.data);
