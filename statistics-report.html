@@ -837,6 +837,8 @@
             const otherStats = document.getElementById('customOtherStats').checked;
             const userType = document.getElementById('customUserType').value;
             const messageType = document.getElementById('customMessageType').value;
+            // 필터 표시는 원시 값(COMPANY 등) 대신 셀렉트에 보이는 한글 이름으로
+            const optionLabel = (id) => { const el = document.getElementById(id); return el.value ? el.options[el.selectedIndex].text : '전체'; };
             
             if (!startDate || !endDate) {
                 showToast('기간을 선택해주세요.', 'error');
@@ -861,8 +863,8 @@
                     endDate: endDate,
                     title: `커스텀 리포트 (${startDate} ~ ${endDate})`,
                     filters: {
-                        userType: userType || '전체',
-                        messageType: messageType || '전체'
+                        userType: optionLabel('customUserType'),
+                        messageType: optionLabel('customMessageType')
                     },
                     includeSend: sendStats,
                     includeCharge: chargeStats,
