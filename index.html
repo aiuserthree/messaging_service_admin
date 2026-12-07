@@ -287,7 +287,7 @@
                 channels: {
                     sms: 50000,
                     alimtalk: 60000,
-                    brandtalk: 10000
+                    brandtalk: 15000
                 }
             };
 
@@ -342,12 +342,13 @@
                 { name: '브랜드 메시지', icon: 'i-star', color: '#8b5cf6', ib: 'violet', n: mockData.channels.brandtalk }
             ];
             const max = Math.max.apply(null, channels.map(c => c.n));
-            document.getElementById('kpi-channel-info').textContent = channels.length + '개 채널';
+            const chTotal = channels.reduce((a, c) => a + c.n, 0);
+            document.getElementById('kpi-channel-info').textContent = channels.length + '개 채널 · 합계 ' + formatNumber(chTotal);
             document.getElementById('kpi-channel-detail').innerHTML = '<ul class="db-bars">' + channels.map(c => `
                 <li class="db-bar-row">
                     <span class="db-bar-name"><span class="db-ib xs ${c.ib}">${svgIcon(c.icon)}</span>${c.name}</span>
                     <span class="db-bar-track"><i style="width:${(c.n / max * 100).toFixed(1)}%;background:${c.color}"></i></span>
-                    <span class="db-bar-n">${formatNumber(c.n)}</span>
+                    <span class="db-bar-n">${formatNumber(c.n)}<small>${Math.round(c.n / chTotal * 100)}%</small></span>
                 </li>`).join('') + '</ul>';
             document.getElementById('mix-period').textContent = periodLabel + ' 기준';
         }
