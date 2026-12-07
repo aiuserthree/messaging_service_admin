@@ -91,7 +91,7 @@
                         </div>
                         <svg class="ic sm tao-kpi-go"><use href="#i-chev"/></svg>
                         <div class="tao-kpi-n">2<small>건</small></div>
-                        <div class="tao-kpi-sub"><span class="tao-chip red"><svg class="ic"><use href="#i-alert"/></svg>금액 차이 경고 1</span><span class="tao-chip line"><svg class="ic"><use href="#i-eyeoff"/></svg>승인 전 고객에게 안 보임</span></div>
+                        <div class="tao-kpi-sub"><span class="tao-chip admin"><svg class="ic"><use href="#i-inbox"/></svg>확인할 일 3</span><span class="tao-chip red"><svg class="ic"><use href="#i-alert"/></svg>금액 차이 경고 1</span><span class="tao-chip line"><svg class="ic"><use href="#i-eyeoff"/></svg>승인 전 고객에게 안 보임</span></div>
                     </div>
                     <div class="tao-kpi cust" id="statCardPay" data-st="PAYMENT_WAIT">
                         <div class="tao-kpi-top">
@@ -109,7 +109,7 @@
                         </div>
                         <svg class="ic sm tao-kpi-go"><use href="#i-chev"/></svg>
                         <div class="tao-kpi-n">1<small>건</small></div>
-                        <div class="tao-kpi-sub"><span class="tao-chip red"><svg class="ic"><use href="#i-user"/></svg>위약금 기준으로 수기 처리</span></div>
+                        <div class="tao-kpi-sub"><span class="tao-chip admin"><svg class="ic"><use href="#i-inbox"/></svg>확인할 일 2</span><span class="tao-chip red"><svg class="ic"><use href="#i-user"/></svg>위약금 기준으로 수기 처리</span></div>
                     </div>
                 </div>
 
@@ -262,16 +262,17 @@
 
         // 목업 데이터 (회사 · 현장 · 번호는 모두 가상). 기준일 2026-11-17(화) 10:00
         // 진행 중 신청은 고객당 한 건 (끝난 상태: 리포트 완료 · 반려 · 취소)
+        // pending = 확인함(target-ad-inbox) ITEMS 중 이 신청의 일 수 (고객 질문 포함). 합계 10 = 확인함 전체 수
         const REQUESTS = [
             { no:'TA-20261117-001', company:'(주)새봄리빙',       campaign:'새봄 리빙 겨울 세일',   media:'KT',           qty:20000, send:'2026-12-01', status:'RECEIVED',     pending:0, received:'2026-11-17 09:20' },
             { no:'TA-20261116-002', company:'스타일몰',          campaign:'블랙프라이데이 기획전', media:'SSGPOINT',     qty:50000, send:'2026-11-26', status:'CJ_REQUESTED', pending:1, note:'CJ 회신 도착 · 읽은 값 확인 필요', received:'2026-11-16 14:10' },
-            { no:'TA-20261116-001', company:'(주)한빛분양마케팅', campaign:'고덕 한빛 리버뷰',      media:'ZIGBANG',      qty:20000, send:'2026-11-27', status:'QUOTE_REVIEW', pending:1, q:{ n:1, need:true, note:'답변 필요 · 결제 방법 질문' }, received:'2026-11-16 09:12' },
+            { no:'TA-20261116-001', company:'(주)한빛분양마케팅', campaign:'고덕 한빛 리버뷰',      media:'ZIGBANG',      qty:20000, send:'2026-11-27', status:'QUOTE_REVIEW', pending:2, q:{ n:1, need:true, note:'답변 필요 · 결제 방법 질문' }, received:'2026-11-16 09:12' },
             { no:'TA-20261113-002', company:'그린모터스',        campaign:'연말 중고차 특가전',    media:'KT',           qty:30000, send:'2026-11-30', status:'QUOTE_REVIEW', pending:1, received:'2026-11-13 11:30' },
             { no:'TA-20261113-001', company:'라온교육',          campaign:'겨울방학 특강 모집',    media:'OKCASHBAG',    qty:30000, send:'2026-11-26', status:'PAYMENT_WAIT', pending:0, received:'2026-11-13 14:05' },
             { no:'TA-20261112-002', company:'스마일치과',        campaign:'임플란트 상담 이벤트',  media:'SKT',          qty:20000, send:'2026-11-25', status:'CJ_REQUESTED', pending:1, note:'CJ 회신 도착 · 금액 없음 (신뢰도 낮음)', received:'2026-11-12 16:20' },
             { no:'TA-20261112-001', company:'(주)온누리분양',    campaign:'김해 온누리 풍경채움',  media:'CARD_SAMSUNG', qty:30000, send:'2026-11-24', status:'COPY_CONFIRM', pending:1, note:'크루비 답 도착 · 수정 문구 확인 후 고객에게 보내기', received:'2026-11-12 10:18' },
             { no:'TA-20261111-001', company:'(주)남부하우징',    campaign:'부산 명지 하늘채움',    media:'KAKAOPAY',     qty:50000, send:'2026-11-16', status:'READY',        pending:1, late:'기한 알림 · 확정 발송일 11/16 지남, 발송 완료 미처리', received:'2026-11-11 09:03' },
-            { no:'TA-20261110-002', company:'바른건강',          campaign:'겨울 홍삼 기획전',      media:'CARD_HANA',    qty:50000, send:'2026-11-19', status:'CANCEL_REQ',   pending:1, q:{ n:1, need:true, note:'환불 질문 · 답변 필요' }, received:'2026-11-10 13:50' },
+            { no:'TA-20261110-002', company:'바른건강',          campaign:'겨울 홍삼 기획전',      media:'CARD_HANA',    qty:50000, send:'2026-11-19', status:'CANCEL_REQ',   pending:2, q:{ n:1, need:true, note:'환불 질문 · 답변 필요' }, received:'2026-11-10 13:50' },
             { no:'TA-20261106-001', company:'여행공방',          campaign:'제주 겨울 패키지',      media:'CARD_KB',      qty:30000, send:'2026-11-10', status:'SENT',         pending:1, late:'기한 알림 · 발송 후 영업일 4일(11/16) 지남, 리포트 미등록', received:'2026-11-06 15:31' },
             { no:'TA-20261105-001', company:'(주)한강부동산',    campaign:'청량리 한강 시티',      media:'CARD_SHINHAN', qty:50000, send:'2026-11-06', status:'REPORTED',     pending:0, received:'2026-10-29 11:12' },
             { no:'TA-20261104-002', company:'(주)한빛분양마케팅', campaign:'동탄 한빛 오피스텔',    media:'ZIGBANG',      qty:20000, send:'2026-11-10', status:'REPORTED',     pending:0, received:'2026-11-04 15:02' },
@@ -347,7 +348,7 @@
         // 상태 배지 + 미니 진행 막대
         function progCell(r) {
             const idx = STAGES.findIndex(s => s.st === r.status);
-            const flags = (r.note ? `<span class="ta-flag cj" title="${r.note}">${svg('i-down','xs')} 회신 도착</span>` : '')
+            const flags = (r.note ? `<span class="ta-flag ${r.status === 'COPY_CONFIRM' ? 'ok' : 'cj'}" title="${r.note}">${svg('i-down','xs')} ${r.status === 'COPY_CONFIRM' ? '크루비 답 도착' : '회신 도착'}</span>` : '')
                 + (r.late ? `<a href="target-ad-inbox.html" class="ta-flag need" style="text-decoration:none;" title="${r.late}" onclick="event.stopPropagation()">${svg('i-clock','xs')} 기한 지남</a>` : '');
             let bar, label;
             if (idx >= 0) {
@@ -403,7 +404,7 @@
                     <span class="tao-stage-task">${t ? `확인할 일 ${t}` : ''}</span>
                 </li>`; }).join('');
             document.getElementById('pipeSide').innerHTML = SIDE.map(s =>
-                `<div class="tao-side-item ${s.cls}" data-st="${s.st}">${svg(s.icon, 'sm')}${s.name}<b>${cnt(s.st)}</b></div>`).join('');
+                `<div class="tao-side-item ${s.cls}" data-st="${s.st}">${svg(s.icon, 'sm')}${s.name}${task(s.st) ? `<span class="tao-stage-task" style="min-height:0;margin-left:4px;">확인할 일 ${task(s.st)}</span>` : ''}<b>${cnt(s.st)}</b></div>`).join('');
             document.querySelectorAll('#pipeList .tao-stage, #pipeSide .tao-side-item').forEach(el =>
                 el.addEventListener('click', () => setStatus(el.dataset.st)));
 
@@ -411,9 +412,11 @@
             const mine = active.filter(r => ['admin','alert'].includes(nextOf(r).who)).length;
             const late = REQUESTS.filter(r => r.late).length;
             const qs = REQUESTS.reduce((a, r) => a + (r.q ? r.q.n : 0), 0);
+            const tasks = REQUESTS.reduce((a, r) => a + r.pending, 0);
             const week = active.filter(r => r.status !== 'SENT' && daysTo(r.send) >= 0 && daysTo(r.send) <= 7).length;
             document.getElementById('taTodayBody').innerHTML = `
                 <span class="tao-today-item"><span class="tao-ib cj">${svg('i-flow')}</span>진행 중 <b>${active.length}</b></span>
+                <a href="target-ad-inbox.html" class="tao-today-item admin clickable" style="text-decoration:none;" title="확인함으로 이동"><span class="tao-ib admin">${svg('i-inbox')}</span>확인할 일 <b>${tasks}</b></a>
                 <span class="tao-today-item admin"><span class="tao-ib admin">${svg('i-user')}</span>관리자 차례 <b>${mine}</b></span>
                 <span class="tao-today-item red"><span class="tao-ib red">${svg('i-clock')}</span>기한 지남 <b>${late}</b></span>
                 <span class="tao-today-item clickable" id="todayQ" title="누르면 미답변 질문만"><span class="tao-ib cj">${svg('i-help')}</span>미답변 질문 <b>${qs}</b></span>
@@ -486,7 +489,8 @@
                 behavior: [
                     '【항목 (목업 데이터로 셈)】',
                     '• 진행 중: 끝난 상태(리포트 완료 · 반려 · 취소)를 뺀 신청 수',
-                    '• 관리자 차례: 「다음 할 일」이 관리자인 신청 수 (회신 값 확인 · 견적 승인 · 크루비 답 확인 · 기한 지남 · 취소 요청)',
+                    '• 확인할 일: 목록 「확인할 일」 칸의 합계 = 확인함 전체 수(고객 질문 포함). 누르면 확인함으로 이동',
+                    '• 관리자 차례: 「다음 할 일」이 관리자인 신청 수(신청 단위라 확인할 일 수와 다를 수 있음. 한 신청에 일이 2건이면 1로 셈) (회신 값 확인 · 견적 승인 · 크루비 답 확인 · 기한 지남 · 취소 요청)',
                     '• 기한 지남: 확인함에 기한 알림이 떠 있는 신청 수',
                     '• 미답변 질문: 마이페이지 고객 질문 중 답하지 않은 수. 누르면 「미답변 질문만」을 켜고 끔',
                     '• 7일 안 발송 예정: 진행 중이고 1순위 희망 발송일이 오늘부터 7일 안인 신청 수',
@@ -546,7 +550,7 @@
                     '• 견적은 관리자 승인 전에는 고객 마이페이지에 보이지 않음. 금액 검수가 핵심 통제',
                     '• 위험 예: 300만 원 요청이 내부 오류로 200만 원만 반영되는 경우',
                     '【표시 (고객 화면과 같은 방식의 가독성 개선(12/7))】',
-                    '• 보라 아이콘(관리자 차례) · 빨간 칩 「금액 차이 경고 n」 · 칩 「승인 전 고객에게 안 보임」',
+                    '• 보라 아이콘(관리자 차례) · 칩 「확인할 일 n」(견적 승인 + 그 신청의 고객 질문, 확인함과 같은 수) · 빨간 칩 「금액 차이 경고 n」 · 칩 「승인 전 고객에게 안 보임」',
                     '• 누르면 테두리가 파랗게 켜지고, 단계별 현황의 같은 상태도 함께 켜짐',
                     '【동작】',
                     '• 클릭하면 상태 필터 「견적 승인 대기」'
@@ -588,7 +592,7 @@
                     '• 결제 후 고객 사정 취소는 원칙상 불가. 예외 요청은 관리자가 매체 위약금 가이드로 수기 처리 (위약금 공제 후 환불)',
                     '• 취소 확정 전까지는 발송이 진행될 수 있음 → 빨리 처리해야 하므로 빨간 숫자',
                     '【표시 (고객 화면과 같은 방식의 가독성 개선(12/7))】',
-                    '• 빨간 아이콘 · 빨간 숫자 · 칩 「위약금 기준으로 수기 처리」',
+                    '• 빨간 아이콘 · 빨간 숫자 · 칩 「확인할 일 n」(취소 요청 + 그 신청의 고객 질문, 확인함과 같은 수) · 칩 「위약금 기준으로 수기 처리」',
                     '• 누르면 테두리가 파랗게 켜지고, 단계별 현황의 같은 상태도 함께 켜짐',
                     '【동작】',
                     '• 클릭하면 상태 필터 「취소 요청」'
@@ -606,7 +610,7 @@
                     '• ① 접수(RECEIVED) → ② 모수 확인(CJ_REQUESTED) → ③ 견적 승인(QUOTE_REVIEW) → ④ 결제(PAYMENT_WAIT) → ⑤ 문구 확정(COPY_CONFIRM, CJ 수정 문구가 올 때만) → ⑥ 테스트 · 발송 준비(READY) → ⑦ 발송 완료(SENT, 리포트 대기) → ⑧ 리포트 완료(REPORTED)',
                     '• 오른쪽 곁가지 · 끝: 취소 요청(CANCEL_REQ, 빨강) · 반려 · 취소',
                     '【표시】',
-                    '• 칸마다 아이콘 · 건수 · 건수 막대(가장 많은 단계 기준 비율) · 「확인할 일 n」(그 단계 신청들의 확인함 일 합계)',
+                    '• 칸마다 아이콘 · 건수 · 건수 막대(가장 많은 단계 기준 비율) · 「확인할 일 n」(그 단계 신청들의 확인함 일 합계, 고객 질문 포함). 곁가지 칸에도 같은 방식으로 표시',
                     '• 색: 접수(노랑) · 관리자 처리(보라) · CJ 대기(파랑) · 고객 대기(청록) · 끝(초록). 상태 필터의 묶음과 같음',
                     '• 자동/수동: 접수 → Slack 전달 자동, 모수 확인 → 관리자가 회신 값 확정(AI 보조), 견적 승인 → 관리자 금액 승인, 결제 → 결제 완료 후 CJ 전달 자동, 문구 확정 · 테스트 → 반자동(신청 건 Slack 스레드에서 가져오기 자동, 보내기 전 확인 관리자, 11/24 내부 결정(6·7단계 반자동)), 발송 완료 → 관리자 상태 변경, 리포트 → 관리자 엑셀 등록',
                     '【동작】',
@@ -700,10 +704,11 @@
                     '【컬럼】',
                     '• 접수번호(TA-YYYYMMDD-NNN) · 상호(굵게) 아래 현장/캠페인명 · 매체(분류 아이콘 칩 하나: 통신사 · 카드사 · 멤버십 · 유틸리티 · 부동산) · 발송 건수 · 희망 발송일(1순위) + 기한 칩 · 상태 · 진행 · 다음 할 일 · 확인할 일 · 접수일',
                     '【강조】',
-                    '• 상태 옆 「회신 도착」: CJ Slack 회신이 왔고 확인함에서 읽은 값 확인을 기다림',
+                    '• 상태 옆 「회신 도착」: CJ Slack 회신이 왔고 확인함에서 읽은 값 확인을 기다림 (확인함 「CJ 회신 확인」)',
+                    '• 상태 옆 「크루비 답 도착」(초록): 문구 확인 중 신청에 크루비 수정 문구가 자동으로 채워져 보내기 전 확인을 기다림 (확인함 「크루비 답 도착」)',
                     '• 상태 옆 「기한 지남」: 확인함에 기한 알림이 떠 있음 (발송 후 영업일 4일 지나도 리포트 미등록, 또는 확정 발송일이 지났는데 발송 완료 미처리). 누르면 확인함으로 이동',
                     '• 다음 할 일이 「관리자 · 급함」(기한 지남 · 취소 요청)인 행은 연한 빨강 바탕 + 왼쪽 빨간 줄, 끝난 신청은 흐린 글자',
-                    '• 확인할 일: 확인함에 올라온 이 신청의 일(견적 승인 · CJ 회신 확인 · 취소 요청 · 고객 질문 · 기한 알림) 수. 0이면 회색',
+                    '• 확인할 일: 확인함에 올라온 이 신청의 일(견적 승인 · CJ 회신 확인 · 취소 요청 · 고객 질문 · 기한 알림 · 크루비 답 도착) 수. 고객 질문도 1건으로 셈(예: 견적 승인 + 질문 = 2). 0이면 회색. 전체 합계 = 확인함 전체 수',
                     '• 질문 배지 「질문 N」: 미답변 고객 질문. 누르면 확인함으로 이동',
                     '【규칙】',
                     '• 진행 중 신청은 고객당 한 건. 끝난 상태(리포트 완료 · 반려 · 취소)가 되면 다음 신청 가능',
