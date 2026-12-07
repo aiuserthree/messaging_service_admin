@@ -187,8 +187,8 @@
                                 <tr><td>요청 건수</td><td class="v">20,000건</td><td class="ta-muted">고객 신청 11/16 09:12</td><td><span class="ta-res na">기준</span></td></tr>
                                 <tr><td>CJ 회신 가능 모수 · 건수</td><td class="v"><input class="ta-input-sm ta-num" id="cjQty" value="20,000"></td><td class="ta-muted">Slack 회신 11/16 16:40 · <span class="ta-ai">AI 보조 · 확인 필요</span> 읽은 값</td><td id="resQty"></td></tr>
                                 <tr id="rowExpand"><td>확대 적용 · 최종 대상 조건</td><td class="v-wrap"><select class="ta-select-sm" id="expandApplied" aria-label="확대 적용 여부"><option value="NONE" selected>확대 없음 (신청 조건 그대로)</option><option value="AGE">연령 확대</option><option value="REGION">지역 확대</option><option value="BOTH">연령 · 지역 확대</option></select><input class="ta-input-sm" id="finalTarget" value="연령 30~55세 · 경기 평택시, 경기 오산시" aria-label="최종 대상 조건"></td><td class="ta-muted">Slack 회신 11/16 16:40 「직방 조건대로 2만 건 가능」 · 고객 견적의 「최종 대상 조건」에 그대로 보임. 신청 때 받은 범위 · 순서 밖이면 승인하지 않음</td><td><span class="ta-res ok">신청 범위 안</span></td></tr>
-                                <tr><td>요금표 기준 광고비</td><td class="v" id="refAmount">3,000,000원</td><td class="ta-muted">발송단가 150원 × CJ 회신 건수 (이용신청서 요금표 · 직방/호갱노노) · 최소 금액 3,000,000원</td><td id="resMin"></td></tr>
-                                <tr id="rowCjAmount"><td>CJ 회신 금액</td><td class="v"><input class="ta-input-sm ta-num" id="cjAmount" value="2,000,000"></td><td class="ta-muted">Slack 회신 11/16 16:40 「광고비 200만 원(VAT 별도)」 · <span class="ta-ai">AI 보조 · 확인 필요</span></td><td id="resAmount"></td></tr>
+                                <tr><td>요금표 기준 비용</td><td class="v" id="refAmount">3,000,000원</td><td class="ta-muted">발송단가 150원 × CJ 회신 건수 (이용신청서 요금표 · 직방/호갱노노) · 최소 금액 3,000,000원</td><td id="resMin"></td></tr>
+                                <tr id="rowCjAmount"><td>CJ 회신 금액</td><td class="v"><input class="ta-input-sm ta-num" id="cjAmount" value="2,000,000"></td><td class="ta-muted">Slack 회신 11/16 16:40 「비용 200만 원(VAT 별도)」 · <span class="ta-ai">AI 보조 · 확인 필요</span></td><td id="resAmount"></td></tr>
                                 <tr><td>판매 단가 (원/건)</td><td class="v"><input class="ta-input-sm ta-num" id="salePrice" placeholder="〔결정〕"></td><td class="ta-muted">「매체 규칙·판매 단가」 미등록 〔결정〕 · 여기 넣은 값은 이 신청에만 적용</td><td id="resPrice"></td></tr>
                                 <tr><td>고객 결제 금액 (합계)</td><td class="v" id="custAmount"><span class="ta-tbd">미정</span></td><td class="ta-muted">견적 금액 = 공급가(판매 단가 × CJ 회신 건수) + 부가세 10%. 발송 금액은 부가세 별도, 결제할 때 부가세를 더함 (기존 충전 로직 그대로, 11/24 주간회의 결정). 결제 후 포인트 · 마일리지 사용액 + PG 결제액(카드 · 가상계좌 · 전용계좌)이 이 금액과 같아야 함</td><td id="resCust"></td></tr>
                             </tbody>
@@ -206,7 +206,7 @@
                             <tr><th>결제 시각</th><td class="ta-muted">결제 전 (카드 승인 · 가상계좌·전용계좌 입금 확인 · 포인트만이면 차감 완료 시각)</td></tr>
                         </table>
                     </div>
-                    <div class="ta-alert info" style="margin-top:8px;">결제가 끝나면 Slack으로 CJ에 결제 승인을 전달하고 CJ가 부킹합니다. 톡벨-CJ 정산은 후불 (11/24 결정): 건별로 CJ에 광고비를 미리 입금하지 않고 매달 정산. CJ가 M월 사용분 정산내역서 · 세금계산서를 M+1월에 발행 → 관리자가 확인 → 광고비 지급(지급 기한 〔CJ 확인 필요〕) · 대행수수료 세금계산서 발행 → CJ가 수수료 지급. 고객 결제 마감은 〔정할 것: 고객 결제 마감〕.</div>
+                    <div class="ta-alert info" style="margin-top:8px;">결제가 끝나면 Slack으로 CJ에 결제 승인을 전달하고 CJ가 부킹합니다. 톡벨-CJ 정산은 후불 (11/24 결정): 건별로 CJ에 비용을 미리 입금하지 않고 매달 정산. CJ가 M월 사용분 정산내역서 · 세금계산서를 M+1월에 발행 → 관리자가 확인 → 비용 지급(지급 기한 〔CJ 확인 필요〕) · 대행수수료 세금계산서 발행 → CJ가 수수료 지급. 고객 결제 마감은 〔정할 것: 고객 결제 마감〕.</div>
                     <div class="ta-actions" style="margin-top:12px;">
                         <button class="btn btn-outline" onclick="openRecheck()">CJ에 재확인</button>
                         <button class="btn btn-primary" id="btnApproveQuote" onclick="approveQuote()" disabled>견적 승인 · 고객 노출</button>
@@ -319,7 +319,7 @@
                                     <thead><tr><th>계산</th><th class="ta-num">금액</th></tr></thead>
                                     <tbody>
                                         <tr><td>적용 위약금 비율</td><td class="ta-num v" id="penRate">-</td></tr>
-                                        <tr><td>CJ 광고비 (요금표 150원 × 20,000건)</td><td class="ta-num v">3,000,000원</td></tr>
+                                        <tr><td>CJ 비용 (요금표 150원 × 20,000건)</td><td class="ta-num v">3,000,000원</td></tr>
                                         <tr><td>CJ에 낼 예상 위약금</td><td class="ta-num v" id="penCj">-</td></tr>
                                         <tr><td>고객 결제 금액 (견적 금액 · 부가세 포함)</td><td class="ta-num v" id="penPaid"><span class="ta-tbd">〔결정〕</span></td></tr>
                                         <tr><td>고객 예상 위약금</td><td class="ta-num v" id="penCust">-</td></tr>
@@ -381,7 +381,7 @@
                         <div class="ta-tl-item a-cj">
                             <span class="ta-tl-dot"></span>
                             <div class="ta-tl-head"><span class="ta-actor cj">CJ</span><span class="ta-channel">Slack 회신</span><span>11/16 16:40</span><span class="badge badge-warning">CJ 회신</span></div>
-                            <div class="ta-tl-body">[톡벨 TA-20261116-001] 직방 조건대로 2만 건 가능합니다. 광고비 200만 원(VAT 별도)이고 11/27 발송 가능합니다.</div>
+                            <div class="ta-tl-body">[톡벨 TA-20261116-001] 직방 조건대로 2만 건 가능합니다. 비용 200만 원(VAT 별도)이고 11/27 발송 가능합니다.</div>
                             <div class="ta-answer-box" style="border-color:#c4b5fd;background:#f5f3ff;">
                                 <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;">
                                     <span class="ta-ai">AI 보조 · 확인 필요</span>
@@ -608,7 +608,7 @@
             const amtOk = cjAmt === ref;
             document.getElementById('resAmount').innerHTML = amtOk ? res('ok', '요금표 기준과 같음') : res('ng', `기준과 ${won(cjAmt - ref)} 차이`);
             document.getElementById('rowCjAmount').classList.toggle('diff', !amtOk);
-            if (!amtOk) warns.push(`CJ 회신 금액(${won(cjAmt)})이 요금표 기준 광고비(${won(ref)})와 다릅니다. [CJ에 재확인]으로 금액을 확인하세요.`);
+            if (!amtOk) warns.push(`CJ 회신 금액(${won(cjAmt)})이 요금표 기준 비용(${won(ref)})과 다릅니다. [CJ에 재확인]으로 금액을 확인하세요.`);
 
             const cust = document.getElementById('custAmount');
             if (price) {
@@ -880,7 +880,7 @@
                 function: '요청 건수 · CJ 회신 건수 · CJ 회신 금액 · 판매 단가 · 고객 결제 금액을 대조하고 승인해야 고객 마이페이지에 견적이 보임',
                 behavior: [
                     '【대조 항목】',
-                    '• 요청 건수(고객) / CJ 회신 가능 모수 · 건수(Slack 회신, AI가 읽고 운영자가 확인) / 확대 적용 · 최종 대상 조건 / 요금표 기준 광고비(발송단가 × 건수) / CJ 회신 금액 / 판매 단가 〔결정〕 / 고객 결제 금액(합계) = 견적 금액 (공급가 판매 단가 × CJ 회신 건수 + 부가세 10%) = 포인트 · 마일리지 사용액 + PG 결제액',
+                    '• 요청 건수(고객) / CJ 회신 가능 모수 · 건수(Slack 회신, AI가 읽고 운영자가 확인) / 확대 적용 · 최종 대상 조건 / 요금표 기준 비용(발송단가 × 건수) / CJ 회신 금액 / 판매 단가 〔결정〕 / 고객 결제 금액(합계) = 견적 금액 (공급가 판매 단가 × CJ 회신 건수 + 부가세 10%) = 포인트 · 마일리지 사용액 + PG 결제액',
                     '• 부가세: 발송 금액은 부가세 별도로 보여 주고 결제할 때 부가세를 더함. 기존 충전 로직 그대로라 새 결제 로직 없음 (11/24 주간회의 결정)',
                     '【확대 적용 · 최종 대상 조건 (CJ 11/23 회신)】',
                     '• 셀렉트: 확대 없음 / 연령 확대 / 지역 확대 / 연령 · 지역 확대 + 최종 조건 글(연령 · 지역). CJ 회신을 보고 운영자가 확정',
@@ -890,7 +890,7 @@
                     '• 셀렉트: appearance none, 화살표 오른쪽 12px 안쪽, padding-right 36px',
                     '【차이 경고 (빨강)】',
                     '• CJ 회신 건수 ≠ 요청 건수, 매체 최소 건수 · 최소 금액 미달',
-                    '• CJ 회신 금액 ≠ 요금표 기준 광고비 (예: 300만 원이어야 할 건이 200만 원으로 회신)',
+                    '• CJ 회신 금액 ≠ 요금표 기준 비용 (예: 300만 원이어야 할 건이 200만 원으로 회신)',
                     '• 판매 단가 미등록 〔결정〕',
                     '• 경고가 하나라도 있으면 [견적 승인 · 고객 노출] 비활성',
                     '【버튼】',
@@ -904,8 +904,8 @@
                     '• 결제 정보 칸: 포인트 · 마일리지 사용액(미사용이면 0원, 「확정」 배지) · PG 결제액 · 합계(= 견적 금액) · 결제 수단 · 승인번호 또는 가상계좌·전용계좌번호 · 결제 시각',
                     '• 대조: 포인트 사용액 + PG 결제액 ≠ 견적 금액이면 빨간 경고 (결제 통지 금액 검증)',
                     '【CJ 정산 (후불, 11/24 결정)】',
-                    '• 건별로 CJ에 광고비를 미리 입금하는 단계 없음. 결제 → Slack 결제 승인 전달 → CJ 부킹 흐름은 그대로',
-                    '• 매달: CJ가 M월 사용분 정산내역서 · 세금계산서를 M+1월 발행 → 관리자 확인 → 광고비 지급(지급 기한 〔CJ 확인 필요〕) · 대행수수료 세금계산서 발행 → CJ 수수료 지급',
+                    '• 건별로 CJ에 비용을 미리 입금하는 단계 없음. 결제 → Slack 결제 승인 전달 → CJ 부킹 흐름은 그대로',
+                    '• 매달: CJ가 M월 사용분 정산내역서 · 세금계산서를 M+1월 발행 → 관리자 확인 → 비용 지급(지급 기한 〔CJ 확인 필요〕) · 대행수수료 세금계산서 발행 → CJ 수수료 지급',
                     '• 시작 전 1회: 이용신청서(후불 양식 〔CJ 확인 필요〕) 기입 · 날인 후 스캔본 전달 + 보증보험 증권 제출(기준은 CJ와 협의)',
                     '• 정산 화면은 따로 없음 (이 설명으로 대신함)',
                     '• 고객 결제 마감은 CJ 입금 기한에 묶이지 않음 → 〔정할 것: 고객 결제 마감〕'
@@ -987,7 +987,7 @@
                     '【표시】',
                     '• 고객 요청 사유(필수 선택 + 직접 입력) · 요청 일시 · 확정 발송일·시각(CJ 부킹 결과) · 처리 기준일과 D-n',
                     '• 해당 매체 위약금 기준 문구 (매체 규칙표 「취소 기준」 칸, 고지 문구 파일 2장)',
-                    '• 계산: 적용 비율, CJ 광고비와 CJ에 낼 위약금, 고객 결제 금액 · 고객 위약금 · 예상 환불 금액',
+                    '• 계산: 적용 비율, CJ 비용과 CJ에 낼 위약금, 고객 결제 금액 · 고객 위약금 · 예상 환불 금액',
                     '• 환불: PG 결제분은 결제 수단으로 (카드 승인 취소 / 가상계좌·전용계좌는 계좌 환불), 포인트 사용분은 기존 포인트 환불 프로세스로 〔결정〕. 위약금 차감 순서 · 포인트 환불 10% 차감 여부는 회계 확인 후 결정 (포인트 사용 자체는 11/24 주간회의에서 확정)',
                     '• 영업일 기준 매체(삼성카드 · OK캐쉬백 · T-MAP · 카카오페이 · CJ ONE)는 영업일 달력으로 D-n 계산',
                     '【버튼 (처리 메모 필수)】',
