@@ -6,6 +6,7 @@
     <title>타겟 광고 확인함 - 관리자 시스템</title>
     <link rel="stylesheet" href="css/admin-common.css">
     <link rel="stylesheet" href="css/target-ad.css">
+    <link rel="stylesheet" href="css/target-ad-ops-ui.css">
     <style>
         .ta-stage-table th, .ta-stage-table td { padding: 10px 12px; font-size: 13px; text-transform: none; letter-spacing: 0; }
         .ta-auto { color: #059669; font-weight: 700; }
@@ -34,6 +35,43 @@
 </style>
 </head>
 <body>
+    <!-- 아이콘 (인라인 SVG) -->
+    <svg class="tao-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+        <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+        <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></symbol>
+        <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+        <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></symbol>
+        <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+        <symbol id="i-check-c" viewBox="0 0 24 24"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4L12 14l-3-3"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+        <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 20V4"/></symbol>
+        <symbol id="i-gift" viewBox="0 0 24 24"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+        <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></symbol>
+        <symbol id="i-won" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 8l2 8 3-6 3 6 2-8M6 12h12"/></symbol>
+        <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></symbol>
+        <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    </svg>
     <div class="admin-container">
         <script src="js/sidebar.js"></script>
         <script>
@@ -46,26 +84,10 @@
             </script>
 
             <div class="admin-content">
-                <!-- 사람 확인 단계 -->
-                <div class="card" id="stageCard" style="margin-bottom:24px;">
-                    <div class="card-header">
-                        <h3 class="card-title">사람 확인 단계</h3>
-                        <div class="card-description">처음엔 모두 사람이 확인합니다. 완전 자동화하지 않습니다 (11/16 회의). AI는 CJ Slack 회신에서 건수 · 금액을 읽어 보여 주는 보조만 합니다.</div>
-                    </div>
-                    <div class="table-container">
-                        <table class="ta-stage-table">
-                            <thead><tr><th>확인할 일</th><th>누가</th><th>방식</th></tr></thead>
-                            <tbody>
-                                <tr><td>견적 승인 (금액 대조)</td><td class="ta-confirm">관리자 확인</td><td>요청 건수 · CJ 회신 금액 · 고객 결제 금액이 맞아야 승인. 승인해야 고객 마이페이지에 보임</td></tr>
-                                <tr><td>CJ 회신 확인</td><td class="ta-confirm">관리자 확인</td><td>AI가 읽은 건수 · 금액은 보조 값. 사람이 확정하기 전에는 견적에 쓰지 않음</td></tr>
-                                <tr><td>취소 요청 · 반려</td><td class="ta-confirm">관리자 확인</td><td>매체 위약금 가이드로 수기 처리 · 반려 사유는 직접 입력</td></tr>
-                                <tr><td>고객 질문 · 고객 안내</td><td class="ta-confirm">관리자 확인</td><td>질문 답은 운영자가 직접 씀 (AI 답 초안 없음). 안내는 템플릿 문구를 운영자가 확인하고 보냄</td></tr>
-                                <tr><td>기한 알림 (리포트 미등록 · 발송 완료 미처리 · D-7 문구 확정)</td><td><span class="ta-auto">자동 알림</span> · <span class="ta-confirm">처리는 관리자</span></td><td>발송 후 영업일 4일이 지나도 리포트가 없거나, 확정 발송일이 지났는데 발송 완료 처리가 안 되거나, 발송 7일 전(D-7)이 됐는데 고객이 CJ 수정 문구를 확정하지 않았으면 시스템이 띄움(알림만). 관리자가 CJ에 Slack으로 물어보고 리포트를 올리거나 발송 완료로 처리</td></tr>
-                                <tr><td>크루비 답 도착 (수정 문구 · 테스트 발송본)</td><td><span class="ta-auto">가져오기 자동</span> · <span class="ta-confirm">보내기 전 확인은 관리자</span></td><td>크루비가 신청 건 Slack 스레드에 올린 수정 문구 · 캡처와 원문을 시스템이 신청 상세 칸에 자동으로 채움. 관리자가 원문과 맞는지 확인하고 [확인했어요, 고객에게 보내기]. 고객 응답의 크루비 전달은 자동. 못 가져오면 직접 붙여 넣기 (11/24 내부 결정(6·7단계 반자동))</td></tr>
-                                <tr><td>결제 승인 전달</td><td class="ta-auto">자동</td><td>카드 승인 또는 가상계좌·전용계좌 입금 확인(기존 payment/noti/vbank 통지), 포인트만으로 결제하면 차감 완료 시 추가 검수 없이 Slack으로 CJ에 전달 (이 확인함에 오지 않음)</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
+                <!-- 종류별 개수 (누르면 그 종류만) -->
+                <div class="tao-kinds" id="kindTiles">
+                    <div class="tao-kinds-tiles" id="kindTilesBody"></div>
+                    <div class="tao-stack" id="kindStack"></div>
                 </div>
 
                 <div class="ta-inbox">
@@ -73,8 +95,8 @@
                     <div class="card ta-inbox-list" id="inboxList">
                         <div class="card-header">
                             <div class="flex-between" style="margin-bottom:10px;">
-                                <h3 class="card-title" style="font-size:16px;">확인할 일 <span class="ta-count">10</span></h3>
-                                <span class="ta-muted">급한 순</span>
+                                <h3 class="card-title" style="font-size:16px;">확인할 일 <span class="ta-count" id="listCount">10</span></h3>
+                                <span class="ta-muted" style="display:inline-flex;align-items:center;gap:4px;"><svg class="ic xs"><use href="#i-alert"/></svg>급한 순</span>
                             </div>
                             <select class="form-control sm" id="kindFilter" onchange="filterKind(this.value)">
                                 <option value="">종류 (전체)</option>
@@ -85,14 +107,6 @@
                                 <option value="deadline">기한 알림</option>
                                 <option value="fetched">크루비 답 도착</option>
                             </select>
-                            <div class="ta-q-summary" id="kindSummary">
-                                <span>견적 <b>2</b></span>
-                                <span>CJ 회신 <b>2</b></span>
-                                <span class="ta-flag need">취소 1</span>
-                                <span>질문 <b>2</b></span>
-                                <span>기한 <b>2</b></span>
-                                <span>크루비 답 <b>1</b></span>
-                            </div>
                         </div>
                         <div id="inboxItems"></div>
                     </div>
@@ -115,15 +129,73 @@
                         </div>
 
                         <div class="ta-block" id="checkWrap">
-                            <div class="ta-sub-title">확인 결과</div>
-                            <ul class="ta-checks" id="checkBody"></ul>
+                            <div class="ta-sub-title"><svg class="ic sm" style="color:var(--admin-text-muted)"><use href="#i-check-c"/></svg>확인 결과 <span class="tao-check-sum" id="checkSum"></span></div>
+                            <ul class="ta-checks tao-checks" id="checkBody"></ul>
                         </div>
 
                         <div class="ta-block" id="actionBar">
                             <div class="flex-between" style="flex-wrap:wrap;gap:12px;">
-                                <span class="ta-muted" id="sendTo"></span>
+                                <span class="tao-sendto"><svg class="ic sm"><use href="#i-send"/></svg><span id="sendTo"></span></span>
                                 <div class="ta-actions" id="actionBtns"></div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 누가 확인하나: 자동 vs 관리자 -->
+                <div class="card" id="stageCard" style="margin-top:24px;">
+                    <div class="card-header">
+                        <h3 class="card-title" style="display:flex;align-items:center;gap:8px;"><span class="tao-ib sm admin"><svg class="ic"><use href="#i-user"/></svg></span>사람 확인 단계 <span class="ta-muted" style="font-weight:500;">자동이 하는 일 vs 관리자가 하는 일</span></h3>
+                        <div class="card-description" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+                            <span class="tao-chip admin"><svg class="ic"><use href="#i-user"/></svg>처음엔 모두 사람이 확인 · 완전 자동화하지 않음 (11/16 회의)</span>
+                            <span class="tao-chip line"><svg class="ic"><use href="#i-spark"/></svg>AI는 CJ Slack 회신에서 건수 · 금액을 읽어 보여 주는 보조만</span>
+                        </div>
+                    </div>
+                    <div class="tao-own">
+                        <div class="tao-own-head">
+                            <div>확인할 일</div>
+                            <div class="sys"><svg class="ic sm"><use href="#i-bolt"/></svg>시스템 (자동)</div>
+                            <div class="adm"><svg class="ic sm"><use href="#i-user"/></svg>관리자 (사람)</div>
+                        </div>
+                        <div class="tao-own-row k-c-quote">
+                            <div class="tao-own-task"><span class="tao-ib sm kc"><svg class="ic"><use href="#i-shield"/></svg></span><div><b>견적 승인 (금액 대조)</b><span class="tao-mode manual"><svg class="ic"><use href="#i-user"/></svg>관리자 확인</span></div></div>
+                            <div class="tao-own-sys"><div class="tao-own-cell"><span class="none">-</span><span>자동 처리 없음</span></div></div>
+                            <div class="tao-own-adm"><div class="tao-own-cell"><svg class="ic"><use href="#i-check-c"/></svg><span>요청 건수 · CJ 회신 금액 · 고객 결제 금액이 맞아야 승인. <b>승인해야 고객 마이페이지에 보임</b></span></div></div>
+                        </div>
+                        <div class="tao-own-row k-c-cj">
+                            <div class="tao-own-task"><span class="tao-ib sm kc"><svg class="ic"><use href="#i-msg"/></svg></span><div><b>CJ 회신 확인</b><span class="tao-mode manual"><svg class="ic"><use href="#i-user"/></svg>관리자 확인</span></div></div>
+                            <div class="tao-own-sys"><div class="tao-own-cell"><svg class="ic"><use href="#i-spark"/></svg><span>AI가 건수 · 금액을 읽어 보조 값으로 보여 줌</span></div></div>
+                            <div class="tao-own-adm"><div class="tao-own-cell"><svg class="ic"><use href="#i-check-c"/></svg><span>사람이 확정하기 전에는 견적에 쓰지 않음</span></div></div>
+                        </div>
+                        <div class="tao-own-row k-c-cancel">
+                            <div class="tao-own-task"><span class="tao-ib sm kc"><svg class="ic"><use href="#i-ban"/></svg></span><div><b>취소 요청 · 반려</b><span class="tao-mode manual"><svg class="ic"><use href="#i-user"/></svg>관리자 확인</span></div></div>
+                            <div class="tao-own-sys"><div class="tao-own-cell"><span class="none">-</span><span>자동 처리 없음</span></div></div>
+                            <div class="tao-own-adm"><div class="tao-own-cell"><svg class="ic"><use href="#i-check-c"/></svg><span>매체 위약금 가이드로 수기 처리 · 반려 사유는 직접 입력</span></div></div>
+                        </div>
+                        <div class="tao-own-row k-c-question">
+                            <div class="tao-own-task"><span class="tao-ib sm kc"><svg class="ic"><use href="#i-help"/></svg></span><div><b>고객 질문 · 고객 안내</b><span class="tao-mode manual"><svg class="ic"><use href="#i-user"/></svg>관리자 확인</span></div></div>
+                            <div class="tao-own-sys"><div class="tao-own-cell"><svg class="ic"><use href="#i-edit"/></svg><span>안내는 템플릿 문구를 채워 둠</span></div></div>
+                            <div class="tao-own-adm"><div class="tao-own-cell"><svg class="ic"><use href="#i-check-c"/></svg><span>질문 답은 운영자가 직접 씀 (AI 답 초안 없음). 안내는 템플릿 문구를 운영자가 확인하고 보냄</span></div></div>
+                        </div>
+                        <div class="tao-own-row k-c-deadline">
+                            <div class="tao-own-task"><span class="tao-ib sm kc"><svg class="ic"><use href="#i-clock"/></svg></span><div><b>기한 알림</b><span class="tao-mode auto"><svg class="ic"><use href="#i-bolt"/></svg>자동 알림</span> <span class="tao-mode manual"><svg class="ic"><use href="#i-user"/></svg>처리는 관리자</span></div></div>
+                            <div class="tao-own-sys"><div class="tao-own-cell"><svg class="ic"><use href="#i-bolt"/></svg><div>이럴 때 띄움 (알림만, 상태는 안 바꿈)
+                                <ul>
+                                    <li><b>리포트 미등록</b>: 발송 후 영업일 4일이 지나도 리포트가 없음</li>
+                                    <li><b>발송 완료 미처리</b>: 확정 발송일이 지났는데 발송 완료 처리가 안 됨</li>
+                                    <li><b>D-7 문구 확정</b>: 발송 7일 전(D-7)이 됐는데 고객이 CJ 수정 문구를 확정하지 않음</li>
+                                </ul></div></div></div>
+                            <div class="tao-own-adm"><div class="tao-own-cell"><svg class="ic"><use href="#i-check-c"/></svg><span>CJ에 Slack으로 물어보고 리포트를 올리거나 발송 완료로 처리</span></div></div>
+                        </div>
+                        <div class="tao-own-row k-c-fetched">
+                            <div class="tao-own-task"><span class="tao-ib sm kc"><svg class="ic"><use href="#i-down"/></svg></span><div><b>크루비 답 도착</b><span class="ta-muted" style="display:block;">수정 문구 · 테스트 발송본</span><span class="tao-mode semi"><svg class="ic"><use href="#i-half"/></svg>반자동</span></div></div>
+                            <div class="tao-own-sys"><div class="tao-own-cell"><svg class="ic"><use href="#i-bolt"/></svg><span><b>가져오기 자동</b>: 크루비가 신청 건 Slack 스레드에 올린 수정 문구 · 캡처와 원문을 신청 상세 칸에 자동으로 채움. 고객 응답의 크루비 전달도 자동</span></div></div>
+                            <div class="tao-own-adm"><div class="tao-own-cell"><svg class="ic"><use href="#i-check-c"/></svg><span><b>보내기 전 확인은 관리자</b>: 원문과 맞는지 확인하고 [확인했어요, 고객에게 보내기]. 못 가져오면 직접 붙여 넣기 <span class="ta-muted">(11/24 내부 결정(6·7단계 반자동))</span></span></div></div>
+                        </div>
+                        <div class="tao-own-row">
+                            <div class="tao-own-task"><span class="tao-ib sm done"><svg class="ic"><use href="#i-send"/></svg></span><div><b>결제 승인 전달</b><span class="tao-mode auto"><svg class="ic"><use href="#i-bolt"/></svg>자동</span></div></div>
+                            <div class="tao-own-sys"><div class="tao-own-cell"><svg class="ic"><use href="#i-bolt"/></svg><span>카드 승인 또는 가상계좌·전용계좌 입금 확인(기존 payment/noti/vbank 통지), 포인트만으로 결제하면 차감 완료 시 추가 검수 없이 Slack으로 CJ에 전달</span></div></div>
+                            <div class="tao-own-adm"><div class="tao-own-cell"><span class="none">-</span><span>할 일 없음 (이 확인함에 오지 않음)</span></div></div>
                         </div>
                     </div>
                 </div>
@@ -143,7 +215,7 @@
                 <label class="form-label">보낼 내용</label>
                 <textarea class="form-control" id="recheckText" rows="7" style="font-size:13px;line-height:1.7;"></textarea>
             </div>
-            <ul class="ta-checks" id="recheckChecks"></ul>
+            <ul class="ta-checks tao-checks" id="recheckChecks"></ul>
             <div class="modal-footer">
                 <button class="btn btn-outline" onclick="closeModal('recheckModal')">닫기</button>
                 <button class="btn btn-primary" onclick="sendRecheck()">Slack으로 보내기</button>
@@ -335,7 +407,7 @@
             {
                 id: 110, kind: 'fetched', kindName: '크루비 답 도착', no: 'TA-20261112-001', company: '(주)온누리분양', campaign: '김해 온누리 풍경채움',
                 waited: '15분', urgent: '문구 확정 마감 오늘 (D-7)',
-                compareTitle: '크루비 답 도착 — 확인 후 고객에게 보내기',
+                compareTitle: '크루비 답 도착 - 확인 후 고객에게 보내기',
                 source: `[톡벨 TA-20261112-001] 고객님 요청 반영한 수정 문구입니다.
 (광고)[온누리분양] 김해 온누리 풍경채움 1차 분양
 김해 신도심 생활권, 84㎡ 계약 진행 중
@@ -461,30 +533,82 @@
             }
         ];
 
+        // 종류: 아이콘 · 색 (급한 순서대로)
+        const KINDS = {
+            cancel:   { name:'취소 요청',      icon:'i-ban' },
+            quote:    { name:'견적 승인 대기', icon:'i-shield' },
+            cj:       { name:'CJ 회신 확인',   icon:'i-msg' },
+            fetched:  { name:'크루비 답 도착', icon:'i-down' },
+            deadline: { name:'기한 알림',      icon:'i-clock' },
+            question: { name:'고객 질문',      icon:'i-help' }
+        };
+        const KIND_COLOR = { cancel:'#dc2626', quote:'#7c3aed', cj:'#d97706', fetched:'#059669', deadline:'#ea580c', question:'#2563eb' };
+        // 무엇을 하면 되는지 한 줄 (확인 결과 · 처리 버튼 요약)
+        const TODO = {
+            103: '오늘 CJ에 취소 요청 · 위약금 20% 확인',
+            104: '금액 차이 → CJ에 재확인',
+            101: '최소 기준 미달 → CJ에 진행 가능 여부 확인',
+            102: '금액 없음 → CJ에 모수 · 금액 확정 요청',
+            105: '판매 단가 〔결정〕 입력 후 견적 승인',
+            110: '수정 문구 확인 → 고객에게 보내기',
+            108: 'CJ에 리포트 요청 → 리포트 등록',
+            109: 'CJ에 발송 여부 문의 → 발송 완료 처리',
+            106: '결제 수단 · 세금계산서 질문에 답 쓰기',
+            107: '환불 질문에 답 쓰기 (취소 요청과 함께)'
+        };
+        const svg = (id, cls = '') => `<svg class="ic ${cls}"><use href="#${id}"/></svg>`;
+
         let current = null;
         function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
         function renderList() {
             document.getElementById('inboxItems').innerHTML = ITEMS.map(it => `
-                <div class="ta-inbox-item" data-id="${it.id}" data-kind="${it.kind}" onclick="selectItem(${it.id})">
-                    <div class="ta-inbox-item-top">
-                        <span class="ta-kind k-${it.kind}">${it.kindName}</span>
-                        <span class="ta-muted">${it.waited} 대기</span>
-                    </div>
-                    <div class="ta-mono" style="font-weight:600;">${it.no}</div>
-                    <div class="ta-muted" style="margin-top:2px;">${it.company} · ${it.campaign}</div>
-                    <div class="ta-flags">
-                        ${it.urgent ? `<span class="ta-flag need">${it.urgent}</span>` : ''}
-                        ${it.lowConf ? `<span class="ta-lowconf">AI 신뢰도 낮음 ${it.lowConf}</span>` : ''}
-                        ${it.kind === 'cj' ? '<span class="ta-flag cj">AI 보조 · 확인 필요</span>' : ''}
+                <div class="ta-inbox-item k-c-${it.kind}" data-id="${it.id}" data-kind="${it.kind}" onclick="selectItem(${it.id})">
+                    <div class="tao-item">
+                        <span class="tao-ib sm kc">${svg(KINDS[it.kind].icon)}</span>
+                        <div style="min-width:0;">
+                            <div class="tao-item-top">
+                                <span class="tao-item-kind">${it.kindName}</span>
+                                <span class="tao-wait">${svg('i-clock')}${it.waited} 대기</span>
+                            </div>
+                            <div class="tao-item-todo">${svg('i-arrow')}<span>${TODO[it.id]}</span></div>
+                            <div class="tao-item-who"><span class="ta-mono">${it.no}</span>${it.company} · ${it.campaign}</div>
+                            <div class="ta-flags">
+                                ${it.urgent ? `<span class="ta-flag need">${svg('i-alert','xs')}&nbsp;${it.urgent}</span>` : ''}
+                                ${it.lowConf ? `<span class="ta-lowconf">AI 신뢰도 낮음 ${it.lowConf}</span>` : ''}
+                                ${it.kind === 'cj' ? `<span class="ta-flag cj">${svg('i-spark','xs')}&nbsp;AI 보조 · 확인 필요</span>` : ''}
+                            </div>
+                        </div>
                     </div>
                 </div>`).join('');
+        }
+
+        // 종류별 개수 타일 · 비율 막대
+        function renderKinds() {
+            const cnt = k => ITEMS.filter(i => i.kind === k).length;
+            const keys = Object.keys(KINDS);
+            document.getElementById('kindTilesBody').innerHTML =
+                `<button type="button" class="tao-kind-tile all on" data-kind=""><span class="tao-ib sm">${svg('i-inbox')}</span><span class="t"><span class="n">${ITEMS.length}</span><span class="l">전체 확인할 일</span></span></button>` +
+                keys.map(k => `<button type="button" class="tao-kind-tile k-c-${k}" data-kind="${k}"><span class="tao-ib sm kc">${svg(KINDS[k].icon)}</span><span class="t"><span class="n" style="color:${KIND_COLOR[k]}">${cnt(k)}</span><span class="l">${KINDS[k].name}</span></span></button>`).join('');
+            document.getElementById('kindStack').innerHTML = keys.filter(cnt).map(k =>
+                `<i style="width:${cnt(k) / ITEMS.length * 100}%;background:${KIND_COLOR[k]};" title="${KINDS[k].name} ${cnt(k)}"></i>`).join('');
+            document.querySelectorAll('.tao-kind-tile').forEach(el => el.addEventListener('click', () => {
+                document.getElementById('kindFilter').value = el.dataset.kind;
+                filterKind(el.dataset.kind);
+            }));
+            document.getElementById('listCount').textContent = ITEMS.length;
         }
 
         function filterKind(kind) {
             document.querySelectorAll('.ta-inbox-item').forEach(el => {
                 el.style.display = !kind || el.dataset.kind === kind ? '' : 'none';
             });
+            document.querySelectorAll('.tao-kind-tile').forEach(el => el.classList.toggle('on', el.dataset.kind === kind));
+        }
+
+        function btnsHtml(it) {
+            return it.actions.map((a, i) =>
+                `<button class="btn ${a.cls}" data-act="${i}" ${a.disabled || a.send ? 'disabled' : ''} onclick="doAction(${i})">${a.label}</button>`).join('');
         }
 
         function selectItem(id) {
@@ -492,15 +616,22 @@
             const it = current;
             document.querySelectorAll('.ta-inbox-item').forEach(el => el.classList.toggle('active', Number(el.dataset.id) === id));
             document.getElementById('detailHeadBody').innerHTML = `
-                <div class="ta-detail-meta">
-                    <span class="ta-kind k-${it.kind}">${it.kindName}</span>
-                    <a href="target-ad-request-detail.html?no=${it.no}" class="ta-mono" style="font-weight:700;color:var(--admin-primary);text-decoration:none;">${it.no}</a>
-                    <span>${it.company} · ${it.campaign}</span>
-                    <span>${it.waited} 대기</span>
-                    ${it.urgent ? `<span class="ta-flag need">${it.urgent}</span>` : ''}
+                <div class="tao-now k-c-${it.kind}">
+                    <span class="tao-ib">${svg(KINDS[it.kind].icon)}</span>
+                    <div style="min-width:0;">
+                        <span class="tao-now-label">${svg('i-arrow','xs')}지금 할 일 · ${it.kindName}</span>
+                        <div class="tao-now-title">${TODO[it.id]}</div>
+                        <div class="tao-now-meta">
+                            <a href="target-ad-request-detail.html?no=${it.no}" class="ta-mono">${it.no}</a>
+                            <span>${it.company} · ${it.campaign}</span>
+                            <span class="tao-wait">${svg('i-clock')}${it.waited} 대기</span>
+                            ${it.urgent ? `<span class="ta-flag need">${svg('i-alert','xs')}&nbsp;${it.urgent}</span>` : ''}
+                        </div>
+                        <div class="tao-now-btns" id="headBtns">${btnsHtml(it)}</div>
+                    </div>
                 </div>`;
 
-            document.getElementById('compareTitle').innerHTML = it.compareTitle + (it.kind === 'cj' ? ' <span class="ta-ai">AI 보조 · 확인 필요</span>' : '');
+            document.getElementById('compareTitle').innerHTML = it.compareTitle + (it.kind === 'cj' ? ` <span class="ta-ai">${svg('i-spark','xs')} AI 보조 · 확인 필요</span>` : '');
             let html = '';
             if (it.source) html += `<div class="ta-pane" style="margin-bottom:12px;"><div class="ta-pane-head"><span>원문</span><span>${it.sourceMeta}</span></div><div class="ta-pane-body" style="min-height:0;">${escapeHtml(it.source)}</div></div>`;
             if (it.cmpRows) html += `<div class="table-container"><table class="ta-cmp"><thead><tr>${it.cmpHead.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${
@@ -522,13 +653,17 @@
             }
             renderChecks(it.checks);
             document.getElementById('sendTo').textContent = it.sendTo;
-            document.getElementById('actionBtns').innerHTML = it.actions.map((a, i) =>
-                `<button class="btn ${a.cls}" data-act="${i}" ${a.disabled || a.send ? 'disabled' : ''} onclick="doAction(${i})">${a.label}</button>`).join('');
+            document.getElementById('actionBtns').innerHTML = btnsHtml(it);
         }
 
+        const CHECK_LABEL = { ok: '통과', ng: '차단', wa: '주의' };
+        const CHECK_ICON = { ok: 'i-check', ng: 'i-x', wa: 'i-alert' };
+        function checkLi(c) { return `<li class="${c.r === 'ng' ? 'ng-row' : ''}"><span class="r ${c.r}"><span class="dot">${svg(CHECK_ICON[c.r])}</span>${CHECK_LABEL[c.r]}</span><span>${c.t}</span></li>`; }
         function renderChecks(checks) {
-            const label = { ok: '통과', ng: '차단', wa: '주의' };
-            document.getElementById('checkBody').innerHTML = checks.map(c => `<li><span class="r ${c.r}">${label[c.r]}</span><span>${c.t}</span></li>`).join('');
+            document.getElementById('checkBody').innerHTML = checks.map(checkLi).join('');
+            const n = r => checks.filter(c => c.r === r).length;
+            document.getElementById('checkSum').innerHTML = [['ok','done','통과'], ['wa','orange','주의'], ['ng','red','차단']]
+                .filter(([r]) => n(r)).map(([r, cls, l]) => `<span class="tao-chip ${cls}">${svg(CHECK_ICON[r])}${l} ${n(r)}</span>`).join('');
         }
 
         function insertTpl(i) {
@@ -550,8 +685,7 @@
                 return c;
             });
             renderChecks(checks);
-            const btn = document.querySelector('#actionBtns [data-act="0"]');
-            if (btn) btn.disabled = checks.some(c => c.r === 'ng');
+            document.querySelectorAll('#actionBtns [data-act="0"], #headBtns [data-act="0"]').forEach(btn => { btn.disabled = checks.some(c => c.r === 'ng'); });
         }
 
         function doAction(i) {
@@ -569,8 +703,7 @@
                 { r: head ? 'ok' : 'ng', t: head ? '머리: [톡벨 접수번호] 있음' : '머리: 첫 줄에 [톡벨 접수번호]가 없음 → 차단' },
                 { r: pii ? 'ng' : 'ok', t: pii ? '개인정보: 전화번호 · 이메일 · 이름 패턴 → 차단' : '개인정보: 회원 이름 · 연락처 없음' }
             ];
-            const label = { ok: '통과', ng: '차단' };
-            document.getElementById('recheckChecks').innerHTML = checks.map(c => `<li><span class="r ${c.r}">${label[c.r]}</span><span>${c.t}</span></li>`).join('');
+            document.getElementById('recheckChecks').innerHTML = checks.map(checkLi).join('');
             return checks.every(c => c.r === 'ok');
         }
         function openRecheck() {
@@ -586,6 +719,7 @@
             showToast('이 신청의 Slack 스레드로 보냈습니다. CJ 회신이 오면 「CJ 회신 확인」으로 올라옵니다.', 'info');
         }
 
+        renderKinds();
         renderList();
         selectItem(103);
     </script>
@@ -595,24 +729,21 @@
     <script>
         const specData = [
             {
-                selector: '#stageCard',
-                title: '1. 사람 확인 단계',
+                selector: '#kindTiles',
+                title: '1. 종류별 개수',
                 position: { top: '-10px', left: '-10px' },
-                description: '정보 표 (Table)',
-                function: '확인할 일마다 누가 어떻게 확인하는지 보여 줌. 처음엔 모두 사람 확인, 완전 자동화하지 않음',
+                description: '숫자 타일 + 비율 막대 (Count Tiles + Stacked Bar)',
+                function: '확인할 일을 종류별로 세어 아이콘 · 색 · 숫자로 보여 주고, 누르면 그 종류만 목록에 남김',
                 behavior: [
-                    '【원칙 (11/16 회의)】',
-                    '• 견적 확인 · 고객 커뮤니케이션 · 요청 내용 검토는 운영이 안정될 때까지 사람이 확인',
-                    '• 견적은 관리자가 승인해야 고객에게 보임 (금액 검수가 핵심 통제)',
-                    '• 예외: 결제 완료(카드 승인 · 가상계좌·전용계좌 입금 확인 통지, 포인트만으로 결제하면 차감 완료) 후 Slack 결제 승인 전달은 추가 검수 없이 자동',
-                    '• 기한 알림: 시스템이 자동으로 띄우기만 하고(상태는 바꾸지 않음), 처리는 관리자 (CJ에 Slack으로 문의 → 리포트 업로드 또는 발송 완료 처리)',
-                    '• 크루비 답 도착 (11/24 내부 결정(6·7단계 반자동)): 수정 문구 · 테스트 발송본(캡처 · 원문)은 신청 건 Slack 스레드에서 시스템이 자동으로 가져와 채우고, 보내기 전 확인은 관리자. 가져오기는 자동, 보내기 전 확인은 사람 — 위 11/16 원칙과 같음. 운영이 안정되면 완전 자동 검토 (지금은 아님)',
-                    '【AI 범위 (축소)】',
-                    '• 신청 전 과정 대화형은 하지 않음. CJ Slack 회신에서 건수 · 금액을 읽어 보여 주는 보조만',
-                    '• 고객 안내는 템플릿 문구, 고객 질문 답은 운영자가 직접 (AI 답 초안 없음)',
-                    '• 반복 문의 · 토큰 비용 제한 방안은 후속 검토 〔결정〕',
-                    '【표시】',
-                    '• 보기 전용. 단계 구분(처음 · 안정화 · 이후)은 없앰'
+                    '【타일】',
+                    '• 전체 · 취소 요청(빨강, 금지 아이콘) · 견적 승인 대기(보라, 방패) · CJ 회신 확인(노랑, 말풍선) · 크루비 답 도착(초록, 내려받기) · 기한 알림(주황, 시계) · 고객 질문(파랑, 물음표)',
+                    '• 색 · 아이콘은 목록 항목 · 상세 머리 · 아래 사람 확인 단계 표와 같음',
+                    '【막대】',
+                    '• 아래 가로 막대 = 종류별 비율 (마우스를 올리면 종류 · 개수)',
+                    '【동작】',
+                    '• 타일을 누르면 목록 위 종류 셀렉트도 같은 값으로 맞추고 거름. 「전체」를 누르면 해제',
+                    '【근거】',
+                    '• 고객 화면과 같은 방식의 가독성 개선(12/7): 종류별 수를 한 줄 글 대신 타일 · 막대로'
                 ]
             },
             {
@@ -629,22 +760,28 @@
                     '• 고객 질문: 마이페이지 [질문 보내기] 중 미답변',
                     '• 기한 알림 (시스템 자동, 매일 확인): ① 발송 완료 후 영업일 4일이 지나도 결과 리포트가 등록되지 않음 ② 확정 발송일이 지났는데 「발송 완료」 처리가 안 됨 (발송 준비에 머묾) ③ D-7 문구 확정: 문구 확정 마감(확정 발송일 − 7일)이 됐는데 고객이 CJ 수정 문구에 [확인]도 [수정 요청]도 누르지 않음 → 관리자가 고객에게 연락 (근거: CJ 11/23 회신(수정은 발송 4~5일 전까지, 테스트는 확정 후 D-1~2까지) + 11/23 내부 결정 D-7). 테스트 확인(D-1~2에 옴)에는 따로 기한 알림을 두지 않음. 리포트 등록 · 발송 완료 처리가 되면 자동으로 빠짐',
                     '• 크루비 답 도착 (11/24 내부 결정(6·7단계 반자동)): 크루비가 신청 건 Slack 스레드에 수정 문구 또는 캡처 + 원문을 올려 신청 상세에 자동으로 채운 것 → 확인 후 고객에게 보내기. 스레드 밖 답 · 형식이 다른 답은 「자동으로 못 가져옴 · 직접 붙여 넣기」로 올라옴. 봇 연동 · 스레드 운영은 〔CJ 확인 필요〕',
-                    '【항목 표시】',
-                    '• 종류 · 접수번호 · 상호 · 현장명 · 대기 시간, 빨간 표시(발송 임박 D-n · 금액 차이 · 최소 기준 미달), AI 신뢰도 0.9 미만이면 「AI 신뢰도 낮음」',
+                    '【항목 표시 (고객 화면과 같은 방식의 가독성 개선(12/7))】',
+                    '• 왼쪽 종류 아이콘(색) · 종류 이름 · 대기 시간(시계)',
+                    '• 굵은 한 줄 「무엇을 하면 되는지」(예: 금액 차이 → CJ에 재확인) · 그 아래 접수번호 · 상호 · 현장명',
+                    '• 빨간 표시(발송 임박 D-n · 금액 차이 · 최소 기준 미달 · 기한 지남), AI 신뢰도 0.9 미만이면 「AI 신뢰도 낮음」',
                     '【정렬 · 필터】',
                     '• 급한 순: 취소 요청(발송일 가까운 순) → 금액 차이 → 기한 알림(지난 날 많은 순) → 오래 기다린 순. 위 셀렉트로 종류 필터',
-                    '• 머리 숫자 = 전체 수, 아래 줄 = 종류별 수',
+                    '• 머리 숫자 = 전체 수. 종류별 수는 위 「종류별 개수」 타일',
                     '【API】',
                     '• GET /admin/target-ad/inbox?kind=QUOTE|CJ_REPLY|CANCEL|QUESTION|DEADLINE|CJ_FETCHED'
                 ]
             },
             {
                 selector: '#detailHead',
-                title: '3. 상세 머리',
+                title: '3. 지금 할 일 (상세 머리)',
                 position: { top: '-6px', left: '-32px' },
-                description: '요약 줄 (Summary Row)',
-                function: '종류 · 연결된 신청 · 대기 시간 · 급한 이유 표시',
+                description: '지금 할 일 카드 (Action Card)',
+                function: '맨 위에 「무엇을 하면 되는지」 한 줄과 처리 버튼, 그 아래 연결된 신청 · 대기 시간 · 급한 이유 표시',
                 behavior: [
+                    '【표시 (고객 화면과 같은 방식의 가독성 개선(12/7))】',
+                    '• 종류 색 카드 · 종류 아이콘 · 「지금 할 일 · 종류」 · 할 일 한 줄(굵게)',
+                    '• 접수번호 · 상호 · 현장명 · 대기 시간 · 급한 이유(빨간 칩)',
+                    '• 처리 버튼: 아래 7번 처리 버튼과 같은 버튼(같은 동작 · 같은 활성 조건). 고객 질문의 [답 보내기]는 답을 쓰고 검사를 통과해야 두 곳 모두 켜짐',
                     '【연결】',
                     '• 접수번호를 누르면 신청 상세로 이동',
                     '• CJ 회신은 머리의 [톡벨 접수번호]로 신청과 연결. 번호가 없으면 Slack 스레드(신청 하나 = 스레드 하나)로 연결'
@@ -702,7 +839,9 @@
                     '【항목】',
                     '• 금액 차이, 건수 차이, 매체 최소 건수 · 최소 금액, 판매 단가 〔결정〕 미등록, AI 신뢰도, 발송 임박, 정해지지 않은 조건 약속 금지, 답 미작성, 개인정보 · 금지 표현',
                     '【표시】',
-                    '• 통과(초록) · 주의(주황) · 차단(빨강). 차단이 하나라도 있으면 승인 · 보내기 비활성'
+                    '• 통과(초록 체크) · 주의(주황 느낌표) · 차단(빨강 X, 줄 바탕도 연한 빨강). 차단이 하나라도 있으면 승인 · 보내기 비활성',
+                    '• 제목 옆 요약 칩: 통과 n · 주의 n · 차단 n',
+                    '• CJ에 재확인 모달의 검사도 같은 아이콘으로 표시'
                 ]
             },
             {
@@ -726,12 +865,40 @@
                     '【크루비 답 도착】',
                     '• [신청 상세에서 보기](채워진 칸 · 직접 붙여 넣기 / 올리기) · [확인했어요, 고객에게 보내기] (수정 문구 → TA_COPY_CONFIRM, 테스트 발송본 → TA_TEST_CONFIRM)',
                     '【결과】',
-                    '• 처리자 · 처리 시각 저장, 신청 상세 Slack 전달 기록 · 상태 이력에 반영, 목록에서 빠짐'
+                    '• 처리자 · 처리 시각 저장, 신청 상세 Slack 전달 기록 · 상태 이력에 반영, 목록에서 빠짐',
+                    '【표시】',
+                    '• 왼쪽 보내기 아이콘 + 보낼 곳 · 처리하면 바뀌는 것. 같은 버튼이 맨 위 「지금 할 일」 카드에도 있음'
+                ]
+            },
+            {
+                selector: '#stageCard',
+                title: '8. 사람 확인 단계',
+                position: { top: '-10px', left: '-10px' },
+                description: '2칸 비교 표 (자동 vs 관리자) · 아이콘',
+                function: '확인할 일마다 누가 어떻게 확인하는지 보여 줌. 처음엔 모두 사람 확인, 완전 자동화하지 않음',
+                behavior: [
+                    '【원칙 (11/16 회의)】',
+                    '• 견적 확인 · 고객 커뮤니케이션 · 요청 내용 검토는 운영이 안정될 때까지 사람이 확인',
+                    '• 견적은 관리자가 승인해야 고객에게 보임 (금액 검수가 핵심 통제)',
+                    '• 예외: 결제 완료(카드 승인 · 가상계좌·전용계좌 입금 확인 통지, 포인트만으로 결제하면 차감 완료) 후 Slack 결제 승인 전달은 추가 검수 없이 자동',
+                    '• 기한 알림: 시스템이 자동으로 띄우기만 하고(상태는 바꾸지 않음), 처리는 관리자 (CJ에 Slack으로 문의 → 리포트 업로드 또는 발송 완료 처리)',
+                    '• 크루비 답 도착 (11/24 내부 결정(6·7단계 반자동)): 수정 문구 · 테스트 발송본(캡처 · 원문)은 신청 건 Slack 스레드에서 시스템이 자동으로 가져와 채우고, 보내기 전 확인은 관리자. 가져오기는 자동, 보내기 전 확인은 사람 - 위 11/16 원칙과 같음. 운영이 안정되면 완전 자동 검토 (지금은 아님)',
+                    '【AI 범위 (축소)】',
+                    '• 신청 전 과정 대화형은 하지 않음. CJ Slack 회신에서 건수 · 금액을 읽어 보여 주는 보조만',
+                    '• 고객 안내는 템플릿 문구, 고객 질문 답은 운영자가 직접 (AI 답 초안 없음)',
+                    '• 반복 문의 · 토큰 비용 제한 방안은 후속 검토 〔결정〕',
+                    '【표시】',
+                    '• 보기 전용. 단계 구분(처음 · 안정화 · 이후)은 없앰',
+                    '• 줄마다 확인할 일(종류 아이콘 · 색은 위 종류 타일과 같음) | 시스템(자동, 번개 아이콘) | 관리자(사람, 체크 아이콘) 2칸 비교. 시스템이 할 일이 없으면 「-」',
+                    '• 방식 배지: 관리자 확인(보라) · 자동 알림 + 처리는 관리자 · 반자동(노랑) · 자동(파랑)',
+                    '• 처리할 일을 먼저 보도록 확인할 일 목록 아래로 옮김',
+                    '【근거】',
+                    '• 고객 화면과 같은 방식의 가독성 개선(12/7): 줄글 표를 아이콘 2칸 비교로'
                 ]
             },
             {
                 selector: '#recheckModal .modal-content',
-                title: '8. CJ에 재확인 모달',
+                title: '9. CJ에 재확인 모달',
                 position: { top: '8px', left: '8px' },
                 description: '모달 (Modal)',
                 function: 'Slack 스레드로 CJ에 재확인 · 취소 요청 문구를 보냄',
